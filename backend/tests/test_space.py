@@ -256,7 +256,7 @@ async def test_backfill_legacy_accounts(session):
     assert legacy.role == "observer" and legacy.space_id is not None
     space = await session.get(Space, legacy.space_id)
     assert space.consent_status == "pending"
-    assert space.grace_until > utcnow_naive() + timedelta(days=6)
+    assert space.grace_until is None  # existing accounts: no deadline, never locked
     ev = (await session.exec(select(Event).where(Event.user_id == legacy.id))).one()
     assert ev.space_id == legacy.space_id
     entry = (await session.exec(select(JournalEntry).where(JournalEntry.user_id == legacy.id))).one()

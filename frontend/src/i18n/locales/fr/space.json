@@ -49,7 +49,8 @@
     "cta": "Inviter",
     "remind": "Relancer",
     "sent": "Invitation envoyée",
-    "reminded": "Invitation relancée"
+    "reminded": "Invitation relancée",
+    "no_deadline": "Son accord n'est pas encore donné. Tu peux l'inviter quand tu veux."
   },
   "locked": {
     "eyebrow": "En pause",

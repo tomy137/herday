@@ -496,13 +496,16 @@ async def backfill_spaces(session: AsyncSession) -> int:
     """Give every pre-couple account a space (idempotent).
 
     Existing accounts were all partners using the app alone: they become
-    pending observers with a fresh 7-day grace; the free text of their
+    pending observers without any deadline (never locked); the free text of their
     journal moves to the personal note (see ``_privatize_free_text``).
     """
     result = await session.exec(select(User).where(User.space_id.is_(None)))  # type: ignore[union-attr]
     users = list(result.all())
     for user in users:
         space = _new_space(user)
+        # Accounts from before the couple mode are never locked: no deadline,
+        # they can invite their partner whenever they like.
+        space.grace_until = None
         session.add(space)
         user.space_id = space.id
         if user.role is None:

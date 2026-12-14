@@ -49,7 +49,8 @@
     "cta": "Invite",
     "remind": "Remind",
     "sent": "Invitation sent",
-    "reminded": "Reminder sent"
+    "reminded": "Reminder sent",
+    "no_deadline": "Consent hasn't been given yet. You can send the invitation whenever you like."
   },
   "locked": {
     "eyebrow": "Paused",

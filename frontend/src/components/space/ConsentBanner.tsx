@@ -29,9 +29,10 @@ export default function ConsentBanner() {
   }, [pending]);
 
   if (!pending) return null;
+  // No deadline (accounts from before the couple mode): a gentle reminder.
   const days = graceDaysLeft(user.grace_until);
-  if (days === null) return null;
-  const text = days === 0 ? t('banner.pending_today') : t('banner.pending', { count: days });
+  const text =
+    days === null ? t('banner.no_deadline') : days === 0 ? t('banner.pending_today') : t('banner.pending', { count: days });
   const invite = space?.invite ?? null;
 
   const remind = async () => {
