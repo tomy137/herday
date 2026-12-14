@@ -14,8 +14,10 @@ from sqlmodel import Field, SQLModel
 
 # Days an observer may use the app before the partner's consent is required.
 GRACE_DAYS = 7
-# Max invitation e-mails per space (first send + resends).
+# Max invitation e-mails per space within INVITE_WINDOW (anti-spam). The
+# counter resets after the window, so a few typos never block anyone for good.
 MAX_INVITES = 3
+INVITE_WINDOW_HOURS = 24
 # An invitation link also signs the invitee in (it was sent to her mailbox,
 # like a magic link), so it expires and works only once.
 INVITE_TTL_DAYS = 14

@@ -120,8 +120,9 @@
     "error": "Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal."
   },
   "errors": {
+    "invalid_email": "Diese E-Mail-Adresse scheint ungültig zu sein.",
     "invite_self": "Das ist deine eigene Adresse.",
-    "invite_limit": "Maximale Anzahl an Einladungen erreicht.",
+    "invite_limit": "Heute wurden zu viele Einladungen verschickt. Versuch es morgen wieder.",
     "space_complete": "Dieser Bereich ist bereits vollständig.",
     "email_send_failed": "Die E-Mail konnte nicht gesendet werden. Bitte versuche es gleich noch einmal.",
     "generic": "Etwas ist schiefgelaufen."
@@ -140,7 +141,15 @@
     "partner_free": "Seine oder ihre Worte"
   },
   "her_view": {
-    "posture_eyebrow": "Was HerDays deinem Partner oder deiner Partnerin rät"
+    "posture_eyebrow": "Was HerDays deinem Partner oder deiner Partnerin rät",
+    "period_declare": "Meine Periode hat begonnen",
+    "period_title": "Wann hat deine Periode begonnen?",
+    "period_prompt_title": "Hat deine Periode begonnen?",
+    "level_eyebrow": "Du",
+    "length_hint": "Niedriger Vertrauenswert, solange du nicht sicher bist. Das ist gesund.",
+    "calendar_body": "Füge die zwei wichtigen Phasen deines Zyklus zu deinem Kalender hinzu (Google, Apple…). Der Link aktualisiert sich bei jedem neuen Zyklus von selbst.",
+    "calendar_not_enough": "Noch nicht genügend Daten, um deine Zyklen vorherzusagen. Füge ein Menstruationsdatum hinzu, um den Kalender zu aktivieren.",
+    "helped_hint": "Zum Beispiel: ein ruhiger Abend, dein Lieblingsgericht."
   },
   "settings_her": {
     "her_data": "Mein Zyklus"

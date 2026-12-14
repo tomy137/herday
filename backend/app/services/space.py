@@ -26,6 +26,7 @@ from app.models.journal import JournalEntry
 from app.models.space import (
     GRACE_DAYS,
     INVITE_TTL_DAYS,
+    INVITE_WINDOW_HOURS,
     MAX_INVITES,
     Space,
     utcnow_naive,
@@ -154,6 +155,16 @@ def _grant(space: Space, owner: User) -> None:
     space.grace_until = None
 
 
+def _invite_window_over(space: Space) -> bool:
+    sent = space.invite_sent_at
+    return sent is None or utcnow_naive() - sent > timedelta(hours=INVITE_WINDOW_HOURS)
+
+
+def can_send_invite(space: Space) -> bool:
+    """At most MAX_INVITES e-mails per window; the counter then starts over."""
+    return _invite_window_over(space) or space.invite_send_count < MAX_INVITES
+
+
 def _clear_invite(space: Space) -> None:
     space.invite_email = None
     space.invite_token = None
@@ -225,8 +236,10 @@ async def create_invite(member: Member, email: str, session: AsyncSession) -> tu
             raise HTTPException(status.HTTP_409_CONFLICT, "error.space_complete")
         invite_role = "observer"
 
-    if space.invite_send_count >= MAX_INVITES:
+    if not can_send_invite(space):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "error.invite_limit")
+    if _invite_window_over(space):
+        space.invite_send_count = 0
 
     space.invite_email = email
     space.invite_token = secrets.token_urlsafe(24)
@@ -359,7 +372,7 @@ async def import_candidate_cycles(space: Space, session: AsyncSession) -> int | 
 # ---------------------------------------------------------------------------
 
 
-async def detach_observer(observer: User, session: AsyncSession) -> None:
+async def detach_observer(observer: User, session: AsyncSession) -> Space:
     """Remove an observer from his current space (revoked or leaving).
 
     His shared observations stay in her space; his private notes written in
@@ -385,6 +398,7 @@ async def detach_observer(observer: User, session: AsyncSession) -> None:
     observer.calendar_feed_token = None
     session.add(observer)
     await session.commit()
+    return fresh
 
 
 async def remove_member(member: Member, target_id: uuid.UUID, session: AsyncSession) -> None:
@@ -393,7 +407,12 @@ async def remove_member(member: Member, target_id: uuid.UUID, session: AsyncSess
     target = await session.get(User, target_id)
     if target is None or target.space_id != member.space.id or target.id == member.user.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "error.member_not_found")
-    await detach_observer(target, session)
+    fresh = await detach_observer(target, session)
+    # She revoked him: his invitations to her must never reach her again
+    # (silently, like a refusal) — no harassment by re-invite.
+    fresh.declined_emails = member.user.email.lower()
+    session.add(fresh)
+    await session.commit()
 
 
 async def leave_space(member: Member, session: AsyncSession) -> None:

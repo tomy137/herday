@@ -4,7 +4,7 @@
     "title": "Qui utilise HerDays ?",
     "body": "HerDays se vit à deux. Chacun a son accès au même espace, et c'est la personne dont c'est le cycle qui en garde la main.",
     "mine_title": "C'est mon cycle",
-    "mine_body": "Je suis mon cycle, et je peux inviter mon ou ma partenaire.",
+    "mine_body": "Je veux suivre mon cycle, et je peux inviter mon ou ma partenaire.",
     "partner_title": "Je suis le ou la partenaire",
     "partner_body": "Je veux mieux comprendre le cycle de ma compagne, avec son accord.",
     "final": "Ce choix ne se change pas ensuite.",
@@ -120,8 +120,9 @@
     "error": "Une erreur est survenue. Réessaie dans un instant."
   },
   "errors": {
+    "invalid_email": "Cette adresse e-mail ne semble pas valide.",
     "invite_self": "C'est ta propre adresse.",
-    "invite_limit": "Nombre maximum d'invitations atteint.",
+    "invite_limit": "Trop d'invitations envoyées aujourd'hui. Réessaie demain.",
     "space_complete": "Cet espace est déjà complet.",
     "email_send_failed": "L'e-mail n'a pas pu partir. Réessaie dans un instant.",
     "generic": "Une erreur est survenue."
@@ -140,7 +141,15 @@
     "partner_free": "Son mot"
   },
   "her_view": {
-    "posture_eyebrow": "Ce que HerDays conseille à ton ou ta partenaire"
+    "posture_eyebrow": "Ce que HerDays conseille à ton ou ta partenaire",
+    "period_declare": "Mes règles ont commencé",
+    "period_title": "Quand tes règles ont-elles commencé ?",
+    "period_prompt_title": "Tes règles ont commencé ?",
+    "level_eyebrow": "Toi",
+    "length_hint": "Score de confiance bas tant que tu n'es pas sûre. C'est sain.",
+    "calendar_body": "Ajoute les deux périodes clés de ton cycle à ton agenda (Google, Apple…). Le lien se met à jour tout seul à chaque nouveau cycle.",
+    "calendar_not_enough": "Pas encore assez de données pour prédire tes cycles. Ajoute une date de règles pour activer le calendrier.",
+    "helped_hint": "Par exemple : une soirée calme, ton plat préféré."
   },
   "settings_her": {
     "her_data": "Mon cycle"

@@ -296,7 +296,7 @@ export default function Onboarding() {
 
   if (key === 'level') {
     return (
-      <OnbStep index={step} total={TOTAL} eyebrow={t('step_partner.eyebrow')} title={isHer ? tSpace('her.level_title') : t('step_partner.title')} cta={t('step_partner.cta')} onPrimary={saveProfile} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={isHer ? tSpace('her_view.level_eyebrow') : t('step_partner.eyebrow')} title={isHer ? tSpace('her.level_title') : t('step_partner.title')} cta={t('step_partner.cta')} onPrimary={saveProfile} onBack={back}>
         <p className="mb-4 text-[14px] leading-relaxed text-warm-500">{t('step_partner.body')}</p>
         <div role="radiogroup" aria-label={t('step_partner.title')} className="flex flex-col gap-2">
           {LEVELS.map((l) => {
@@ -416,7 +416,7 @@ export default function Onboarding() {
               {isHer ? tSpace('her.length_label') : t('step4.length_label')}
             </label>
             <input id="onb-length" type="number" min={15} max={50} inputMode="numeric" value={length} onChange={(e) => setLength(e.target.value)} aria-describedby="onb-length-hint" className={inputClass} />
-            <p id="onb-length-hint" className="text-[12px] text-warm-500">{t('step4.length_hint')}</p>
+            <p id="onb-length-hint" className="text-[12px] text-warm-500">{isHer ? tSpace('her_view.length_hint') : t('step4.length_hint')}</p>
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="text-[13px] font-medium text-ink-soft">{isHer ? tSpace('her.contraception_label') : t('step4.contraception_label')}</div>

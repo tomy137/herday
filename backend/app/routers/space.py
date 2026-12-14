@@ -8,7 +8,6 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.deps import get_current_user, get_member
 from app.database import get_session
-from app.models.space import MAX_INVITES
 from app.models.user import User
 from app.routers.auth import issue_session
 from app.schemas.auth import TokenResponse
@@ -39,7 +38,7 @@ async def _status(member: Member, session: AsyncSession) -> SpaceStatus:
             email=space.invite_email,
             role=space.invite_role,
             sent_at=space.invite_sent_at,
-            can_resend=space.invite_send_count < MAX_INVITES,
+            can_resend=svc.can_send_invite(space),
         )
     return SpaceStatus(
         role=member.role,

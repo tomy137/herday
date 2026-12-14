@@ -23,6 +23,7 @@ function renderInvite() {
       <Routes>
         <Route path="/invite/:token" element={<Invite />} />
         <Route path="/onboarding" element={<p>ONBOARDING</p>} />
+        <Route path="/" element={<p>HOME</p>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -51,12 +52,13 @@ describe('Invite page', () => {
     expect(await screen.findByText('ONBOARDING')).toBeTruthy();
   });
 
-  it('signed in with the invited address: plain acceptance', async () => {
-    auth.user = { email: 'Nina@example.com' };
+  it('signed in with the invited address: plain acceptance, no second onboarding', async () => {
+    auth.user = { email: 'Nina@example.com', role: 'menstruating' };
     const plain = vi.spyOn(api.space, 'accept').mockResolvedValue(undefined as never);
     renderInvite();
     await userEvent.click(await screen.findByRole('button', { name: "J'accepte" }));
     expect(plain).toHaveBeenCalledWith('TOKEN', undefined);
+    expect(await screen.findByText('HOME')).toBeTruthy();
   });
 
   it('both have a history: she chooses, the choice is sent', async () => {

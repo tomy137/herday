@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/AuthContext';
 import type { Phase } from '../../lib/cycle-engine';
 import { usePhaseContent } from '../../lib/use-phase-content';
 
@@ -29,6 +30,8 @@ function DetailList({ items, avoid }: { items: string[]; avoid?: boolean }) {
  */
 export default function PhaseDetail({ phase }: PhaseDetailProps) {
   const { t } = useTranslation('phases');
+  const { t: tSpace } = useTranslation('space');
+  const isHer = useAuth().user?.role === 'menstruating';
   const content = usePhaseContent(phase);
   return (
     <div className="rounded-[14px] bg-warm-100 px-5 py-5">
@@ -40,6 +43,8 @@ export default function PhaseDetail({ phase }: PhaseDetailProps) {
       <div className="hd-rule-soft my-5" />
 
       <section>
+        {/* Her view: these tips are written for her partner — say so. */}
+        {isHer && <div className="mb-1 text-[11.5px] text-warm-500">{tSpace('her_view.posture_eyebrow')}</div>}
         <h3 className="mb-3 text-[15px] font-semibold text-ink">{t('labels.advised')}</h3>
         <DetailList items={content.advised} />
       </section>

@@ -120,8 +120,9 @@
     "error": "Something went wrong. Please try again in a moment."
   },
   "errors": {
+    "invalid_email": "This e-mail address doesn't look valid.",
     "invite_self": "That's your own address.",
-    "invite_limit": "Maximum number of invitations reached.",
+    "invite_limit": "Too many invitations sent today. Try again tomorrow.",
     "space_complete": "This space is already complete.",
     "email_send_failed": "The e-mail couldn't be sent. Please try again in a moment.",
     "generic": "Something went wrong."
@@ -140,7 +141,15 @@
     "partner_free": "Their words"
   },
   "her_view": {
-    "posture_eyebrow": "What HerDays advises your partner"
+    "posture_eyebrow": "What HerDays advises your partner",
+    "period_declare": "My period started",
+    "period_title": "When did your period start?",
+    "period_prompt_title": "Has your period started?",
+    "level_eyebrow": "You",
+    "length_hint": "Low confidence score until you're sure. That's healthy.",
+    "calendar_body": "Add the two key periods of your cycle to your calendar (Google, Apple…). The link updates itself with every new cycle.",
+    "calendar_not_enough": "Not enough data to predict your cycles yet. Add a period date to enable the calendar.",
+    "helped_hint": "For example: a quiet evening, your favourite dish."
   },
   "settings_her": {
     "her_data": "My cycle"

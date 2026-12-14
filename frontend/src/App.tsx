@@ -17,6 +17,7 @@ import Verify from './pages/Verify';
 import Welcome from './pages/Welcome';
 import Invite from './pages/Invite';
 import Help from './pages/Help';
+import ConsentLocked from './components/space/ConsentLocked';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -28,12 +29,17 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 /** Sends first-run users through onboarding before the app. */
 function OnboardingGate({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
+  // A paused (locked) partner can't read cycles: AppShell shows the pause
+  // screen, there is nothing to decide here.
+  const locked = !!user?.locked;
   const [hasCycles, setHasCycles] = useState<boolean | null>(null);
   useEffect(() => {
+    if (locked) return;
     api.cycles.list()
       .then((cycles) => setHasCycles(cycles.length > 0))
       .catch(() => setHasCycles(true)); // never trap the user on a transient error
-  }, []);
+  }, [locked]);
+  if (locked) return children;
   if (hasCycles === null) return <div className="min-h-screen bg-warm-50" />;
   // First run: no role chosen yet (« c'est mon cycle » / « partenaire »), or
   // onboarding not finished and no cycle yet. Finishing onboarding flips
@@ -42,6 +48,13 @@ function OnboardingGate({ children }: { children: React.ReactNode }) {
   if (!user?.role || (user.transparency_status === 'not_yet' && !hasCycles)) {
     return <Navigate to="/onboarding" replace />;
   }
+  return children;
+}
+
+/** Full-screen pages outside AppShell still honour the consent pause. */
+function UnlockedRoute({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  if (user?.locked) return <ConsentLocked />;
   return children;
 }
 
@@ -91,7 +104,7 @@ function AppRoutes() {
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/invite/:token" element={<Invite />} />
         <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
-        <Route path="/journal" element={<ProtectedRoute><Journal /></ProtectedRoute>} />
+        <Route path="/journal" element={<ProtectedRoute><UnlockedRoute><Journal /></UnlockedRoute></ProtectedRoute>} />
         <Route element={<ProtectedRoute><OnboardingGate><AppShell /></OnboardingGate></ProtectedRoute>}>
           <Route path="/" element={<Home />} />
           <Route path="/calendar" element={<Calendar />} />

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Couple space: export privacy, leaving, deletion, invitation limits, errors."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from sqlmodel import select
 
@@ -90,6 +90,17 @@ async def test_invite_rules(world, session):
     assert r.status_code == 429
     assert (await c.get("/api/space")).json()["invite"]["can_resend"] is False
 
+    # The limit is per day: typos never block anyone for good.
+    space = await session.get(Space, nina.space_id)
+    space.invite_sent_at = space.invite_sent_at - timedelta(hours=25)
+    session.add(space)
+    await session.commit()
+    c = world.as_(nina)
+    assert (await c.get("/api/space")).json()["invite"]["can_resend"] is True
+    assert (await c.post("/api/space/invite", json={"email": "a@example.com"})).status_code == 200
+    await session.refresh(space)
+    assert space.invite_send_count == 1
+
     # A complete couple can't invite anyone else, from either side.
     marie, tom = await couple(world, session)
     r = await world.as_(tom).post("/api/space/invite", json={"email": "b@example.com"})
@@ -142,3 +153,20 @@ async def test_wellbeing_validation(world, session):
     c = world.as_(marie)
     assert (await c.post("/api/wellbeing", json={"level": "violet"})).status_code == 422
     assert (await c.post("/api/wellbeing", json={"level": "vert", "note": "x" * 1001})).status_code == 422
+
+
+async def test_revoked_partner_cannot_mail_her_again(world, session, monkeypatch):
+    sent = []
+
+    async def fake_send(to, *_a, **_k):
+        sent.append(to)
+
+    monkeypatch.setattr("app.routers.space.send_space_invite_email", fake_send)
+    marie, tom = await couple(world, session)
+    sent.clear()  # the invitation that formed the couple
+    assert (await world.as_(marie).delete(f"/api/space/members/{tom.id}")).status_code == 200
+    r = await world.as_(tom).post("/api/space/invite", json={"email": "marie@example.com"})
+    assert r.status_code == 200  # looks sent…
+    assert "marie@example.com" not in sent  # …but nothing reaches her
+    r = await world.as_(tom).post("/api/space/invite", json={"email": "autre@example.com"})
+    assert sent == ["autre@example.com"]

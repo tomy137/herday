@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { api } from '../../api/client';
+import { api, ApiError } from '../../api/client';
 import type { SpaceStatus } from '../../api/client';
 import { apiErrorDetail } from '../../lib/space';
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** E-mail field + send button. Maps backend errors to readable messages. */
 export default function InviteForm({
@@ -25,14 +27,20 @@ export default function InviteForm({
   const send = async () => {
     const value = email.trim();
     if (!value) return;
+    if (!EMAIL.test(value)) {
+      setError(t('errors.invalid_email'));
+      return;
+    }
     setSending(true);
     setError(null);
     try {
       const status = await api.space.invite(value);
       onSent(status, value);
     } catch (err) {
-      const code = apiErrorDetail(err)?.replace(/^error\./, '');
-      const known = ['invite_self', 'invite_limit', 'space_complete', 'email_send_failed'];
+      const code = err instanceof ApiError && err.status === 422
+        ? 'invalid_email'
+        : apiErrorDetail(err)?.replace(/^error\./, '');
+      const known = ['invalid_email', 'invite_self', 'invite_limit', 'space_complete', 'email_send_failed'];
       setError(t(`errors.${code && known.includes(code) ? code : 'generic'}`));
     } finally {
       setSending(false);

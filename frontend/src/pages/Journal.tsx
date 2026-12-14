@@ -238,7 +238,7 @@ export default function Journal() {
             onChange={(e) => setDraft((p) => ({ ...p, helpful: e.target.value || null }))}
             className={fieldClass}
           />
-          <div id="note-helped-hint" className="text-[12px] text-warm-500">{t('note.helped_hint')}</div>
+          <div id="note-helped-hint" className="text-[12px] text-warm-500">{isHer ? tSpace('her_view.helped_hint') : t('note.helped_hint')}</div>
         </div>
 
         <div className="flex flex-col gap-1.5">

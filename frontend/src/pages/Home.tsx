@@ -46,6 +46,7 @@ export default function Home() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const { user } = useAuth();
+  const isHer = user?.role === 'menstruating';
   const partner = usePartner();
   const { who: partnerWho, context: partnerContext } = partner.vars;
   const phaseContent = (p: Phase) => ({
@@ -271,7 +272,7 @@ export default function Home() {
             className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[14px] bg-ink px-5 text-[15px] font-bold text-warm-50 transition-all active:scale-[0.99]"
           >
             <DropIcon color="var(--color-warm-50)" />
-            {tCommon('period.declare')}
+            {isHer ? tSpace('her_view.period_declare') : tCommon('period.declare')}
           </button>
         </div>
       ) : (
@@ -324,10 +325,10 @@ export default function Home() {
         </div>
 
         {/* Her private check-in (never rendered, never fetched on the partner's side). */}
-        {user?.role === 'menstruating' && <WellbeingCard />}
+        {isHer && <WellbeingCard />}
 
         <div className="rounded-[20px] bg-warm-100 px-4 py-4">
-          {user?.role === 'menstruating' && (
+          {isHer && (
             <div className="mb-1 text-[11.5px] text-warm-500">{tSpace('her_view.posture_eyebrow')}</div>
           )}
           <div className="hd-caps mb-1.5 text-warm-500">{tPhases('labels.she_needs_you_to_be', partner.vars)}</div>
@@ -350,7 +351,7 @@ export default function Home() {
           <div className="flex flex-col gap-2.5 rounded-[20px] border-2 px-4 py-4" style={{ borderColor: ZONE_HEX.nuit }}>
             <div className="flex items-center gap-2.5">
               <DropIcon color={ZONE_INK_HEX.nuit} size={22} />
-              <div className="text-[16px] font-bold text-ink">{tCommon('period.prompt_title')}</div>
+              <div className="text-[16px] font-bold text-ink">{isHer ? tSpace('her_view.period_prompt_title') : tCommon('period.prompt_title')}</div>
             </div>
             <p className="text-[13px] leading-snug text-ink-soft">{tCommon('period.prompt_body')}</p>
             <div className="grid grid-cols-2 gap-2">
@@ -393,7 +394,7 @@ export default function Home() {
       <BottomSheet
         open={periodOpen}
         onClose={() => { setPeriodOpen(false); setShowPicker(false); }}
-        title={tCommon('period.title')}
+        title={isHer ? tSpace('her_view.period_title') : tCommon('period.title')}
       >
         <div className="flex flex-col gap-2">
           <button

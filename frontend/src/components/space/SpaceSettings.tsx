@@ -118,7 +118,7 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
   );
 
   return (
-    <SettingsGroup title={t('settings.group')} status={standalone ? undefined : status} >
+    <SettingsGroup title={t('settings.group')} status={standalone || !paired ? undefined : status}>
       <div className="px-[18px] py-4">
         <div className="hd-caps mb-2" style={{ color: paired ? 'var(--color-success)' : 'var(--color-warm-500)' }}>
           {paired ? '✓ ' : ''}{status}

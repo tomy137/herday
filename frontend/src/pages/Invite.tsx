@@ -44,8 +44,9 @@ export default function Invite() {
       if (user) await api.space.accept(token, keep);
       else await api.space.acceptAndLogin(token, keep);
       await refreshUser();
-      // Short welcome for whoever just joined.
-      navigate('/onboarding?joined=1', { replace: true });
+      // Short welcome for a brand-new account; someone who already used the
+      // app (had picked a role) goes straight home.
+      navigate(user?.role ? '/' : '/onboarding?joined=1', { replace: true });
     } catch (err) {
       const detail = apiErrorDetail(err);
       if (detail === 'error.history_choice_required') setStage('choice');

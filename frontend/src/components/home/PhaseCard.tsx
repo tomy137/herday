@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/AuthContext';
 import type { PhaseInfo } from '../../api/client';
 import type { Phase } from '../../lib/cycle-engine';
 import { PHASE_SOFT_HEX, PHASE_HEX, PHASE_INK_HEX, PHASE_ICONS, withAlpha } from '../../constants/phases';
@@ -24,6 +25,8 @@ interface PhaseCardProps {
  */
 export default function PhaseCard({ phase, info }: PhaseCardProps) {
   const { t } = useTranslation('phases');
+  const { t: tSpace } = useTranslation('space');
+  const isHer = useAuth().user?.role === 'menstruating';
   const content = usePhaseContent(phase);
   const partner = usePartner();
   const isCurrent = phase === (info.phase as Phase);
@@ -65,6 +68,7 @@ export default function PhaseCard({ phase, info }: PhaseCardProps) {
 
       <div className="my-3.5 h-[0.5px]" style={{ background: withAlpha(PHASE_HEX[phase], 0.19) }} />
 
+      {isHer && <div className="mb-1 text-[11.5px] text-warm-500">{tSpace('her_view.posture_eyebrow')}</div>}
       <div className="hd-caps mb-3 text-warm-500">{t('labels.she_needs_you_to_be', partner.vars)}</div>
       <PostureRail words={content.posture} />
     </div>

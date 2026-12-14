@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../api/client';
 import type { CalendarLabelsMode, CalendarSubscription } from '../../api/client';
 import { useToast } from '../ui/Toast';
@@ -11,6 +12,8 @@ const LABEL_MODES: CalendarLabelsMode[] = ['discreet', 'explicit'];
 /** "Shared calendar": manage the living iCal subscription for her two key periods. */
 export default function CalendarFeedSettings() {
   const { t } = useTranslation('settings');
+  const { t: tSpace } = useTranslation('space');
+  const isHer = useAuth().user?.role === 'menstruating';
   const { showToast } = useToast();
   const [sub, setSub] = useState<CalendarSubscription | null>(null);
   const [enoughData, setEnoughData] = useState(true);
@@ -50,11 +53,11 @@ export default function CalendarFeedSettings() {
   return (
     <SettingsGroup title={t('calendar_feed.group')}>
       <div className="flex flex-col gap-3 px-[18px] py-4">
-        <p className="text-[13.5px] leading-relaxed text-ink-soft">{t('calendar_feed.body')}</p>
+        <p className="text-[13.5px] leading-relaxed text-ink-soft">{isHer ? tSpace('her_view.calendar_body') : t('calendar_feed.body')}</p>
 
         {!enoughData && (
           <p className="text-[12.5px] leading-relaxed text-warm-500">
-            {t('calendar_feed.not_enough_data')}
+            {isHer ? tSpace('her_view.calendar_not_enough') : t('calendar_feed.not_enough_data')}
           </p>
         )}
 
