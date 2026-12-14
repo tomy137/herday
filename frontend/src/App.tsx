@@ -15,6 +15,7 @@ import Info from './pages/Info';
 import Login from './pages/Login';
 import Verify from './pages/Verify';
 import Welcome from './pages/Welcome';
+import Invite from './pages/Invite';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -33,10 +34,11 @@ function OnboardingGate({ children }: { children: React.ReactNode }) {
       .catch(() => setHasCycles(true)); // never trap the user on a transient error
   }, []);
   if (hasCycles === null) return <div className="min-h-screen bg-warm-50" />;
-  // First run only: the pact isn't engaged AND there's no cycle yet. Once the
-  // pact is set (onboarding step 2) the user is no longer "not_yet", so
-  // finishing onboarding — even without a period date — never loops back here.
-  if (user?.transparency_status === 'not_yet' && !hasCycles) {
+  // First run: no role chosen yet (« c'est mon cycle » / « partenaire »), or
+  // onboarding not finished and no cycle yet. Finishing onboarding flips
+  // transparency_status off "not_yet" (kept as the « onboarded » marker), so
+  // it never loops back here — even without a period date.
+  if (!user?.role || (user.transparency_status === 'not_yet' && !hasCycles)) {
     return <Navigate to="/onboarding" replace />;
   }
   return children;
@@ -57,6 +59,8 @@ function DeepLinkHandler() {
         const parsed = new URL(url);
         if (parsed.pathname === '/verify') {
           navigate(`/verify${parsed.search}`, { replace: true });
+        } else if (parsed.pathname.startsWith('/invite/')) {
+          navigate(parsed.pathname, { replace: true });
         }
       } catch {
         // ignore malformed URLs
@@ -77,6 +81,7 @@ function AppRoutes() {
         <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
         <Route path="/verify" element={<Verify />} />
         <Route path="/welcome" element={<Welcome />} />
+        <Route path="/invite/:token" element={<Invite />} />
         <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
         <Route path="/journal" element={<ProtectedRoute><Journal /></ProtectedRoute>} />
         <Route element={<ProtectedRoute><OnboardingGate><AppShell /></OnboardingGate></ProtectedRoute>}>

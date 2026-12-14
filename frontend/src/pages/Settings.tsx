@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../api/client';
 import type { Contraception, Event, Pronouns, UserUpdate } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
@@ -10,6 +10,7 @@ import Header from '../components/layout/Header';
 import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
+import SpaceSettings from '../components/space/SpaceSettings';
 import BottomSheet from '../components/ui/BottomSheet';
 import { formatDate, parseDate, today } from '../lib/date-utils';
 import { openDatePicker } from '../lib/date-input';
@@ -58,6 +59,7 @@ export default function Settings() {
   const { t: tCommon } = useTranslation('common');
   const { user, logout, refreshUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useToast();
   const [themePref, setThemePref] = useThemePref();
 
@@ -78,6 +80,13 @@ export default function Settings() {
     void loadEvents();
   }, []);
 
+  // « Inviter » from the grace banner lands on /settings#space.
+  useEffect(() => {
+    if (location.hash !== '#space') return;
+    const id = window.setTimeout(() => document.getElementById('space')?.scrollIntoView({ behavior: 'smooth' }), 300);
+    return () => window.clearTimeout(id);
+  }, [location.hash]);
+
   const changeLanguage = async (lang: string) => {
     await i18n.changeLanguage(lang);
     api.users.update({ locale: lang }).catch(() => {});
@@ -97,15 +106,6 @@ export default function Settings() {
     void updateProfile({ partner_nickname: nickname.trim() });
   };
 
-  const markTold = async () => {
-    try {
-      await api.users.update({ transparency_status: 'told_already' });
-      await refreshUser();
-      showToast(t('transparency.accepted_already'));
-    } catch {
-      showToast(tCommon('error'), 'error');
-    }
-  };
 
   const deleteAccount = async () => {
     setDeleting(true);
@@ -118,13 +118,6 @@ export default function Settings() {
     }
   };
 
-  const status = user?.transparency_status ?? 'not_yet';
-  const statusLabel =
-    status === 'told_already'
-      ? t('transparency.accepted_already')
-      : status === 'told_soon'
-        ? t('transparency.accepted_soon')
-        : t('transparency.not_yet');
   const lastPeriodEvent = events
     .filter((e) => e.event_type === 'period_started')
     .sort((a, b) => b.event_date.localeCompare(a.event_date))[0];
@@ -197,21 +190,10 @@ export default function Settings() {
           />
         </SettingsGroup>
 
-        {/* Transparency pact */}
-        <SettingsGroup
-          title={t('transparency.group')}
-          status={status !== 'not_yet' ? t('transparency.status_label') : undefined}
-        >
-          <div className="px-[18px] py-4">
-            <div className="hd-caps mb-2" style={{ color: status !== 'not_yet' ? 'var(--color-success)' : 'var(--color-warm-500)' }}>
-              {status !== 'not_yet' ? '✓ ' : ''}{statusLabel}
-            </div>
-            <p className="text-[13.5px] leading-relaxed text-ink-soft">{t('transparency.body')}</p>
-          </div>
-          {status !== 'told_already' && (
-            <SettingsRow label={t('transparency.mark_told')} hint={t('transparency.mark_told_hint')} onClick={markTold} />
-          )}
-        </SettingsGroup>
+        {/* Couple space: consent, members, invitation (replaces the transparency pact) */}
+        <div id="space">
+          <SpaceSettings />
+        </div>
 
         {/* Her cycle */}
         <SettingsGroup title={t('groups.her_data')}>

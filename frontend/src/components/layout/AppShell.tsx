@@ -1,5 +1,8 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../contexts/AuthContext';
+import ConsentBanner from '../space/ConsentBanner';
+import ConsentLocked from '../space/ConsentLocked';
 
 const ICONS: Record<string, string> = {
   home: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 12l4-4',
@@ -19,6 +22,10 @@ function NavIcon({ name }: { name: string }) {
 
 export default function AppShell() {
   const { t } = useTranslation();
+  const { user } = useAuth();
+
+  // Observer past the grace period without her consent: everything pauses.
+  if (user?.locked) return <ConsentLocked />;
 
   const navItems = [
     { to: '/', name: 'home', label: t('nav.today') },
@@ -37,6 +44,7 @@ export default function AppShell() {
           className="flex-1 overflow-y-auto"
           style={{ paddingBottom: 'calc(8.5rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))' }}
         >
+          <ConsentBanner />
           <Outlet />
         </main>
         <nav

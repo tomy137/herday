@@ -41,12 +41,14 @@ export default function OnbStep({
         ) : (
           <span />
         )}
-        <span className="hd-meta text-warm-400" style={{ letterSpacing: '0.08em' }}>
-          {t('progress', {
-            current: String(index + 1).padStart(2, '0'),
-            total: String(total).padStart(2, '0'),
-          })}
-        </span>
+        {total > 0 && (
+          <span className="hd-meta text-warm-400" style={{ letterSpacing: '0.08em' }}>
+            {t('progress', {
+              current: String(index + 1).padStart(2, '0'),
+              total: String(total).padStart(2, '0'),
+            })}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col px-[26px] pb-6 pt-10">

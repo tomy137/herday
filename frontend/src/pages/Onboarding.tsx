@@ -3,19 +3,23 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
-import type { Contraception, ExpertiseLevel, Pronouns } from '../api/client';
+import type { Contraception, ExpertiseLevel, Pronouns, SpaceRole } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today } from '../lib/date-utils';
 import { ZONE_INK_HEX, ZONE_ORDER } from '../constants/phases';
 import type { Zone } from '../constants/phases';
 import OnbStep from '../components/onboarding/OnbStep';
-import PactChoice from '../components/onboarding/PactChoice';
+import InviteForm from '../components/space/InviteForm';
 import CycleDial from '../components/home/CycleDial';
 import { zoneBounds } from '../lib/zones';
 import { openDatePicker } from '../lib/date-input';
 
-const TOTAL = 7;
+/** Steps of each path. The role is chosen first (its own screen, not counted). */
+const OBSERVER_STEPS = ['welcome', 'invite', 'level', 'day', 'obs', 'first', 'tools'] as const;
+const HER_STEPS = ['her_welcome', 'level', 'day', 'first', 'her_invite'] as const;
+type StepKey = (typeof OBSERVER_STEPS)[number] | (typeof HER_STEPS)[number];
+const GRACE_DAYS = 7;
 const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
 const CONTRACEPTION: Contraception[] = ['non', 'oui', 'inconnu'];
@@ -65,11 +69,16 @@ export default function Onboarding() {
   const { t } = useTranslation('onboarding');
   const { t: tPhases } = useTranslation('phases');
   const { t: tCommon } = useTranslation('common');
-  const { refreshUser } = useAuth();
+  const { t: tSpace } = useTranslation('space');
+  const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   const [step, setStep] = useState(0);
-  const [pact, setPact] = useState<'soon' | 'already' | null>(null);
+  const [roleChoice, setRoleChoice] = useState<SpaceRole | null>(null);
+  const [invitedEmail, setInvitedEmail] = useState<string | null>(null);
+  // Her path saves the first entry before the last step: don't save it twice
+  // if she goes back and forth.
+  const [firstSaved, setFirstSaved] = useState(false);
   const [level, setLevel] = useState<ExpertiseLevel>('decouverte');
   const [nickname, setNickname] = useState('');
   const [pronouns, setPronouns] = useState<Pronouns>('elle');
@@ -80,44 +89,88 @@ export default function Onboarding() {
   const [contraception, setContraception] = useState<Contraception>('non');
   const [submitting, setSubmitting] = useState(false);
 
+  const isHer = user?.role === 'menstruating';
+  const steps: readonly StepKey[] = isHer ? HER_STEPS : OBSERVER_STEPS;
+  const TOTAL = steps.length;
+  const key: StepKey = steps[Math.min(step, steps.length - 1)];
+
   const next = () => setStep((s) => s + 1);
   const back = step > 0 ? () => setStep((s) => s - 1) : undefined;
 
-  const savePact = async () => {
-    if (pact) {
-      await api.users
-        .update({ transparency_status: pact === 'already' ? 'told_already' : 'told_soon' })
-        .catch(() => {});
+  const chooseRole = async () => {
+    if (!roleChoice) return;
+    setSubmitting(true);
+    try {
+      await api.space.setRole(roleChoice);
       await refreshUser();
+      setStep(0);
+    } finally {
+      setSubmitting(false);
     }
-    next();
   };
 
   const saveProfile = async () => {
     await api.users
-      .update({ expertise_level: level, partner_nickname: nickname.trim(), partner_pronouns: pronouns })
+      .update(
+        isHer
+          ? { expertise_level: level }
+          : { expertise_level: level, partner_nickname: nickname.trim(), partner_pronouns: pronouns },
+      )
       .catch(() => {});
     await refreshUser();
     next();
   };
 
+  /** Save the first entry. Her path then goes on to the (optional) invite. */
+  const saveFirstEntry = async () => {
+    setSubmitting(true);
+    try {
+      if (!firstSaved) {
+        await persistFirstEntry();
+        setFirstSaved(true);
+      }
+      next();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const persistFirstEntry = async () => {
+    await api.users.update({ contraception }).catch(() => {});
+    if (date && !unknownDate) {
+      await api.events.create({ event_type: 'period_started', event_date: date, confidence: isHer ? 1.0 : 0.8 });
+    }
+    const len = parseInt(length, 10);
+    if (!Number.isNaN(len) && len >= 15 && len <= 50) {
+      await api.events.create({
+        event_type: 'cycle_length_info',
+        event_date: formatDate(today()),
+        metadata: { cycle_length: len },
+      });
+    }
+  };
+
+  /** Onboarding done: transparency_status leaves "not_yet" (the « onboarded » marker). */
+  const complete = async () => {
+    await api.users.update({ transparency_status: 'told_already' }).catch(() => {});
+    await refreshUser();
+    navigate('/', { replace: true });
+  };
+
   const finish = async () => {
     setSubmitting(true);
     try {
-      await api.users.update({ contraception }).catch(() => {});
-      if (date && !unknownDate) {
-        await api.events.create({ event_type: 'period_started', event_date: date, confidence: 0.8 });
-      }
-      const len = parseInt(length, 10);
-      if (!Number.isNaN(len) && len >= 15 && len <= 50) {
-        await api.events.create({
-          event_type: 'cycle_length_info',
-          event_date: formatDate(today()),
-          metadata: { cycle_length: len },
-        });
-      }
-      await refreshUser();
-      navigate('/', { replace: true });
+      await persistFirstEntry();
+      await complete();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const finishHer = async () => {
+    setSubmitting(true);
+    try {
+      await complete();
     } finally {
       setSubmitting(false);
     }
@@ -127,9 +180,73 @@ export default function Onboarding() {
     'w-full rounded-[14px] border border-warm-300 bg-warm-100 px-3.5 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink';
   const bodyClass = 'text-[14.5px] leading-relaxed text-ink-soft';
 
-  if (step === 0) {
+  // Who is this? Asked once, before anything else.
+  if (!user?.role) {
+    const roles: { value: SpaceRole; title: string; body: string }[] = [
+      { value: 'menstruating', title: tSpace('role.mine_title'), body: tSpace('role.mine_body') },
+      { value: 'observer', title: tSpace('role.partner_title'), body: tSpace('role.partner_body') },
+    ];
     return (
-      <OnbStep index={0} total={TOTAL} eyebrow={t('step1.eyebrow')} title={t('step1.title')} cta={t('step1.cta')} onPrimary={next}>
+      <OnbStep index={0} total={0} eyebrow={tSpace('role.eyebrow')} title={tSpace('role.title')} cta={tSpace('role.cta')} primaryDisabled={!roleChoice || submitting} onPrimary={chooseRole}>
+        <p className={bodyClass}>{tSpace('role.body')}</p>
+        <div role="radiogroup" aria-label={tSpace('role.title')} className="mt-5 flex flex-col gap-2.5">
+          {roles.map((r) => {
+            const on = r.value === roleChoice;
+            return (
+              <button
+                key={r.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setRoleChoice(r.value)}
+                className={`flex flex-col gap-1 rounded-[18px] border-2 bg-warm-100 px-4 py-4 text-left transition-colors ${on ? 'border-ink' : 'border-warm-300'}`}
+              >
+                <span className="text-[16px] font-bold text-ink">{r.title}</span>
+                <span className="text-[13px] leading-snug text-warm-500">{r.body}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-[12.5px] text-warm-500">{tSpace('role.final')}</p>
+      </OnbStep>
+    );
+  }
+
+  if (key === 'her_welcome') {
+    return (
+      <OnbStep index={step} total={TOTAL} eyebrow={tSpace('her.welcome_eyebrow')} title={tSpace('her.welcome_title')} cta={tSpace('her.welcome_cta')} onPrimary={next}>
+        <p className={bodyClass}>{tSpace('her.welcome_body')}</p>
+        <p className={`mt-3 ${bodyClass}`}>{tSpace('her.welcome_body2')}</p>
+        <p className="mt-5 text-[14px] font-semibold leading-relaxed text-ink">{tSpace('her.welcome_private')}</p>
+      </OnbStep>
+    );
+  }
+
+  if (key === 'her_invite') {
+    return (
+      <OnbStep
+        index={step}
+        total={TOTAL}
+        eyebrow={tSpace('invite_step.her_eyebrow')}
+        title={tSpace('invite_step.her_title')}
+        cta={invitedEmail ? t('step4.cta') : tSpace('invite_step.her_later')}
+        primaryDisabled={submitting}
+        onPrimary={finishHer}
+        onBack={back}
+      >
+        <p className={`mb-5 ${bodyClass}`}>{tSpace('invite_step.her_body')}</p>
+        {invitedEmail ? (
+          <p className="rounded-[14px] bg-warm-100 px-4 py-3 text-[14px] text-ink">✓ {tSpace('invite_step.sent', { email: invitedEmail })}</p>
+        ) : (
+          <InviteForm label={tSpace('invite_step.her_email_label')} cta={tSpace('invite_step.her_send')} onSent={(_, email) => setInvitedEmail(email)} />
+        )}
+      </OnbStep>
+    );
+  }
+
+  if (key === 'welcome') {
+    return (
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step1.eyebrow')} title={t('step1.title')} cta={t('step1.cta')} onPrimary={next}>
         <p className={bodyClass}>{t('step1.body')}</p>
         <p className={`mt-3 ${bodyClass}`}>{t('step1.body2')}</p>
         <p className="mt-5 text-[15px] font-semibold leading-relaxed text-ink">{t('step1.tagline')}</p>
@@ -139,34 +256,36 @@ export default function Onboarding() {
     );
   }
 
-  if (step === 1) {
+  if (key === 'invite') {
     return (
       <OnbStep
-        index={1}
+        index={step}
         total={TOTAL}
-        eyebrow={t('step2.eyebrow')}
-        title={t('step2.title')}
-        cta={t('step2.cta')}
-        primaryDisabled={!pact}
-        onPrimary={savePact}
+        eyebrow={tSpace('invite_step.eyebrow')}
+        title={tSpace('invite_step.title')}
+        cta={invitedEmail ? t('step2.cta') : tSpace('invite_step.later')}
+        onPrimary={next}
         onBack={back}
       >
-        <div className="flex flex-col gap-4">
-          <p className={bodyClass}>{t('step2.body1')}</p>
-          <p className={bodyClass}>{t('step2.body2')}</p>
-          <div className="mt-2 flex flex-col gap-2">
-            <PactChoice label={t('step2.choice_soon')} selected={pact === 'soon'} onClick={() => setPact('soon')} />
-            <PactChoice label={t('step2.choice_already')} selected={pact === 'already'} onClick={() => setPact('already')} />
+        <div className="flex flex-col gap-3">
+          <p className={bodyClass}>{tSpace('invite_step.body1')}</p>
+          <p className={bodyClass}>{tSpace('invite_step.body2')}</p>
+          <p className="text-[14px] font-semibold leading-relaxed text-ink">{tSpace('invite_step.body3', { days: GRACE_DAYS })}</p>
+          <div className="mt-2">
+            {invitedEmail ? (
+              <p className="rounded-[14px] bg-warm-100 px-4 py-3 text-[14px] text-ink">✓ {tSpace('invite_step.sent', { email: invitedEmail })}</p>
+            ) : (
+              <InviteForm label={tSpace('invite_step.email_label')} cta={tSpace('invite_step.send')} onSent={(_, email) => setInvitedEmail(email)} />
+            )}
           </div>
-          <p className="text-[12.5px] text-warm-500">{t('step2.change_later')}</p>
         </div>
       </OnbStep>
     );
   }
 
-  if (step === 2) {
+  if (key === 'level') {
     return (
-      <OnbStep index={2} total={TOTAL} eyebrow={t('step_partner.eyebrow')} title={t('step_partner.title')} cta={t('step_partner.cta')} onPrimary={saveProfile} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step_partner.eyebrow')} title={isHer ? tSpace('her.level_title') : t('step_partner.title')} cta={t('step_partner.cta')} onPrimary={saveProfile} onBack={back}>
         <p className="mb-4 text-[14px] leading-relaxed text-warm-500">{t('step_partner.body')}</p>
         <div role="radiogroup" aria-label={t('step_partner.title')} className="flex flex-col gap-2">
           {LEVELS.map((l) => {
@@ -186,33 +305,37 @@ export default function Onboarding() {
             );
           })}
         </div>
-        <div className="mt-6 flex flex-col gap-1.5">
-          <label htmlFor="onb-nickname" className="text-[13px] font-medium text-ink-soft">
-            {t('step_partner.nickname_label')} <span className="font-normal text-warm-500">{t('step_partner.optional')}</span>
-          </label>
-          <input id="onb-nickname" type="text" maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} aria-describedby="onb-nickname-hint" className={inputClass} />
-          <p id="onb-nickname-hint" className="text-[12px] leading-snug text-warm-500">{t('step_partner.nickname_hint')}</p>
-        </div>
-        <div className="mt-5 flex flex-col gap-1.5">
-          <div className="text-[13px] font-medium text-ink-soft">{t('step_partner.pronouns_label')}</div>
-          <Segmented
-            options={PRONOUNS}
-            value={pronouns}
-            onChange={setPronouns}
-            label={t('step_partner.pronouns_label')}
-            labelOf={(p) => tCommon(`partner.pronoun.${p}`).toLowerCase()}
-          />
-        </div>
+        {!isHer && (
+          <>
+          <div className="mt-6 flex flex-col gap-1.5">
+            <label htmlFor="onb-nickname" className="text-[13px] font-medium text-ink-soft">
+              {t('step_partner.nickname_label')} <span className="font-normal text-warm-500">{t('step_partner.optional')}</span>
+            </label>
+            <input id="onb-nickname" type="text" maxLength={40} value={nickname} onChange={(e) => setNickname(e.target.value)} aria-describedby="onb-nickname-hint" className={inputClass} />
+            <p id="onb-nickname-hint" className="text-[12px] leading-snug text-warm-500">{t('step_partner.nickname_hint')}</p>
+          </div>
+          <div className="mt-5 flex flex-col gap-1.5">
+            <div className="text-[13px] font-medium text-ink-soft">{t('step_partner.pronouns_label')}</div>
+            <Segmented
+              options={PRONOUNS}
+              value={pronouns}
+              onChange={setPronouns}
+              label={t('step_partner.pronouns_label')}
+              labelOf={(p) => tCommon(`partner.pronoun.${p}`).toLowerCase()}
+            />
+          </div>
+          </>
+        )}
       </OnbStep>
     );
   }
 
-  if (step === 3) {
+  if (key === 'day') {
     const bounds = zoneBounds(28);
     const b = bounds[zone];
     const mid = b ? Math.round((b[0] + b[1]) / 2) : 14;
     return (
-      <OnbStep index={3} total={TOTAL} eyebrow={t('step3.eyebrow')} title={t('step3.title')} cta={t('step3.cta')} onPrimary={next} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step3.eyebrow')} title={isHer ? tSpace('her.day_title') : t('step3.title')} cta={t('step3.cta')} onPrimary={next} onBack={back}>
         <p className="mb-3 text-[14px] leading-relaxed text-warm-500">{t('step3.body')}</p>
         <CycleDial dayInCycle={mid > 28 ? mid - 28 : mid} cycleLength={28} phase={ZONE_PHASE[zone]} zoneEndsIn={null} size={210} />
         <div className="mt-3 grid grid-cols-4 gap-1.5">
@@ -246,9 +369,9 @@ export default function Onboarding() {
     );
   }
 
-  if (step === 4) {
+  if (key === 'obs') {
     return (
-      <OnbStep index={4} total={TOTAL} eyebrow={t('step_obs.eyebrow')} title={t('step_obs.title')} cta={t('step_obs.cta')} onPrimary={next} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step_obs.eyebrow')} title={t('step_obs.title')} cta={t('step_obs.cta')} onPrimary={next} onBack={back}>
         <div className="flex flex-col gap-5">
           <div>
             <div className="hd-caps mb-1.5 text-warm-500">{t('step_obs.obs_label')}</div>
@@ -263,9 +386,9 @@ export default function Onboarding() {
     );
   }
 
-  if (step === 5) {
+  if (key === 'first') {
     return (
-      <OnbStep index={5} total={TOTAL} eyebrow={t('step4.eyebrow')} title={t('step4.title')} cta={t('step4.cta_next')} onPrimary={next} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step4.eyebrow')} title={isHer ? tSpace('her.date_title') : t('step4.title')} cta={t('step4.cta_next')} primaryDisabled={submitting} onPrimary={isHer ? saveFirstEntry : next} onBack={back}>
         <p className="mb-5 text-[13.5px] leading-relaxed text-warm-500">{t('step4.body')}</p>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
@@ -275,17 +398,17 @@ export default function Onboarding() {
               <input type="checkbox" checked={unknownDate} onChange={(e) => setUnknownDate(e.target.checked)} className="h-5 w-5" style={{ accentColor: 'var(--color-ink)' }} />
               {t('step4.unknown')}
             </label>
-            {unknownDate && <p className="rounded-[14px] bg-warm-100 px-3.5 py-3 text-[13px] leading-snug text-ink-soft">{t('step4.unknown_hint')}</p>}
+            {unknownDate && <p className="rounded-[14px] bg-warm-100 px-3.5 py-3 text-[13px] leading-snug text-ink-soft">{isHer ? tSpace('her.unknown_hint') : t('step4.unknown_hint')}</p>}
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="onb-length" className="text-[13px] font-medium text-ink-soft">
-              {t('step4.length_label')}
+              {isHer ? tSpace('her.length_label') : t('step4.length_label')}
             </label>
             <input id="onb-length" type="number" min={15} max={50} inputMode="numeric" value={length} onChange={(e) => setLength(e.target.value)} aria-describedby="onb-length-hint" className={inputClass} />
             <p id="onb-length-hint" className="text-[12px] text-warm-500">{t('step4.length_hint')}</p>
           </div>
           <div className="flex flex-col gap-1.5">
-            <div className="text-[13px] font-medium text-ink-soft">{t('step4.contraception_label')}</div>
+            <div className="text-[13px] font-medium text-ink-soft">{isHer ? tSpace('her.contraception_label') : t('step4.contraception_label')}</div>
             <Segmented
               options={CONTRACEPTION}
               value={contraception}
@@ -305,7 +428,7 @@ export default function Onboarding() {
 
   return (
     <OnbStep
-      index={6}
+      index={step}
       total={TOTAL}
       eyebrow={t('step_tools.eyebrow')}
       title={t('step_tools.title')}

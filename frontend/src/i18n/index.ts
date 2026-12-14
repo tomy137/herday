@@ -16,6 +16,7 @@ import frJournal from './locales/fr/journal.json';
 import frEchoes from './locales/fr/echoes.json';
 import frOnboarding from './locales/fr/onboarding.json';
 import frWelcome from './locales/fr/welcome.json';
+import frSpace from './locales/fr/space.json';
 
 // EN
 import enCommon from './locales/en/common.json';
@@ -31,6 +32,7 @@ import enJournal from './locales/en/journal.json';
 import enEchoes from './locales/en/echoes.json';
 import enOnboarding from './locales/en/onboarding.json';
 import enWelcome from './locales/en/welcome.json';
+import enSpace from './locales/en/space.json';
 
 // DE
 import deCommon from './locales/de/common.json';
@@ -46,6 +48,7 @@ import deJournal from './locales/de/journal.json';
 import deEchoes from './locales/de/echoes.json';
 import deOnboarding from './locales/de/onboarding.json';
 import deWelcome from './locales/de/welcome.json';
+import deSpace from './locales/de/space.json';
 
 i18n
   .use(LanguageDetector)
@@ -66,6 +69,7 @@ i18n
         echoes: frEchoes,
         onboarding: frOnboarding,
         welcome: frWelcome,
+        space: frSpace,
       },
       en: {
         common: enCommon,
@@ -81,6 +85,7 @@ i18n
         echoes: enEchoes,
         onboarding: enOnboarding,
         welcome: enWelcome,
+        space: enSpace,
       },
       de: {
         common: deCommon,
@@ -96,10 +101,11 @@ i18n
         echoes: deEchoes,
         onboarding: deOnboarding,
         welcome: deWelcome,
+        space: deSpace,
       },
     },
     fallbackLng: 'fr',
-    ns: ['common', 'dashboard', 'calendar', 'events', 'tips', 'auth', 'settings', 'info', 'phases', 'journal', 'echoes', 'onboarding', 'welcome'],
+    ns: ['common', 'dashboard', 'calendar', 'events', 'tips', 'auth', 'settings', 'info', 'phases', 'journal', 'echoes', 'onboarding', 'welcome', 'space'],
     defaultNS: 'common',
     detection: {
       order: ['querystring', 'localStorage', 'navigator'],

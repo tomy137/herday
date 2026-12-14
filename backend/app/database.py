@@ -97,5 +97,8 @@ async def create_db_and_tables() -> None:
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
     """Yield an async database session."""
-    async with AsyncSession(engine) as session:
+    # expire_on_commit=False: handlers keep reading ORM objects after a commit
+    # (e.g. the couple space status after an invite); with async sessions an
+    # expired attribute would trigger an implicit reload → MissingGreenlet.
+    async with AsyncSession(engine, expire_on_commit=False) as session:
         yield session

@@ -148,6 +148,26 @@ export const api = {
     current: () => request<EchoAggregate>('/echoes/current'),
     forPhase: (phase: string) => request<EchoAggregate>(`/echoes/${phase}`),
   },
+  space: {
+    get: () => request<SpaceStatus>('/space'),
+    setRole: (role: SpaceRole) =>
+      request<SpaceStatus>('/space/role', { method: 'POST', body: JSON.stringify({ role }) }),
+    invite: (email: string) =>
+      request<SpaceStatus>('/space/invite', { method: 'POST', body: JSON.stringify({ email }) }),
+    inviteInfo: (token: string) => request<InviteInfo>(`/invite/${encodeURIComponent(token)}`),
+    accept: (token: string, keep?: 'theirs' | 'mine') =>
+      request(`/invite/${encodeURIComponent(token)}/accept`, {
+        method: 'POST',
+        body: JSON.stringify(keep ? { keep } : {}),
+      }),
+    decline: (token: string) =>
+      request(`/invite/${encodeURIComponent(token)}/decline`, { method: 'POST' }),
+    resolveImport: (action: 'import' | 'discard') =>
+      request<SpaceStatus>('/space/import', { method: 'POST', body: JSON.stringify({ action }) }),
+    removeMember: (id: string) => request<SpaceStatus>(`/space/members/${id}`, { method: 'DELETE' }),
+    leave: () => request('/space/leave', { method: 'POST' }),
+    export: () => request<Record<string, unknown>>('/space/export'),
+  },
   users: {
     me: () => request<User>('/users/me'),
     update: (data: UserUpdate) =>
@@ -268,6 +288,40 @@ export interface User {
   expertise_level: ExpertiseLevel | null;
   contraception: Contraception | null;
   created_at: string;
+  /** Couple space: null until chosen at onboarding. */
+  role: SpaceRole | null;
+  is_owner: boolean;
+  /** A declined invitation stays "pending" — never revealed. */
+  consent_status: 'pending' | 'granted';
+  /** Observer without consent past the grace period: cycle data is off-limits. */
+  locked: boolean;
+  grace_until: string | null;
+}
+
+export type SpaceRole = 'menstruating' | 'observer';
+
+export interface SpaceMember {
+  id: string;
+  email: string;
+  role: SpaceRole | null;
+  is_me: boolean;
+}
+
+export interface SpaceStatus {
+  role: SpaceRole | null;
+  is_owner: boolean;
+  consent_status: 'pending' | 'granted';
+  locked: boolean;
+  grace_until: string | null;
+  members: SpaceMember[];
+  invite: { email: string; role: SpaceRole; sent_at: string | null; can_resend: boolean } | null;
+  import_candidate_cycles: number | null;
+}
+
+export interface InviteInfo {
+  inviter_email: string | null;
+  invitee_email: string;
+  invitee_role: SpaceRole;
 }
 
 export type Pronouns = 'elle' | 'il' | 'iel';
