@@ -16,6 +16,7 @@ import Login from './pages/Login';
 import Verify from './pages/Verify';
 import Welcome from './pages/Welcome';
 import Invite from './pages/Invite';
+import Help from './pages/Help';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -41,6 +42,13 @@ function OnboardingGate({ children }: { children: React.ReactNode }) {
   if (!user?.role || (user.transparency_status === 'not_yet' && !hasCycles)) {
     return <Navigate to="/onboarding" replace />;
   }
+  return children;
+}
+
+/** Pages that only exist for the menstruating person (check-in help). */
+function HerRoute({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  if (user?.role !== 'menstruating') return <Navigate to="/" replace />;
   return children;
 }
 
@@ -90,6 +98,7 @@ function AppRoutes() {
           <Route path="/echoes" element={<Echoes />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/info" element={<Info />} />
+          <Route path="/aide" element={<HerRoute><Help /></HerRoute>} />
         </Route>
       </Routes>
     </>

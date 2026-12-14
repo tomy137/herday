@@ -168,6 +168,16 @@ export const api = {
     leave: () => request('/space/leave', { method: 'POST' }),
     export: () => request<Record<string, unknown>>('/space/export'),
   },
+  wellbeing: {
+    due: () => request<{ due: boolean }>('/wellbeing/due'),
+    answer: (level: WellbeingLevel | null) =>
+      request('/wellbeing', { method: 'POST', body: JSON.stringify({ level }) }),
+    history: () => request<{ date: string; level: WellbeingLevel | null; note: string | null }[]>('/wellbeing/history'),
+    erase: () => request('/wellbeing/history', { method: 'DELETE' }),
+    prefs: () => request<{ enabled: boolean }>('/wellbeing/prefs'),
+    setPrefs: (enabled: boolean) =>
+      request<{ enabled: boolean }>('/wellbeing/prefs', { method: 'PUT', body: JSON.stringify({ enabled }) }),
+  },
   users: {
     me: () => request<User>('/users/me'),
     update: (data: UserUpdate) =>
@@ -299,6 +309,8 @@ export interface User {
 }
 
 export type SpaceRole = 'menstruating' | 'observer';
+
+export type WellbeingLevel = 'vert' | 'orange' | 'rouge';
 
 export interface SpaceMember {
   id: string;

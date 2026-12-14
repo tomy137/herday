@@ -147,5 +147,42 @@
   },
   "settings_her": {
     "her_data": "Mein Zyklus"
+  },
+  "wellbeing": {
+    "eyebrow": "Nur für dich",
+    "title": "Und dir, geht es dir gut?",
+    "body": "In den letzten Wochen fühlst du dich in deiner Beziehung eher…",
+    "vert": "Gut: respektiert, gehört, frei",
+    "orange": "Manchmal unwohl: Vorwürfe, Eifersucht, Druck",
+    "rouge": "Ich habe Angst oder fühle mich herabgesetzt, kontrolliert oder bedroht",
+    "later": "Später",
+    "private": "Deine Antwort bleibt nur bei dir: Dein Partner oder deine Partnerin erfährt nichts davon.",
+    "thanks": "Danke. Du findest das in deinen Einstellungen unter „Meine Begleitung“."
+  },
+  "help": {
+    "eyebrow": "Hilfe",
+    "title": "Du bist nicht allein.",
+    "body": "Was du erlebst, ist nicht normal und nicht deine Schuld. Geschulte Menschen hören dir zu, kostenlos und anonym, ohne etwas für dich zu entscheiden.",
+    "quick_exit": "Schnell verlassen",
+    "source": "Frage angelehnt an das „Violentomètre“ (Gewaltbarometer) des Centre Hubertine Auclert und französischer Beobachtungsstellen für Gewalt gegen Frauen.",
+    "violentometre": "Mehr zum Violentomètre (Französisch)",
+    "privacy": "HerDays kontaktiert niemanden für dich und warnt nie deinen Partner oder deine Partnerin."
+  },
+  "followup": {
+    "group": "Meine Begleitung",
+    "hint": "Ab und zu eine Frage zu deiner Beziehung. Nur für dich sichtbar; deine Antworten werden auf dem HerDays-Server verschlüsselt.",
+    "toggle": "Frag mich ab und zu",
+    "on": "An",
+    "off": "Aus",
+    "history": "Meine Antworten",
+    "empty": "Noch keine Antworten.",
+    "level_vert": "Gut",
+    "level_orange": "Unwohl",
+    "level_rouge": "Angst",
+    "erase": "Meine Antworten löschen",
+    "erase_confirm": "Alle deine Antworten werden endgültig gelöscht. Bestätigen?",
+    "erase_final": "Löschen",
+    "erased": "Antworten gelöscht",
+    "help": "Hilfe finden"
   }
 }

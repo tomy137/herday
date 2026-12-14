@@ -147,5 +147,42 @@
   },
   "settings_her": {
     "her_data": "Mon cycle"
+  },
+  "wellbeing": {
+    "eyebrow": "Rien que pour toi",
+    "title": "Et toi, ça va ?",
+    "body": "Ces dernières semaines, dans ta relation, tu te sens plutôt…",
+    "vert": "Bien : respectée, écoutée, libre",
+    "orange": "Parfois mal à l'aise : reproches, jalousie, pression",
+    "rouge": "J'ai peur, ou je me sens rabaissée, contrôlée ou menacée",
+    "later": "Plus tard",
+    "private": "Ta réponse reste à toi seule : ton ou ta partenaire n'en sait rien.",
+    "thanks": "Merci. Tu retrouves ce suivi dans tes réglages, rubrique « Mon suivi »."
+  },
+  "help": {
+    "eyebrow": "Ressources",
+    "title": "Tu n'es pas seule.",
+    "body": "Ce que tu vis n'est pas normal et ce n'est pas de ta faute. Des personnes formées peuvent t'écouter, gratuitement et anonymement, sans rien décider à ta place.",
+    "quick_exit": "Sortie rapide",
+    "source": "Question inspirée du violentomètre, créé par le Centre Hubertine Auclert, l'Observatoire des violences envers les femmes de Seine-Saint-Denis et l'Observatoire parisien des violences faites aux femmes.",
+    "violentometre": "Découvrir le violentomètre",
+    "privacy": "HerDays ne contacte personne à ta place et n'avertit jamais ton ou ta partenaire."
+  },
+  "followup": {
+    "group": "Mon suivi",
+    "hint": "De temps en temps, une question sur ta relation. Visible de toi seule ; tes réponses sont chiffrées sur le serveur de HerDays.",
+    "toggle": "Me poser la question de temps en temps",
+    "on": "Activé",
+    "off": "Désactivé",
+    "history": "Mes réponses",
+    "empty": "Aucune réponse pour l'instant.",
+    "level_vert": "Bien",
+    "level_orange": "Mal à l'aise",
+    "level_rouge": "Peur",
+    "erase": "Effacer mes réponses",
+    "erase_confirm": "Toutes tes réponses seront effacées définitivement. Confirmer ?",
+    "erase_final": "Effacer",
+    "erased": "Réponses effacées",
+    "help": "Trouver de l'aide"
   }
 }

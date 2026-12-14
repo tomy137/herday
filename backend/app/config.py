@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./herday.db"
 
     SECRET_KEY: str = "change-me-in-production"
+    # Fernet key for the check-in answers; derived from SECRET_KEY when empty.
+    WELLBEING_KEY: str = ""
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 

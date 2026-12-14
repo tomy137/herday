@@ -147,5 +147,42 @@
   },
   "settings_her": {
     "her_data": "My cycle"
+  },
+  "wellbeing": {
+    "eyebrow": "Just for you",
+    "title": "And you, how are you?",
+    "body": "These past weeks, in your relationship, you mostly feel…",
+    "vert": "Good: respected, listened to, free",
+    "orange": "Sometimes uneasy: blame, jealousy, pressure",
+    "rouge": "I'm afraid, or I feel belittled, controlled or threatened",
+    "later": "Later",
+    "private": "Your answer stays yours alone: your partner knows nothing about it.",
+    "thanks": "Thank you. You'll find this in your settings, under « My check-ins »."
+  },
+  "help": {
+    "eyebrow": "Resources",
+    "title": "You are not alone.",
+    "body": "What you're going through is not normal and it's not your fault. Trained people can listen to you, free and anonymously, without deciding anything for you.",
+    "quick_exit": "Quick exit",
+    "source": "Question inspired by the violentomètre (relationship violence scale), created by the Centre Hubertine Auclert and the French observatories of violence against women.",
+    "violentometre": "About the violentomètre (French)",
+    "privacy": "HerDays never contacts anyone on your behalf and never alerts your partner."
+  },
+  "followup": {
+    "group": "My check-ins",
+    "hint": "Now and then, a question about your relationship. Visible to you only; your answers are encrypted on the HerDays server.",
+    "toggle": "Ask me now and then",
+    "on": "On",
+    "off": "Off",
+    "history": "My answers",
+    "empty": "No answers yet.",
+    "level_vert": "Good",
+    "level_orange": "Uneasy",
+    "level_rouge": "Afraid",
+    "erase": "Erase my answers",
+    "erase_confirm": "All your answers will be permanently erased. Confirm?",
+    "erase_final": "Erase",
+    "erased": "Answers erased",
+    "help": "Find help"
   }
 }

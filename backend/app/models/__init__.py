@@ -8,6 +8,7 @@ from app.models.journal import JournalEntry
 from app.models.magic_link import MagicLinkToken
 from app.models.space import Space
 from app.models.user import User
+from app.models.wellbeing import WellbeingCheck, WellbeingPref
 
 __all__ = [
     "BetaSignup",
@@ -17,4 +18,6 @@ __all__ = [
     "MagicLinkToken",
     "Space",
     "User",
+    "WellbeingCheck",
+    "WellbeingPref",
 ]

@@ -410,6 +410,10 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
     for entry in rows.all():
         await session.delete(entry)
 
+    from app.services.wellbeing import erase as erase_wellbeing
+
+    await erase_wellbeing(user, session)
+
     if space is not None:
         is_owner = space.owner_user_id == user.id
         if is_owner or not others:

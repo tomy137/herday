@@ -13,6 +13,7 @@ import Header from '../components/layout/Header';
 import EchoCard from '../components/home/EchoCard';
 import CycleDial from '../components/home/CycleDial';
 import FlatCycleChart from '../components/home/FlatCycleChart';
+import WellbeingCard from '../components/wellbeing/WellbeingCard';
 import BottomSheet from '../components/ui/BottomSheet';
 import ConfidenceBadge from '../components/ui/ConfidenceBadge';
 import { useToast } from '../components/ui/Toast';
@@ -321,6 +322,9 @@ export default function Home() {
             <FlatCycleChart dayInCycle={info.day_in_cycle} cycleLength={info.cycle_length} phase={phase} />
           </div>
         </div>
+
+        {/* Her private check-in (never rendered, never fetched on the partner's side). */}
+        {user?.role === 'menstruating' && <WellbeingCard />}
 
         <div className="rounded-[20px] bg-warm-100 px-4 py-4">
           {user?.role === 'menstruating' && (

@@ -11,6 +11,7 @@ import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
 import SpaceSettings from '../components/space/SpaceSettings';
+import FollowUpSettings from '../components/wellbeing/FollowUpSettings';
 import BottomSheet from '../components/ui/BottomSheet';
 import { formatDate, parseDate, today } from '../lib/date-utils';
 import { openDatePicker } from '../lib/date-input';
@@ -218,6 +219,9 @@ export default function Settings() {
             labelOf={(c) => t(`her_data.contraception_options.${c}`)}
           />
         </SettingsGroup>
+
+        {/* Her private check-in history (never shown on the partner's side) */}
+        {isHer && <FollowUpSettings />}
 
         {/* Shared calendar (living iCal feed) */}
         <CalendarFeedSettings />
