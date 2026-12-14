@@ -40,7 +40,10 @@
     "not_helped_label": "Ce qui n'a pas aidé",
     "not_helped_placeholder": "Ex. j'ai argumenté sur la to-do du week-end",
     "save": "Enregistrer",
-    "entry": "Entrée"
+    "entry": "Entrée",
+    "disclaimer_il": "Note ce que tu as observé. Pas ce qu'il ressent — tu ne sais pas. Pas de jugement.",
+    "disclaimer_iel": "Note ce que tu as observé. Pas ce qu'iel ressent — tu ne sais pas. Pas de jugement.",
+    "disclaimer_name": "Note ce que tu as observé. Pas ce que {{name}} ressent — tu ne sais pas. Pas de jugement."
   },
   "definitions": {
     "dispute": "Un désaccord ou une tension entre vous, même brève.",

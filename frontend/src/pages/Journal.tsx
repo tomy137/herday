@@ -176,7 +176,11 @@ export default function Journal() {
           </button>
         </div>
 
-        <p className="text-[13.5px] leading-snug text-warm-500">{isHer ? tSpace('journal.disclaimer_her') : t('full.disclaimer')}</p>
+        <p className="text-[13.5px] leading-snug text-warm-500">{isHer
+          ? tSpace('journal.disclaimer_her')
+          : partner.nickname
+            ? t('full.disclaimer_name', { name: partner.nickname })
+            : t('full.disclaimer', { context: partner.pronouns === 'elle' ? undefined : partner.pronouns })}</p>
 
         {partnerEntry && (
           <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={aboutPartner('partner_title')}>

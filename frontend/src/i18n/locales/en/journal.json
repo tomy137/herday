@@ -40,7 +40,10 @@
     "not_helped_label": "What didn't help",
     "not_helped_placeholder": "e.g. I argued about the weekend to-do list",
     "save": "Save",
-    "entry": "Entry"
+    "entry": "Entry",
+    "disclaimer_il": "Note what you observed. Not what he feels — you don't know. No judgment.",
+    "disclaimer_iel": "Note what you observed. Not what they feel — you don't know. No judgment.",
+    "disclaimer_name": "Note what you observed. Not what {{name}} feels — you don't know. No judgment."
   },
   "definitions": {
     "dispute": "A disagreement or some tension between you, even brief.",
