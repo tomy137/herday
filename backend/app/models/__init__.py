@@ -6,6 +6,7 @@ from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.journal import JournalEntry
 from app.models.magic_link import MagicLinkToken
+from app.models.space import Space
 from app.models.user import User
 
 __all__ = [
@@ -14,5 +15,6 @@ __all__ = [
     "Event",
     "JournalEntry",
     "MagicLinkToken",
+    "Space",
     "User",
 ]

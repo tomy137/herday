@@ -16,6 +16,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.core.deps import get_current_user
 from app.database import get_session
 from app.main import create_app
+from app.models.space import Space
 from app.models.user import User
 
 TEST_EMAIL = "test@example.com"
@@ -45,8 +46,12 @@ async def session(engine):
 
 @pytest.fixture
 async def user(session: AsyncSession) -> User:
-    u = User(email=TEST_EMAIL)
+    # The test user is a consented observer whose space id equals the user
+    # id, so tests can scope data with ``space_id=user.id``.
+    u = User(email=TEST_EMAIL, role="observer")
+    u.space_id = u.id
     session.add(u)
+    session.add(Space(id=u.id, consent_status="granted"))
     await session.commit()
     await session.refresh(u)
     return u

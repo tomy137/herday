@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import func, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.journal import JournalEntry
 from app.models.user import User
@@ -54,7 +54,7 @@ async def _get_entry(
 
 @router.get("/today", response_model=JournalResponse)
 async def get_today(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Return today's entry, or a normalized empty entry if none yet."""
@@ -67,7 +67,7 @@ async def get_today(
 async def list_entries(
     offset: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """List the user's journal entries (most recent first)."""
@@ -92,7 +92,7 @@ async def list_entries(
 @router.get("/{entry_date}", response_model=JournalResponse)
 async def get_entry(
     entry_date: date,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Return the entry for a given date, or a normalized empty entry."""
@@ -104,7 +104,7 @@ async def get_entry(
 async def upsert_entry(
     entry_date: date,
     body: JournalUpsert,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Create or update the entry for a given date.
@@ -126,6 +126,7 @@ async def upsert_entry(
     if entry is None:
         entry = JournalEntry(
             user_id=user.id,
+            space_id=user.space_id,
             entry_date=entry_date,
             pastilles_json=pastilles_json,
             free_text=body.free_text,
@@ -161,7 +162,7 @@ def _apply(entry: JournalEntry, pastilles_json: str, body: JournalUpsert, now) -
 @router.delete("/{entry_date}", status_code=204)
 async def delete_entry(
     entry_date: date,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Delete the entry for a given date (no-op if absent)."""

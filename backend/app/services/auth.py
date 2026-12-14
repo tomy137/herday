@@ -133,4 +133,9 @@ async def _get_or_create_user(email: str, session: AsyncSession) -> User:
     await session.commit()
     await session.refresh(user)
 
+    # Every account lives in a couple space from day one (role chosen later,
+    # at onboarding). Imported here: the space service depends on this module.
+    from app.services.space import ensure_space
+
+    await ensure_space(user, session)
     return user

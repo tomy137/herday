@@ -65,6 +65,7 @@ def _covering_cycle(cycles_sorted: list[Cycle], d: date) -> Cycle | None:
 
 
 async def aggregate_echoes(
+    space_id: uuid.UUID,
     user_id: uuid.UUID,
     target_date: date,
     session: AsyncSession,
@@ -76,14 +77,17 @@ async def aggregate_echoes(
     ``phases`` normally holds a single sub-phase — the échos screen shows one
     per selector chip, so two chips never share the same content. It accepts
     several so the legacy parent-phase routes keep working.
+
+    Cycle data comes from the couple space; journal entries are the member's
+    own (each partner gets echoes of what *they* wrote).
     """
     cycles_result = await session.exec(
-        select(Cycle).where(Cycle.user_id == user_id).order_by(Cycle.start_date),  # type: ignore[arg-type]
+        select(Cycle).where(Cycle.space_id == space_id).order_by(Cycle.start_date),  # type: ignore[arg-type]
     )
     cycles = list(cycles_result.all())
 
     events_result = await session.exec(
-        select(Event).where(Event.user_id == user_id).order_by(Event.event_date),  # type: ignore[arg-type]
+        select(Event).where(Event.space_id == space_id).order_by(Event.event_date),  # type: ignore[arg-type]
     )
     events = list(events_result.all())
 

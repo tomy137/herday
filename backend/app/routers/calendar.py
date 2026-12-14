@@ -10,13 +10,15 @@ from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.config import settings
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.cycle import Cycle
 from app.models.event import Event
+from app.models.space import Space
 from app.models.user import User
 from app.schemas.calendar import CalendarLabelsUpdate, CalendarSubscription
 from app.services.calendar_ics import compute_blocks, render_ics
+from app.services.space import is_locked
 
 router = APIRouter(prefix="/api/calendar", tags=["calendar"])
 
@@ -54,7 +56,7 @@ async def _persist(user: User, session: AsyncSession) -> None:
 @router.get("/subscription", response_model=CalendarSubscription)
 async def get_subscription(
     request: Request,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
 ):
     """Return the current state of the user's calendar feed."""
     return _subscription(user, request)
@@ -63,7 +65,7 @@ async def get_subscription(
 @router.post("/subscription/enable", response_model=CalendarSubscription)
 async def enable_subscription(
     request: Request,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Enable the feed, minting a secret token on first use."""
@@ -77,7 +79,7 @@ async def enable_subscription(
 @router.post("/subscription/rotate", response_model=CalendarSubscription)
 async def rotate_subscription(
     request: Request,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Rotate the token — the previous URL stops working immediately (revocation)."""
@@ -91,7 +93,7 @@ async def rotate_subscription(
 async def update_subscription(
     body: CalendarLabelsUpdate,
     request: Request,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Update the label style (explicit / discreet)."""
@@ -103,7 +105,7 @@ async def update_subscription(
 @router.delete("/subscription", response_model=CalendarSubscription)
 async def disable_subscription(
     request: Request,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Disable the feed. The token is kept so re-enabling reuses the same URL."""
@@ -129,18 +131,24 @@ async def get_feed(
             detail="error.calendar_feed_not_found",
         )
 
-    cycles_result = await session.exec(
-        select(Cycle)
-        .where(Cycle.user_id == user.id)
-        .order_by(Cycle.start_date),  # type: ignore[arg-type]
-    )
-    cycles = list(cycles_result.all())
-    events_result = await session.exec(
-        select(Event)
-        .where(Event.user_id == user.id)
-        .order_by(Event.event_date),  # type: ignore[arg-type]
-    )
-    events = list(events_result.all())
+    # A locked observer (no consent after the grace period) gets an empty
+    # calendar: the subscription stays valid, it just shows nothing.
+    space = await session.get(Space, user.space_id) if user.space_id else None
+    if space is None or is_locked(user, space):
+        cycles, events = [], []
+    else:
+        cycles_result = await session.exec(
+            select(Cycle)
+            .where(Cycle.space_id == space.id)
+            .order_by(Cycle.start_date),  # type: ignore[arg-type]
+        )
+        cycles = list(cycles_result.all())
+        events_result = await session.exec(
+            select(Event)
+            .where(Event.space_id == space.id)
+            .order_by(Event.event_date),  # type: ignore[arg-type]
+        )
+        events = list(events_result.all())
 
     today = date.today()
     blocks = compute_blocks(cycles, events, today)

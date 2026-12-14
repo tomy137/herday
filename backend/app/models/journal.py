@@ -25,10 +25,15 @@ class JournalEntry(SQLModel, table=True):
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     user_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    space_id: uuid.UUID | None = Field(default=None, index=True)
     entry_date: date = Field(index=True)
     pastilles_json: str = Field(default="[]")
     free_text: str | None = Field(default=None)
     helpful: str | None = Field(default=None)
     not_helpful: str | None = Field(default=None)
+    # Only the author ever sees this.
+    private_note: str | None = Field(default=None)
+    # Written before couple mode, when the journal was private: never shared.
+    legacy_private: bool = Field(default=False)
     created_at: datetime = Field(default_factory=_utcnow)
     updated_at: datetime = Field(default_factory=_utcnow)

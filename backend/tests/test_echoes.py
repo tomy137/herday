@@ -30,9 +30,9 @@ def _journal(user_id, d: date, pastilles, helpful=None, not_helpful=None, free=N
 async def _seed(session: AsyncSession, user: User) -> None:
     # Three confirmed cycles: Jan 1, Jan 29, Feb 26 (the current one).
     for d in (date(2026, 1, 1), date(2026, 1, 29), date(2026, 2, 26)):
-        session.add(Event(user_id=user.id, event_type="period_started", event_date=d))
+        session.add(Event(user_id=user.id, space_id=user.id, event_type="period_started", event_date=d))
     await session.flush()
-    await recalculate_cycles(user.id, session)
+    await recalculate_cycles(user.id, session, user.id)
 
     # Menstrual-phase entries in the two PAST cycles.
     session.add(_journal(user.id, date(2026, 1, 2), ["fatigue", "douleur"],
@@ -51,7 +51,7 @@ async def _seed(session: AsyncSession, user: User) -> None:
 async def test_echoes_aggregate_menstrual(session: AsyncSession, user: User):
     await _seed(session, user)
 
-    echo = await aggregate_echoes(user.id, date(2026, 2, 28), session)
+    echo = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session)
 
     assert echo.parent_phase == "menstrual"
     assert "menstruation" in echo.sub_phases
@@ -82,7 +82,7 @@ async def test_echoes_ignore_blank_entries(session: AsyncSession, user: User):
     session.add(_journal(user.id, date(2026, 1, 3), [], free="   ", helpful=" "))
     await session.commit()
 
-    echo = await aggregate_echoes(user.id, date(2026, 2, 28), session)
+    echo = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session)
 
     assert len(echo.history) == 2  # the blank row adds no occurrence
     assert all(h.note and h.note.strip() for h in echo.history)
@@ -93,7 +93,7 @@ async def test_echoes_ignore_blank_entries(session: AsyncSession, user: User):
 
 async def test_echoes_explicit_phase(session: AsyncSession, user: User):
     await _seed(session, user)
-    echo = await aggregate_echoes(user.id, date(2026, 2, 28), session, phases=["ovulation"])
+    echo = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session, phases=["ovulation"])
     assert echo.sub_phases == ["ovulation"]
     assert echo.parent_phase == "ovulatory"
     # The ovulatory entry sits in the current cycle's PAST? No — Jan 15 is cycle 1.
@@ -134,11 +134,9 @@ async def test_echoes_split_sibling_subphases(session: AsyncSession, user: User)
     session.add(_journal(user.id, pre_ovulatory_day, ["energie"], free="note pré-ovulatoire"))
     await session.commit()
 
-    post = await aggregate_echoes(
-        user.id, date(2026, 2, 28), session, phases=["post_menstrual"]
+    post = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session, phases=["post_menstrual"]
     )
-    pre = await aggregate_echoes(
-        user.id, date(2026, 2, 28), session, phases=["pre_ovulatory"]
+    pre = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session, phases=["pre_ovulatory"]
     )
 
     assert [h.note for h in post.history] == ["note post-menstruelle"]
@@ -170,8 +168,7 @@ async def test_echoes_parent_key_still_groups(session: AsyncSession, user: User)
     )
     await session.commit()
 
-    echo = await aggregate_echoes(
-        user.id, date(2026, 2, 28), session, phases=sub_phases_of("follicular")
+    echo = await aggregate_echoes(user.id, user.id, date(2026, 2, 28), session, phases=sub_phases_of("follicular")
     )
     assert sorted(echo.sub_phases) == ["post_menstrual", "pre_ovulatory"]
     assert sorted(f.pastille for f in echo.frequent) == ["energie", "rires"]

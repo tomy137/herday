@@ -6,7 +6,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.user import User
 from app.schemas.echo import EchoResponse
@@ -21,17 +21,17 @@ _PARENTS = set(PARENT_OF_SUBPHASE.values())
 
 @router.get("/current", response_model=EchoResponse)
 async def get_current_echoes(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Échos for the user's current sub-phase (today)."""
-    return await aggregate_echoes(user.id, date.today(), session)
+    return await aggregate_echoes(user.space_id, user.id, date.today(), session)
 
 
 @router.get("/{phase}", response_model=EchoResponse)
 async def get_echoes_for_phase(
     phase: str,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Échos for one sub-phase (menstruation|post_menstrual|…).
@@ -49,4 +49,4 @@ async def get_echoes_for_phase(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="error.invalid_phase",
         )
-    return await aggregate_echoes(user.id, date.today(), session, phases=phases)
+    return await aggregate_echoes(user.space_id, user.id, date.today(), session, phases=phases)

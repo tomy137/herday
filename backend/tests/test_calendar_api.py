@@ -20,9 +20,9 @@ async def _seed_confident(session: AsyncSession, user: User) -> None:
     """Three monthly periods ending near today → predictable future blocks."""
     today = date.today()
     for start in (today - timedelta(days=56), today - timedelta(days=28), today):
-        session.add(Event(user_id=user.id, event_type="period_started", event_date=start))
+        session.add(Event(user_id=user.id, space_id=user.id, event_type="period_started", event_date=start))
     await session.flush()
-    await recalculate_cycles(user.id, session)
+    await recalculate_cycles(user.id, session, user.id)
     await session.commit()
 
 

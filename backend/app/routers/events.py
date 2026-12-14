@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import func, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.event import Event
 from app.models.user import User
@@ -38,7 +38,7 @@ def _event_to_response(event: Event) -> EventResponse:
 async def list_events(
     offset: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """List events for the current user (paginated)."""
@@ -46,7 +46,7 @@ async def list_events(
     count_stmt = (
         select(func.count())
         .select_from(Event)
-        .where(Event.user_id == user.id)
+        .where(Event.space_id == user.space_id)
     )
     total_result = await session.exec(count_stmt)
     total = total_result.one()
@@ -54,7 +54,7 @@ async def list_events(
     # Fetch page
     stmt = (
         select(Event)
-        .where(Event.user_id == user.id)
+        .where(Event.space_id == user.space_id)
         .order_by(Event.event_date.desc())  # type: ignore[union-attr]
         .offset(offset)
         .limit(limit)
@@ -71,7 +71,7 @@ async def list_events(
 @router.post("", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
 async def create_event(
     body: EventCreate,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Create a new event and recalculate cycles."""
@@ -81,6 +81,7 @@ async def create_event(
 
     event = Event(
         user_id=user.id,
+        space_id=user.space_id,
         event_type=body.event_type,
         event_date=body.event_date,
         metadata_json=metadata_json,
@@ -90,7 +91,7 @@ async def create_event(
     await session.flush()
 
     # Recalculate cycles after new event
-    await recalculate_cycles(user.id, session)
+    await recalculate_cycles(user.space_id, session, user.id)
     await session.commit()
     await session.refresh(event)
 
@@ -101,7 +102,7 @@ async def create_event(
 async def update_event(
     event_id: uuid.UUID,
     body: EventUpdate,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Correct an event's date (e.g. the last period start) and recalculate cycles.
@@ -110,7 +111,7 @@ async def update_event(
     ``MIN_CYCLE_LENGTH`` days of another period start (that would open a
     biologically impossible cycle — almost always a typo).
     """
-    stmt = select(Event).where(Event.id == event_id, Event.user_id == user.id)
+    stmt = select(Event).where(Event.id == event_id, Event.space_id == user.space_id)
     event = (await session.exec(stmt)).first()
     if event is None:
         raise HTTPException(
@@ -128,7 +129,7 @@ async def update_event(
     if event.event_type == "period_started":
         others = await session.exec(
             select(Event).where(
-                Event.user_id == user.id,
+                Event.space_id == user.space_id,
                 Event.event_type == "period_started",
                 Event.id != event.id,
             )
@@ -143,7 +144,7 @@ async def update_event(
     event.event_date = body.event_date
     session.add(event)
     await session.flush()
-    await recalculate_cycles(user.id, session)
+    await recalculate_cycles(user.space_id, session, user.id)
     await session.commit()
     await session.refresh(event)
     return _event_to_response(event)
@@ -152,11 +153,11 @@ async def update_event(
 @router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_event(
     event_id: uuid.UUID,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Delete an event and recalculate cycles."""
-    stmt = select(Event).where(Event.id == event_id, Event.user_id == user.id)
+    stmt = select(Event).where(Event.id == event_id, Event.space_id == user.space_id)
     result = await session.exec(stmt)
     event = result.first()
 
@@ -170,5 +171,5 @@ async def delete_event(
     await session.flush()
 
     # Recalculate cycles after deletion
-    await recalculate_cycles(user.id, session)
+    await recalculate_cycles(user.space_id, session, user.id)
     await session.commit()

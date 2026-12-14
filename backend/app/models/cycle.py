@@ -18,6 +18,8 @@ class Cycle(SQLModel, table=True):
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     user_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    # Shared data is scoped by space; user_id keeps the author.
+    space_id: uuid.UUID | None = Field(default=None, index=True)
     start_date: date
     end_date: date | None = Field(default=None)
     period_duration: int | None = Field(default=None)

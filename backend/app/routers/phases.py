@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.cycle import Cycle
 from app.models.event import Event
@@ -20,20 +20,20 @@ router = APIRouter(prefix="/api/phases", tags=["phases"])
 
 @router.get("/today", response_model=PhaseInfo)
 async def get_today_phase(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Get the phase information for today."""
     cycles_result = await session.exec(
         select(Cycle)
-        .where(Cycle.user_id == user.id)
+        .where(Cycle.space_id == user.space_id)
         .order_by(Cycle.start_date),  # type: ignore[arg-type]
     )
     cycles = cycles_result.all()
 
     events_result = await session.exec(
         select(Event)
-        .where(Event.user_id == user.id)
+        .where(Event.space_id == user.space_id)
         .order_by(Event.event_date),  # type: ignore[arg-type]
     )
     events = events_result.all()
@@ -49,7 +49,7 @@ async def get_calendar(
         description="Month in YYYY-MM format",
         pattern=r"^\d{4}-\d{2}$",
     ),
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Get phase and event data for each day of a given month."""
@@ -65,5 +65,5 @@ async def get_calendar(
             detail="error.invalid_month_format",
         )
 
-    days = await calculate_calendar_month(year_int, month_int, user.id, session)
+    days = await calculate_calendar_month(year_int, month_int, user.space_id, user.id, session)
     return CalendarMonth(days=days)

@@ -76,6 +76,7 @@ def _make_event(
 ) -> Event:
     return Event(
         user_id=user_id,
+        space_id=user_id,
         event_type=event_type,
         event_date=event_date,
         confidence=confidence,
@@ -89,7 +90,7 @@ def _make_event(
 
 async def test_no_events_returns_unknown(session: AsyncSession, user: User):
     """With no events, recalculate produces no cycles and state is UNKNOWN."""
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
     assert cycles == []
     assert get_system_state(cycles) == SystemState.UNKNOWN
 
@@ -103,7 +104,7 @@ async def test_single_period_started_creates_cycle(
     session.add(event)
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     assert len(cycles) == 1
     assert cycles[0].source == "confirmed"
@@ -117,7 +118,7 @@ async def test_period_started_and_ended(session: AsyncSession, user: User):
     session.add(_make_event(user.id, "period_ended", date(2026, 1, 5)))
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     assert len(cycles) == 1
     assert cycles[0].period_duration == 5  # Jan 1 to Jan 5 inclusive
@@ -129,7 +130,7 @@ async def test_two_cycles_learning_state(session: AsyncSession, user: User):
     session.add(_make_event(user.id, "period_started", date(2026, 1, 29)))
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     assert len(cycles) == 2
     assert get_system_state(cycles) == SystemState.LEARNING
@@ -151,7 +152,7 @@ async def test_false_alarm_short_cycle_not_counted(
     session.add(_make_event(user.id, "period_started", date(2026, 1, 3)))
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     short = [c for c in cycles if c.cycle_length == 2]
     assert len(short) == 1  # the artefact cycle still exists in history...
@@ -165,7 +166,7 @@ async def test_three_cycles_confident_state(session: AsyncSession, user: User):
     session.add(_make_event(user.id, "period_started", date(2026, 2, 26)))
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     assert len(cycles) == 3
     assert get_system_state(cycles) == SystemState.CONFIDENT
@@ -325,6 +326,7 @@ async def test_cycle_length_info_applies(session: AsyncSession, user: User):
     session.add(
         Event(
             user_id=user.id,
+            space_id=user.id,
             event_type="cycle_length_info",
             event_date=date(2026, 1, 2),
             metadata_json=json.dumps({"cycle_length": 30}),
@@ -332,7 +334,7 @@ async def test_cycle_length_info_applies(session: AsyncSession, user: User):
     )
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
     confirmed = [c for c in cycles if c.source == "confirmed"]
     assert confirmed[0].cycle_length == 30
 
@@ -344,7 +346,7 @@ async def test_long_gap_splits_into_coherent_cycles(session: AsyncSession, user:
     session.add(_make_event(user.id, "period_started", date(2026, 5, 17)))  # +56 days
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     # No cycle remains implausibly long.
     lengths = [c.cycle_length for c in cycles if c.cycle_length is not None]
@@ -368,14 +370,14 @@ async def test_delete_event_recalculates(session: AsyncSession, user: User):
     session.add(e2)
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
     assert len(cycles) == 2
 
     # Delete second event
     await session.delete(e2)
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
     assert len(cycles) == 1
     assert cycles[0].start_date == date(2026, 1, 1)
 
@@ -395,7 +397,7 @@ async def test_period_predicted_adjusts_next_cycle(
     )
     await session.flush()
 
-    cycles = await recalculate_cycles(user.id, session)
+    cycles = await recalculate_cycles(user.id, session, user.id)
 
     assert len(cycles) == 1
     assert cycles[0].source == "inferred"

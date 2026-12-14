@@ -73,3 +73,30 @@ async def get_current_user(
         )
 
     return user
+
+
+async def get_member(
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """The current user with their couple space (created on the fly if missing)."""
+    from app.services.space import Member, ensure_space
+
+    space = await ensure_space(user, session)
+    return Member(user=user, space=space)
+
+
+async def get_active_member(member=Depends(get_member)):
+    """Like ``get_member`` but refuses a locked observer (no consent after the
+    grace period) — used by every route that exposes cycle data."""
+    if member.locked:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="error.consent_required",
+        )
+    return member
+
+
+async def get_active_user(member=Depends(get_active_member)) -> User:
+    """The current, non-locked user; ``user.space_id`` is guaranteed set."""
+    return member.user

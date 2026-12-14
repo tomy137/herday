@@ -89,10 +89,14 @@ def parent_phase_of(phase: Phase | str) -> str:
 
 
 async def recalculate_cycles(
-    user_id: uuid.UUID,
+    space_id: uuid.UUID,
     session: AsyncSession,
+    author_id: uuid.UUID,
 ) -> list[Cycle]:
-    """Rebuild all cycles for a user from their events.
+    """Rebuild all cycles of a couple space from its events.
+
+    ``author_id`` is the member whose action triggered the rebuild; it is only
+    stored as the cycles' ``user_id`` (author), data is scoped by space.
 
     This is the main entry point: every time an event is added or removed
     we recalculate cycles from scratch so the model stays consistent.
@@ -105,9 +109,9 @@ async def recalculate_cycles(
        difference between start dates.
     5. Inferred future cycles are appended using the rolling average.
     """
-    # Delete existing cycles for this user
+    # Delete existing cycles of this space
     existing = await session.exec(
-        select(Cycle).where(Cycle.user_id == user_id),
+        select(Cycle).where(Cycle.space_id == space_id),
     )
     for cycle in existing.all():
         await session.delete(cycle)
@@ -116,7 +120,7 @@ async def recalculate_cycles(
     # Fetch all events ordered by date
     events_result = await session.exec(
         select(Event)
-        .where(Event.user_id == user_id)
+        .where(Event.space_id == space_id)
         .order_by(Event.event_date),  # type: ignore[arg-type]
     )
     events = events_result.all()
@@ -135,7 +139,8 @@ async def recalculate_cycles(
 
             # Open new confirmed cycle
             current_cycle = Cycle(
-                user_id=user_id,
+                user_id=author_id,
+                space_id=space_id,
                 start_date=event.event_date,
                 source="confirmed",
                 confidence=event.confidence,
@@ -165,7 +170,8 @@ async def recalculate_cycles(
                 else:
                     # Create an inferred "user_provided" cycle
                     inferred = Cycle(
-                        user_id=user_id,
+                        user_id=author_id,
+                space_id=space_id,
                         start_date=event.event_date,
                         cycle_length=length,
                         source="inferred",
@@ -183,7 +189,8 @@ async def recalculate_cycles(
             )
             if not covers:
                 inferred = Cycle(
-                    user_id=user_id,
+                    user_id=author_id,
+                space_id=space_id,
                     start_date=event.event_date,
                     source="inferred",
                     confidence=event.confidence * 0.5,
@@ -222,7 +229,8 @@ async def recalculate_cycles(
                 offset_start = round(i * total / n)
                 offset_end = round((i + 1) * total / n)
                 rebuilt.append(Cycle(
-                    user_id=user_id,
+                    user_id=author_id,
+                space_id=space_id,
                     start_date=c.start_date + timedelta(days=offset_start),
                     end_date=c.start_date + timedelta(days=offset_end - 1),
                     period_duration=c.period_duration,
@@ -492,6 +500,7 @@ def _day_to_phase(
 async def calculate_calendar_month(
     year: int,
     month: int,
+    space_id: uuid.UUID,
     user_id: uuid.UUID,
     session: AsyncSession,
 ) -> list[dict]:
@@ -502,14 +511,14 @@ async def calculate_calendar_month(
     # Fetch cycles and events
     cycles_result = await session.exec(
         select(Cycle)
-        .where(Cycle.user_id == user_id)
+        .where(Cycle.space_id == space_id)
         .order_by(Cycle.start_date),  # type: ignore[arg-type]
     )
     cycles = list(cycles_result.all())
 
     events_result = await session.exec(
         select(Event)
-        .where(Event.user_id == user_id)
+        .where(Event.space_id == space_id)
         .order_by(Event.event_date),  # type: ignore[arg-type]
     )
     events = list(events_result.all())

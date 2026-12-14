@@ -27,6 +27,12 @@ class UserResponse(BaseModel):
     expertise_level: str | None = None
     contraception: str | None = None
     created_at: datetime
+    # Couple space
+    role: str | None = None  # menstruating | observer | None (not chosen yet)
+    is_owner: bool = False
+    consent_status: str = "pending"  # pending | granted (a refusal stays "pending")
+    locked: bool = False
+    grace_until: datetime | None = None
 
 
 class UserUpdate(BaseModel):

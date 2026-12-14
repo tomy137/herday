@@ -29,6 +29,15 @@ _ADDED_COLUMNS: dict[str, list[tuple[str, str]]] = {
         ("partner_pronouns", "VARCHAR NOT NULL DEFAULT 'elle'"),
         ("expertise_level", "VARCHAR"),
         ("contraception", "VARCHAR"),
+        ("space_id", "CHAR(32)"),
+        ("role", "VARCHAR"),
+    ],
+    "event": [("space_id", "CHAR(32)")],
+    "cycle": [("space_id", "CHAR(32)")],
+    "journal_entry": [
+        ("space_id", "CHAR(32)"),
+        ("private_note", "VARCHAR"),
+        ("legacy_private", "BOOLEAN NOT NULL DEFAULT 0"),
     ],
     "beta_signup": [
         ("download_token", "VARCHAR"),
@@ -57,6 +66,12 @@ def _ensure_added_columns(sync_conn) -> None:
             'CREATE INDEX IF NOT EXISTS ix_user_calendar_feed_token '
             'ON "user" (calendar_feed_token)'
         )
+    # Couple-space scoping columns (added by the couple-mode migration).
+    for table in ("user", "event", "cycle", "journal_entry"):
+        if table in tables:
+            sync_conn.exec_driver_sql(
+                f'CREATE INDEX IF NOT EXISTS ix_{table}_space_id ON "{table}" (space_id)'
+            )
     # Same for the beta APK download token (looked up on /download).
     if "beta_signup" in tables:
         sync_conn.exec_driver_sql(
@@ -67,9 +82,17 @@ def _ensure_added_columns(sync_conn) -> None:
 
 async def create_db_and_tables() -> None:
     """Create all database tables from SQLModel metadata, then backfill columns."""
+    import app.models  # noqa: F401  (register every table on the metadata)
+
     async with engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
         await conn.run_sync(_ensure_added_columns)
+
+    # Pre-couple accounts get their space (idempotent, no-op once done).
+    from app.services.space import backfill_spaces
+
+    async with AsyncSession(engine, expire_on_commit=False) as session:
+        await backfill_spaces(session)
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:

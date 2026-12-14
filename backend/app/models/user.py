@@ -38,5 +38,10 @@ class User(SQLModel, table=True):
     expertise_level: str | None = Field(default=None)
     # Hormonal contraception: non | oui | inconnu (phases don't apply the same).
     contraception: str | None = Field(default=None)
+    # Couple space this user belongs to, and their role in it:
+    # menstruating (owner) | observer. None until chosen at onboarding.
+    space_id: uuid.UUID | None = Field(default=None, index=True)
+    role: str | None = Field(default=None)
+
     created_at: datetime = Field(default_factory=_utcnow)
     updated_at: datetime = Field(default_factory=_utcnow)

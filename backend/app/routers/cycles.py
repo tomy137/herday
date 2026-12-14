@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.cycle import Cycle
 from app.models.user import User
@@ -16,13 +16,13 @@ router = APIRouter(prefix="/api/cycles", tags=["cycles"])
 
 @router.get("", response_model=list[CycleResponse])
 async def list_cycles(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_active_user),
     session: AsyncSession = Depends(get_session),
 ):
     """List all deduced cycles for the current user."""
     stmt = (
         select(Cycle)
-        .where(Cycle.user_id == user.id)
+        .where(Cycle.space_id == user.space_id)
         .order_by(Cycle.start_date.desc())  # type: ignore[union-attr]
     )
     result = await session.exec(stmt)
