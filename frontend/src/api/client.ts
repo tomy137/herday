@@ -343,12 +343,27 @@ export interface JournalDraft {
   free_text: string | null;
   helpful: string | null;
   not_helpful: string | null;
+  /** Only the author ever sees it. */
+  private_note: string | null;
+}
+
+export interface SharedJournalEntry {
+  entry_date: string;
+  author_role: SpaceRole | null;
+  pastilles: string[];
+  free_text: string | null;
+  helpful: string | null;
+  not_helpful: string | null;
 }
 
 export interface JournalEntry extends JournalDraft {
   entry_date: string;
+  /** Written before couple mode: never shared. */
+  legacy_private?: boolean;
   created_at: string | null;
   updated_at: string | null;
+  /** What the partner shared for the same day (single-day routes). */
+  partner?: SharedJournalEntry | null;
 }
 
 export interface EchoOccurrence {

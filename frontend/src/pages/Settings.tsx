@@ -57,7 +57,9 @@ function Choice<T extends string>({ label, options, value, onChange, labelOf }: 
 export default function Settings() {
   const { t, i18n } = useTranslation('settings');
   const { t: tCommon } = useTranslation('common');
+  const { t: tSpace } = useTranslation('space');
   const { user, logout, refreshUser } = useAuth();
+  const isHer = user?.role === 'menstruating';
   const navigate = useNavigate();
   const location = useLocation();
   const { showToast } = useToast();
@@ -163,32 +165,37 @@ export default function Settings() {
       <div className="flex flex-col gap-[22px] px-5 pb-6 pt-2">
         <h1 className="text-[30px] font-bold leading-tight tracking-tight text-ink">{t('title')}</h1>
 
-        {/* Partner: optional nickname + pronouns used in the app's sentences */}
-        <SettingsGroup title={t('groups.partner')}>
-          <div className="px-[18px] py-3.5">
-            <label htmlFor="set-nickname" className="mb-1.5 block text-[14px] text-ink">{t('partner.nickname')}</label>
-            <input
-              id="set-nickname"
-              type="text"
-              maxLength={40}
-              value={nickname}
-              placeholder={tCommon(`partner.pronoun.${user?.partner_pronouns ?? 'elle'}`)}
-              onChange={(e) => setNickname(e.target.value)}
-              onBlur={saveNickname}
-              onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-              aria-describedby="set-nickname-hint"
-              className="w-full rounded-[12px] border border-warm-300 bg-warm-50 px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-ink"
-            />
-            <p id="set-nickname-hint" className="mt-1.5 text-[12px] leading-snug text-warm-500">{t('partner.nickname_hint')}</p>
-          </div>
-          <Choice
-            label={t('partner.pronouns')}
-            options={PRONOUNS}
-            value={user?.partner_pronouns}
-            onChange={(p) => updateProfile({ partner_pronouns: p })}
-            labelOf={(p) => tCommon(`partner.pronoun.${p}`).toLowerCase()}
-          />
-        </SettingsGroup>
+        {/* Partner: optional nickname + pronouns used in the app's sentences about her.
+            Meaningless when it's her own cycle. */}
+        {!isHer && (
+          <>
+            <SettingsGroup title={t('groups.partner')}>
+              <div className="px-[18px] py-3.5">
+                <label htmlFor="set-nickname" className="mb-1.5 block text-[14px] text-ink">{t('partner.nickname')}</label>
+                <input
+                  id="set-nickname"
+                  type="text"
+                  maxLength={40}
+                  value={nickname}
+                  placeholder={tCommon(`partner.pronoun.${user?.partner_pronouns ?? 'elle'}`)}
+                  onChange={(e) => setNickname(e.target.value)}
+                  onBlur={saveNickname}
+                  onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+                  aria-describedby="set-nickname-hint"
+                  className="w-full rounded-[12px] border border-warm-300 bg-warm-50 px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-ink"
+                />
+                <p id="set-nickname-hint" className="mt-1.5 text-[12px] leading-snug text-warm-500">{t('partner.nickname_hint')}</p>
+              </div>
+              <Choice
+                label={t('partner.pronouns')}
+                options={PRONOUNS}
+                value={user?.partner_pronouns}
+                onChange={(p) => updateProfile({ partner_pronouns: p })}
+                labelOf={(p) => tCommon(`partner.pronoun.${p}`).toLowerCase()}
+              />
+            </SettingsGroup>
+          </>
+        )}
 
         {/* Couple space: consent, members, invitation (replaces the transparency pact) */}
         <div id="space">
@@ -196,7 +203,7 @@ export default function Settings() {
         </div>
 
         {/* Her cycle */}
-        <SettingsGroup title={t('groups.her_data')}>
+        <SettingsGroup title={isHer ? tSpace('settings_her.her_data') : t('groups.her_data')}>
           <SettingsRow
             label={t('her_data.last_period')}
             value={lastPeriodLabel}

@@ -128,5 +128,24 @@
     "space_complete": "Cet espace est déjà complet.",
     "email_send_failed": "L'e-mail n'a pas pu partir. Réessaie dans un instant.",
     "generic": "Une erreur est survenue."
+  },
+  "journal": {
+    "shared_hint_observer": "Ce que tu notes ici est visible par ta compagne, sauf tes notes perso.",
+    "shared_hint_her": "Ce que tu notes ici est visible par ton ou ta partenaire, sauf ton jardin secret.",
+    "disclaimer_her": "Note ce que tu ressens, avec tes mots. Pas de jugement.",
+    "private_label_observer": "Mes notes perso",
+    "private_hint_observer": "Ce que tu as ressenti, ce que tu feras la prochaine fois. Toi seul les vois.",
+    "private_label_her": "Mon jardin secret",
+    "private_hint_her": "Toi seule le vois. Jamais partagé.",
+    "legacy": "Note écrite avant le mode couple : elle reste visible de toi seul·e.",
+    "partner_title_observer": "Ce qu'elle a noté ce jour-là",
+    "partner_title_her": "Ce que ton ou ta partenaire a noté ce jour-là",
+    "partner_free": "Son mot"
+  },
+  "her_view": {
+    "posture_eyebrow": "Ce que HerDays conseille à ton ou ta partenaire"
+  },
+  "settings_her": {
+    "her_data": "Mon cycle"
   }
 }

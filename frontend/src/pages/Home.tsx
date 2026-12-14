@@ -41,6 +41,7 @@ function DropIcon({ color, size = 14 }: { color: string; size?: number }) {
 export default function Home() {
   const { t: tCommon, i18n } = useTranslation('common');
   const { t: tPhases } = useTranslation('phases');
+  const { t: tSpace } = useTranslation('space');
   const navigate = useNavigate();
   const { showToast } = useToast();
   const { user } = useAuth();
@@ -322,6 +323,9 @@ export default function Home() {
         </div>
 
         <div className="rounded-[20px] bg-warm-100 px-4 py-4">
+          {user?.role === 'menstruating' && (
+            <div className="mb-1 text-[11.5px] text-warm-500">{tSpace('her_view.posture_eyebrow')}</div>
+          )}
           <div className="hd-caps mb-1.5 text-warm-500">{tPhases('labels.she_needs_you_to_be', partner.vars)}</div>
           <div className="text-[22px] font-bold leading-tight" style={{ color: accent }}>
             {content.posture.slice(0, 2).map(capitalize).join(' · ')}

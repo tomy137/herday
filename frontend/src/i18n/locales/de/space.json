@@ -128,5 +128,24 @@
     "space_complete": "Dieser Bereich ist bereits vollständig.",
     "email_send_failed": "Die E-Mail konnte nicht gesendet werden. Bitte versuche es gleich noch einmal.",
     "generic": "Etwas ist schiefgelaufen."
+  },
+  "journal": {
+    "shared_hint_observer": "Was du hier notierst, sieht deine Partnerin, außer deinen persönlichen Notizen.",
+    "shared_hint_her": "Was du hier notierst, sieht dein Partner oder deine Partnerin, außer deinem geheimen Garten.",
+    "disclaimer_her": "Notiere, wie du dich fühlst, mit deinen Worten. Kein Urteil.",
+    "private_label_observer": "Meine persönlichen Notizen",
+    "private_hint_observer": "Wie es dir ging, was du nächstes Mal tust. Nur du siehst sie.",
+    "private_label_her": "Mein geheimer Garten",
+    "private_hint_her": "Nur du siehst ihn. Wird nie geteilt.",
+    "legacy": "Vor dem Paarmodus geschrieben: Diese Notiz bleibt nur für dich sichtbar.",
+    "partner_title_observer": "Was sie an diesem Tag notiert hat",
+    "partner_title_her": "Was dein Partner oder deine Partnerin an diesem Tag notiert hat",
+    "partner_free": "Seine oder ihre Worte"
+  },
+  "her_view": {
+    "posture_eyebrow": "Was HerDays deinem Partner oder deiner Partnerin rät"
+  },
+  "settings_her": {
+    "her_data": "Mein Zyklus"
   }
 }

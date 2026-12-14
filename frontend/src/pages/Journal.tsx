@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
-import type { JournalDraft } from '../api/client';
+import type { JournalDraft, SharedJournalEntry } from '../api/client';
+import { useAuth } from '../contexts/AuthContext';
 import { formatDate, parseDate, today, isToday } from '../lib/date-utils';
 import { PASTILLE_IDS, PASTILLE_GLYPHS } from '../constants/phase-meta';
 import type { PastilleId } from '../constants/phase-meta';
@@ -11,7 +12,7 @@ import Pastille from '../components/ui/Pastille';
 import { useToast } from '../components/ui/Toast';
 import { openDatePicker } from '../lib/date-input';
 
-const EMPTY: JournalDraft = { pastilles: [], free_text: null, helpful: null, not_helpful: null };
+const EMPTY: JournalDraft = { pastilles: [], free_text: null, helpful: null, not_helpful: null, private_note: null };
 
 /** Whitespace-only text is nothing: keep it out of the entry (and of the échos). */
 const trimmed = (value: string | null): string | null => value?.trim() || null;
@@ -21,6 +22,7 @@ const normalize = (draft: JournalDraft): JournalDraft => ({
   free_text: trimmed(draft.free_text),
   helpful: trimmed(draft.helpful),
   not_helpful: trimmed(draft.not_helpful),
+  private_note: trimmed(draft.private_note),
 });
 
 const fieldClass =
@@ -36,6 +38,9 @@ function initialDate(param: string | null): Date {
 export default function Journal() {
   const { t, i18n } = useTranslation('journal');
   const { t: tCommon } = useTranslation('common');
+  const { t: tSpace } = useTranslation('space');
+  const { user } = useAuth();
+  const isHer = user?.role === 'menstruating';
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
@@ -45,10 +50,14 @@ export default function Journal() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [definition, setDefinition] = useState<PastilleId | null>(null);
+  const [partnerEntry, setPartnerEntry] = useState<SharedJournalEntry | null>(null);
+  const [legacy, setLegacy] = useState(false);
 
   useEffect(() => {
     let active = true;
     setDraft(EMPTY);
+    setPartnerEntry(null);
+    setLegacy(false);
     api.journal.get(formatDate(selectedDate))
       .then((e) => {
         if (!active) return;
@@ -57,7 +66,10 @@ export default function Journal() {
           free_text: e.free_text,
           helpful: e.helpful,
           not_helpful: e.not_helpful,
+          private_note: e.private_note ?? null,
         });
+        setPartnerEntry(e.partner ?? null);
+        setLegacy(!!e.legacy_private);
       })
       .catch(() => {});
     return () => { active = false; };
@@ -158,7 +170,34 @@ export default function Journal() {
           </button>
         </div>
 
-        <p className="text-[13.5px] leading-snug text-warm-500">{t('full.disclaimer')}</p>
+        <p className="text-[13.5px] leading-snug text-warm-500">{isHer ? tSpace('journal.disclaimer_her') : t('full.disclaimer')}</p>
+        <p className="-mt-2 text-[12.5px] leading-snug text-warm-500">
+          {legacy ? tSpace('journal.legacy') : isHer ? tSpace('journal.shared_hint_her') : tSpace('journal.shared_hint_observer')}
+        </p>
+
+        {partnerEntry && (
+          <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={isHer ? tSpace('journal.partner_title_her') : tSpace('journal.partner_title_observer')}>
+            <div className="hd-caps mb-2 text-warm-500">{isHer ? tSpace('journal.partner_title_her') : tSpace('journal.partner_title_observer')}</div>
+            {partnerEntry.pastilles.length > 0 && (
+              <div className="mb-2 flex flex-wrap gap-1.5">
+                {partnerEntry.pastilles.map((id) => (
+                  <span key={id} className="rounded-full border border-warm-300 px-2.5 py-1 text-[12.5px] text-ink">
+                    {PASTILLE_GLYPHS[id as PastilleId] ?? ''} {t(`pastilles.${id}`)}
+                  </span>
+                ))}
+              </div>
+            )}
+            {partnerEntry.helpful && (
+              <p className="text-[13.5px] leading-snug text-ink"><span style={{ color: 'var(--color-success)' }}>{t('note.helped_label')} :</span> {partnerEntry.helpful}</p>
+            )}
+            {partnerEntry.not_helpful && (
+              <p className="mt-1 text-[13.5px] leading-snug text-ink"><span style={{ color: 'var(--color-danger)' }}>{t('note.not_helped_label')} :</span> {partnerEntry.not_helpful}</p>
+            )}
+            {partnerEntry.free_text && (
+              <p className="mt-1 text-[13.5px] leading-snug text-ink-soft"><span className="text-warm-500">{tSpace('journal.partner_free')} :</span> {partnerEntry.free_text}</p>
+            )}
+          </section>
+        )}
 
         <div>
           <div className="mb-2.5 flex items-baseline justify-between gap-2">
@@ -230,6 +269,26 @@ export default function Journal() {
             className={fieldClass}
           />
           <div id="note-free-hint" className="text-[12px] text-warm-500">{t('note.free_hint')}</div>
+        </div>
+
+        <div className="flex flex-col gap-1.5 rounded-[16px] border border-dashed border-warm-300 px-3.5 py-3">
+          <label htmlFor="note-private" className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            {isHer ? tSpace('journal.private_label_her') : tSpace('journal.private_label_observer')}
+          </label>
+          <textarea
+            id="note-private"
+            rows={3}
+            aria-describedby="note-private-hint"
+            value={draft.private_note ?? ''}
+            onChange={(e) => setDraft((p) => ({ ...p, private_note: e.target.value || null }))}
+            className={fieldClass}
+          />
+          <div id="note-private-hint" className="text-[12px] text-warm-500">
+            {isHer ? tSpace('journal.private_hint_her') : tSpace('journal.private_hint_observer')}
+          </div>
         </div>
       </div>
 

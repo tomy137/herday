@@ -26,6 +26,8 @@ class JournalUpsert(BaseModel):
     free_text: str | None = None
     helpful: str | None = None
     not_helpful: str | None = None
+    # Only the author ever sees it (observer's « notes perso », her « jardin secret »).
+    private_note: str | None = None
 
     @field_validator("pastilles")
     @classmethod
@@ -39,7 +41,7 @@ class JournalUpsert(BaseModel):
                 seen.append(pid)
         return seen
 
-    @field_validator("free_text")
+    @field_validator("free_text", "private_note")
     @classmethod
     def _cap_free(cls, value: str | None) -> str | None:
         value = _normalize(value)
@@ -63,20 +65,48 @@ class JournalUpsert(BaseModel):
         no content), so the router drops them instead of storing them.
         """
         return not (
-            self.pastilles or self.free_text or self.helpful or self.not_helpful
+            self.pastilles
+            or self.free_text
+            or self.helpful
+            or self.not_helpful
+            or self.private_note
         )
 
 
+class SharedEntry(BaseModel):
+    """The partner's entry, as the other member may see it.
+
+    Deliberately has NO private field: it can't leak by serialization.
+    """
+
+    entry_date: date
+    author_role: str | None
+    pastilles: list[str]
+    free_text: str | None
+    helpful: str | None
+    not_helpful: str | None
+
+
 class JournalResponse(BaseModel):
-    """Schema for returning a journal entry."""
+    """Schema for returning one's own journal entry."""
 
     entry_date: date
     pastilles: list[str]
     free_text: str | None
     helpful: str | None
     not_helpful: str | None
+    private_note: str | None = None
+    # Written before couple mode: stays private to its author.
+    legacy_private: bool = False
     created_at: datetime | None = None
     updated_at: datetime | None = None
+    # What the partner shared for the same day (single-entry routes only).
+    partner: SharedEntry | None = None
+
+
+class SharedList(BaseModel):
+    items: list[SharedEntry]
+    total: int
 
 
 class JournalList(BaseModel):

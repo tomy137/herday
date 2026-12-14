@@ -71,7 +71,7 @@
     "free_label": "A few words",
     "optional": "(optional)",
     "free_hint": "What you observed, in your own words.",
-    "no_ai": "No automatic analysis: your note stays yours and only feeds your echoes.",
+    "no_ai": "No automatic analysis: your notes only feed your echoes.",
     "save": "Save",
     "pastilles_count_one": "{{count}} pill",
     "pastilles_count_other": "{{count}} pills",

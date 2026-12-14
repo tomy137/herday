@@ -71,7 +71,7 @@
     "free_label": "Ein paar Worte",
     "optional": "(optional)",
     "free_hint": "Was du beobachtet hast, in deinen Worten.",
-    "no_ai": "Keine automatische Auswertung: Deine Notiz bleibt bei dir und dient nur deinen Echos.",
+    "no_ai": "Keine automatische Auswertung: Deine Notizen dienen nur euren Echos.",
     "save": "Speichern",
     "pastilles_count_one": "{{count}} Punkt",
     "pastilles_count_other": "{{count}} Punkte",
