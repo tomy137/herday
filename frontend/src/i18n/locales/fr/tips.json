@@ -3,7 +3,7 @@
     "season": "L'Hiver",
     "role": "Le Gardien du Repos",
     "bio": "Fatigue intense, baisse d'hormones, douleurs potentielles (crampes, dos). Elle a besoin de se replier sur elle-même.",
-    "action": "Prenez le relais. Ne demandez pas « je peux t'aider ? », faites-le. Gérez le repas, les courses ou les enfants.",
+    "action": "Prends le relais. Ne demande pas « je peux t'aider ? », fais-le. Gère le repas, les courses ou les enfants.",
     "attitude": "Apportez du confort : bouillotte, thé, plaid. Proposez des soirées calmes plutôt que des sorties.",
     "avoid": "Lui reprocher sa fatigue ou son manque de motivation."
   },
@@ -20,14 +20,14 @@
     "role": "Le Complice des Projets",
     "bio": "Les œstrogènes grimpent, l'énergie remonte clairement. Humeur lumineuse, envie d'entreprendre, sociabilité accrue.",
     "action": "Lancez les projets avec elle ! C'est le moment des décisions importantes, des discussions stratégiques, des sorties ambitieuses.",
-    "attitude": "Suivez son élan. Proposez du sport, des rendez-vous, du nouveau. Elle est dans une dynamique ascendante.",
+    "attitude": "Suis son élan. Propose du sport, des rendez-vous, du nouveau. Elle est dans une dynamique ascendante.",
     "avoid": "La freiner ou repousser à plus tard ce qu'elle veut entreprendre maintenant."
   },
   "ovulation": {
     "season": "L'Été",
     "role": "L'Amant et le Complice",
     "bio": "Pic hormonal. Elle est souvent rayonnante, confiante, tournée vers les autres. Sa libido est à son maximum.",
-    "action": "Connectez-vous. Organisez un rendez-vous amoureux, privilégiez les moments d'intimité.",
+    "action": "Rapproche-toi d'elle. Organise un rendez-vous amoureux, privilégie les moments d'intimité.",
     "attitude": "Complimentez-la, soyez dans la séduction. Elle est plus ouverte à la communication.",
     "avoid": "Ignorer ses perches pour passer du temps ensemble."
   },
@@ -43,7 +43,7 @@
     "season": "L'Automne",
     "role": "Le Roc Inébranlable",
     "bio": "La progestérone monte puis chute brutalement. SPM possible : irritabilité, tristesse, autocritique, fringales. Zone de turbulences hormonales.",
-    "action": "Ne prenez rien personnellement. Si elle s'agace pour un détail, son seuil de tolérance a simplement baissé.",
+    "action": "Ne prends rien personnellement. Si elle s'agace pour un détail, son seuil de tolérance a simplement baissé.",
     "attitude": "Écoute et patience. Elle veut de l'empathie, pas une solution technique. Ne jugez pas ses fringales, c'est physiologique.",
     "avoid": "Dire « Tu vas avoir tes règles ? » — même si c'est vrai, c'est la pire phrase possible."
   }

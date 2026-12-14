@@ -121,7 +121,7 @@
         "condition": "3+ cycles confirmés"
       }
     },
-    "hint": "Plus vous signalez de débuts de règles, plus les prédictions sont précises. L'app fonctionne mieux après 2-3 cycles confirmés."
+    "hint": "Plus tu signales de débuts de règles, plus les prédictions sont précises. L'app fonctionne mieux après 2-3 cycles confirmés."
   },
   "limits": {
     "title": "Limites",

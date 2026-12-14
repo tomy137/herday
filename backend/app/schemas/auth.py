@@ -8,6 +8,8 @@ class MagicLinkRequest(BaseModel):
     """Request to send a magic link email."""
 
     email: EmailStr
+    # App language, so the code e-mail matches it (fr | en | de).
+    locale: str | None = None
 
 
 class VerifyRequest(BaseModel):

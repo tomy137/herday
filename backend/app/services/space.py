@@ -28,6 +28,7 @@ from app.models.space import (
     INVITE_TTL_DAYS,
     INVITE_WINDOW_HOURS,
     MAX_INVITES,
+    RESEND_COOLDOWN_HOURS,
     Space,
     utcnow_naive,
 )
@@ -165,6 +166,16 @@ def can_send_invite(space: Space) -> bool:
     return _invite_window_over(space) or space.invite_send_count < MAX_INVITES
 
 
+def _resend_too_soon(space: Space) -> bool:
+    sent = space.invite_sent_at
+    return sent is not None and utcnow_naive() - sent < timedelta(hours=RESEND_COOLDOWN_HOURS)
+
+
+def can_remind(space: Space) -> bool:
+    """A reminder to the current address is allowed (quota and cooldown)."""
+    return bool(space.invite_email) and can_send_invite(space) and not _resend_too_soon(space)
+
+
 def _clear_invite(space: Space) -> None:
     space.invite_email = None
     space.invite_token = None
@@ -238,6 +249,8 @@ async def create_invite(member: Member, email: str, session: AsyncSession) -> tu
 
     if not can_send_invite(space):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "error.invite_limit")
+    if email == (space.invite_email or "") and _resend_too_soon(space):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "error.resend_too_soon")
     if _invite_window_over(space):
         space.invite_send_count = 0
 

@@ -5,7 +5,7 @@
   "no_data": "Pas encore assez de données pour afficher les phases.",
   "no_data_hint": "Continuez à signaler des événements !",
   "learning_badge": "Phase d'apprentissage",
-  "learning_hint": "Signalez au moins 2 débuts de règles pour activer les prédictions.",
+  "learning_hint": "Signale au moins 2 débuts de règles pour activer les prédictions.",
   "months": {
     "january": "Janvier",
     "february": "Février",
@@ -48,7 +48,7 @@
     "ovulation": {
       "name": "Ovulation",
       "season": "L'Été",
-      "desc": "Pic de forme et de confiance. Connectez-vous, séduisez."
+      "desc": "Pic de forme et de confiance. Connecte-toi à elle, séduis."
     },
     "post_ovulatory": {
       "name": "Post-ovulatoire",

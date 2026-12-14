@@ -40,7 +40,7 @@ export default function InviteForm({
       const code = err instanceof ApiError && err.status === 422
         ? 'invalid_email'
         : apiErrorDetail(err)?.replace(/^error\./, '');
-      const known = ['invalid_email', 'invite_self', 'invite_limit', 'space_complete', 'email_send_failed'];
+      const known = ['invalid_email', 'resend_too_soon', 'invite_self', 'invite_limit', 'space_complete', 'email_send_failed'];
       setError(t(`errors.${code && known.includes(code) ? code : 'generic'}`));
     } finally {
       setSending(false);

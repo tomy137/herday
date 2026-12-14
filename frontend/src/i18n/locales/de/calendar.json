@@ -3,9 +3,9 @@
   "legend_title": "Phasen-Legende",
   "see_echoes": "Echos dieser Phase ansehen",
   "no_data": "Noch nicht genug Daten, um Phasen anzuzeigen.",
-  "no_data_hint": "Melden Sie weiterhin Ereignisse!",
+  "no_data_hint": "Melde weiterhin Ereignisse!",
   "learning_badge": "Lernphase",
-  "learning_hint": "Melden Sie mindestens 2 Periodenbeginne, um Vorhersagen zu aktivieren.",
+  "learning_hint": "Melde mindestens 2 Periodenbeginne, um Vorhersagen zu aktivieren.",
   "months": {
     "january": "Januar",
     "february": "Februar",
@@ -33,7 +33,7 @@
     "menstruation": {
       "name": "Periode",
       "season": "Der Winter",
-      "desc": "Müdigkeit, Krämpfe, Ruhebedürfnis. Seien Sie der Hüter der Ruhe."
+      "desc": "Müdigkeit, Krämpfe, Ruhebedürfnis. Sei der Hüter der Ruhe."
     },
     "post_menstrual": {
       "name": "Postmenstruell",
@@ -43,7 +43,7 @@
     "pre_ovulatory": {
       "name": "Präovulatorisch",
       "season": "Der Frühling",
-      "desc": "Steigende Energie, Tatendrang. Starten Sie Projekte mit ihr."
+      "desc": "Steigende Energie, Tatendrang. Starte Projekte mit ihr."
     },
     "ovulation": {
       "name": "Eisprung",

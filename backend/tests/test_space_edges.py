@@ -84,11 +84,16 @@ async def test_invite_rules(world, session):
     assert (await c.post("/api/space/role", json={"role": "chef"})).status_code == 422
 
     await c.post("/api/space/role", json={"role": "observer"})
-    for _ in range(MAX_INVITES):
-        assert (await c.post("/api/space/invite", json={"email": "a@example.com"})).status_code == 200
+    # Same address again right away: a reminder must wait (no burst of mails).
+    assert (await c.post("/api/space/invite", json={"email": "a@example.com"})).status_code == 200
     r = await c.post("/api/space/invite", json={"email": "a@example.com"})
-    assert r.status_code == 429
+    assert r.status_code == 429 and r.json()["detail"] == "error.resend_too_soon"
     assert (await c.get("/api/space")).json()["invite"]["can_resend"] is False
+    # Fixing a typo (another address) is not delayed, up to the daily quota.
+    for i in range(1, MAX_INVITES):
+        assert (await c.post("/api/space/invite", json={"email": f"a{i}@example.com"})).status_code == 200
+    r = await c.post("/api/space/invite", json={"email": "z@example.com"})
+    assert r.status_code == 429 and r.json()["detail"] == "error.invite_limit"
 
     # The limit is per day: typos never block anyone for good.
     space = await session.get(Space, nina.space_id)
@@ -170,3 +175,17 @@ async def test_revoked_partner_cannot_mail_her_again(world, session, monkeypatch
     assert "marie@example.com" not in sent  # …but nothing reaches her
     r = await world.as_(tom).post("/api/space/invite", json={"email": "autre@example.com"})
     assert sent == ["autre@example.com"]
+
+
+async def test_login_code_mail_follows_app_language(client, monkeypatch):
+    seen = []
+
+    async def fake(email, token, locale="fr"):
+        seen.append(locale)
+
+    monkeypatch.setattr("app.routers.auth.send_magic_link_email", fake)
+    cases = (("de-DE", "de"), ("en", "en"), (None, "fr"), ("es", "fr"))
+    for i, (sent, expected) in enumerate(cases):
+        body = {"email": f"nina{i}@example.com", **({"locale": sent} if sent else {})}
+        assert (await client.post("/api/auth/magic-link", json=body)).status_code == 202
+        assert seen[-1] == expected

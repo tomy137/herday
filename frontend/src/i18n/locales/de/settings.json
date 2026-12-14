@@ -51,21 +51,21 @@
   },
   "language": {
     "label": "Sprache",
-    "fr": "Francais",
+    "fr": "Français",
     "en": "English",
     "de": "Deutsch"
   },
   "events_history": {
     "title": "Ereignisverlauf",
     "empty": "Keine Ereignisse gespeichert",
-    "delete_confirm": "Dieses Ereignis loschen?"
+    "delete_confirm": "Dieses Ereignis löschen?"
   },
   "more_info": "Weitere Informationen",
   "account": {
     "title": "Konto",
-    "delete": "Mein Konto loschen",
-    "delete_confirm": "Diese Aktion kann nicht ruckgangig gemacht werden. Alle Ihre Daten werden geloscht.",
-    "delete_final": "Loschung bestatigen"
+    "delete": "Mein Konto löschen",
+    "delete_confirm": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten werden gelöscht.",
+    "delete_final": "Löschung bestätigen"
   },
   "calendar_feed": {
     "group": "Geteilter Kalender",

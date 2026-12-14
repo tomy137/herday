@@ -46,7 +46,10 @@
     "pending_one": "One day left to get her consent.",
     "pending_other": "{{count}} days left to get her consent.",
     "pending_today": "Last day to get her consent.",
-    "cta": "Invite"
+    "cta": "Invite",
+    "remind": "Remind",
+    "sent": "Invitation sent",
+    "reminded": "Reminder sent"
   },
   "locked": {
     "eyebrow": "Paused",
@@ -62,7 +65,6 @@
     "status_alone": "Nobody else has access to your space",
     "you": "You",
     "partner": "Partner",
-    "her": "Her",
     "days_left_one": "One day left before the pause.",
     "days_left_other": "{{count}} days left before the pause.",
     "invite_sent_to": "Invitation sent to {{email}}",
@@ -125,7 +127,8 @@
     "invite_limit": "Too many invitations sent today. Try again tomorrow.",
     "space_complete": "This space is already complete.",
     "email_send_failed": "The e-mail couldn't be sent. Please try again in a moment.",
-    "generic": "Something went wrong."
+    "generic": "Something went wrong.",
+    "resend_too_soon": "You already sent a reminder recently. Try again later."
   },
   "journal": {
     "shared_hint_observer": "What you note here is visible to your partner, except your personal notes.",

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import type { SpaceMember, SpaceStatus } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
+import { usePartner } from '../../lib/partner';
 import { useToast } from '../ui/Toast';
 import SettingsGroup from '../settings/SettingsGroup';
 import SettingsRow from '../settings/SettingsRow';
@@ -17,6 +18,7 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
   const { t: tCommon } = useTranslation('common');
   const { refreshUser } = useAuth();
   const { showToast } = useToast();
+  const partner = usePartner();
   const [space, setSpace] = useState<SpaceStatus | null>(null);
   const [editingInvite, setEditingInvite] = useState(false);
   const [confirm, setConfirm] = useState<SpaceMember | 'leave' | null>(null);
@@ -42,7 +44,9 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
     : isObserver ? t('settings.status_pending') : t('settings.status_alone');
 
   const roleLabel = (m: SpaceMember) =>
-    m.is_me ? t('settings.you') : m.role === 'menstruating' ? t('settings.her') : t('settings.partner');
+    // The other member: the nickname / pronoun he chose for her (« Lou »,
+    // « Elle », « Il », « Iel »); she sees a neutral « Partenaire ».
+    m.is_me ? t('settings.you') : m.role === 'menstruating' ? partner.vars.who : t('settings.partner');
 
   const run = async (fn: () => Promise<unknown>, done?: string) => {
     setBusy(true);

@@ -46,7 +46,10 @@
     "pending_one": "Noch ein Tag, um ihre Zustimmung zu bekommen.",
     "pending_other": "Noch {{count}} Tage, um ihre Zustimmung zu bekommen.",
     "pending_today": "Letzter Tag, um ihre Zustimmung zu bekommen.",
-    "cta": "Einladen"
+    "cta": "Einladen",
+    "remind": "Erinnern",
+    "sent": "Einladung gesendet",
+    "reminded": "Erinnerung gesendet"
   },
   "locked": {
     "eyebrow": "Pausiert",
@@ -62,7 +65,6 @@
     "status_alone": "Niemand sonst hat Zugang zu deinem Bereich",
     "you": "Du",
     "partner": "Partner·in",
-    "her": "Sie",
     "days_left_one": "Noch ein Tag bis zur Pause.",
     "days_left_other": "Noch {{count}} Tage bis zur Pause.",
     "invite_sent_to": "Einladung an {{email}} gesendet",
@@ -125,7 +127,8 @@
     "invite_limit": "Heute wurden zu viele Einladungen verschickt. Versuch es morgen wieder.",
     "space_complete": "Dieser Bereich ist bereits vollständig.",
     "email_send_failed": "Die E-Mail konnte nicht gesendet werden. Bitte versuche es gleich noch einmal.",
-    "generic": "Etwas ist schiefgelaufen."
+    "generic": "Etwas ist schiefgelaufen.",
+    "resend_too_soon": "Du hast vor Kurzem schon erinnert. Versuch es später noch einmal."
   },
   "journal": {
     "shared_hint_observer": "Was du hier notierst, sieht deine Partnerin, außer deinen persönlichen Notizen.",

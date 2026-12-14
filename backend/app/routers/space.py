@@ -38,7 +38,7 @@ async def _status(member: Member, session: AsyncSession) -> SpaceStatus:
             email=space.invite_email,
             role=space.invite_role,
             sent_at=space.invite_sent_at,
-            can_resend=svc.can_send_invite(space),
+            can_resend=svc.can_remind(space),
         )
     return SpaceStatus(
         role=member.role,

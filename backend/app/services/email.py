@@ -32,17 +32,18 @@ async def send_magic_link_email(
     subjects = {
         "fr": f"Code HerDays : {token}",
         "en": f"HerDays code: {token}",
+        "de": f"HerDays-Code: {token}",
     }
     bodies = {
         "fr": (
             f"Bonjour,\n\n"
-            f"Votre code de connexion HerDays :\n\n"
+            f"Ton code de connexion HerDays :\n\n"
             f"    {token}\n\n"
-            f"Saisissez-le dans l'application pour vous connecter.\n\n"
-            f"Ou cliquez sur ce lien si vous êtes sur navigateur :\n"
+            f"Saisis-le dans l'application pour te connecter.\n\n"
+            f"Ou clique sur ce lien si tu es sur navigateur :\n"
             f"{link}\n\n"
             f"Ce code expire dans {settings.MAGIC_LINK_EXPIRE_MINUTES} minutes.\n\n"
-            f"Si vous n'avez pas demandé ce code, ignorez cet email."
+            f"Si tu n'as pas demandé ce code, ignore cet e-mail."
         ),
         "en": (
             f"Hello,\n\n"
@@ -53,6 +54,16 @@ async def send_magic_link_email(
             f"{link}\n\n"
             f"This code expires in {settings.MAGIC_LINK_EXPIRE_MINUTES} minutes.\n\n"
             f"If you did not request this code, please ignore this email."
+        ),
+        "de": (
+            f"Hallo,\n\n"
+            f"dein HerDays-Anmeldecode:\n\n"
+            f"    {token}\n\n"
+            f"Gib ihn in der App ein, um dich anzumelden.\n\n"
+            f"Oder klick auf diesen Link, wenn du im Browser bist:\n"
+            f"{link}\n\n"
+            f"Dieser Code läuft in {settings.MAGIC_LINK_EXPIRE_MINUTES} Minuten ab.\n\n"
+            f"Wenn du diesen Code nicht angefordert hast, ignoriere diese E-Mail."
         ),
     }
 

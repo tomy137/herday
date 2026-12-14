@@ -113,6 +113,7 @@ async def test_decline_is_neutral(world, session):
     from app.services import space as svc
     from app.services.space import Member
     space = await session.get(Space, tom.space_id)
+    space.invite_sent_at = space.invite_sent_at - timedelta(hours=13)  # past the reminder cooldown
     _, send = await svc.create_invite(Member(tom, space), "marie@example.com", session)
     assert send is False
 

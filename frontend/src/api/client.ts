@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import { Capacitor } from '@capacitor/core';
 
 const API_BASE = Capacitor.isNativePlatform()
@@ -102,7 +103,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   auth: {
     sendMagicLink: (email: string) =>
-      request('/auth/magic-link', { method: 'POST', body: JSON.stringify({ email }) }),
+      request('/auth/magic-link', { method: 'POST', body: JSON.stringify({ email, locale: i18n.language }) }),
     verify: async (token: string, email: string) => {
       const res = await request<TokenResponse>('/auth/verify', {
         method: 'POST',

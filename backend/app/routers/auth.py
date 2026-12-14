@@ -39,7 +39,8 @@ async def request_magic_link(
         return {"detail": "auth.magic_link_sent"}
     token = await generate_magic_link(body.email, session)
     try:
-        await send_magic_link_email(body.email, token)
+        lang = (body.locale or "fr")[:2].lower()
+        await send_magic_link_email(body.email, token, lang if lang in ("fr", "en", "de") else "fr")
     except aiosmtplib.SMTPRecipientsRefused:
         # Address rejected by the mail server (unknown domain, typo…).
         raise HTTPException(

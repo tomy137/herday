@@ -71,7 +71,7 @@
     "free_label": "Un mot libre",
     "optional": "(facultatif)",
     "free_hint": "Ce que tu as observé, avec tes mots.",
-    "no_ai": "Aucune analyse automatique : tes notes servent seulement à vos échos.",
+    "no_ai": "Aucune analyse automatique : tes notes servent seulement à tes échos.",
     "save": "Enregistrer",
     "pastilles_count_one": "{{count}} pastille",
     "pastilles_count_other": "{{count}} pastilles",

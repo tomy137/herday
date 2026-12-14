@@ -64,7 +64,7 @@
   "account": {
     "title": "Compte",
     "delete": "Supprimer mon compte",
-    "delete_confirm": "Cette action est irréversible. Toutes vos données seront supprimées.",
+    "delete_confirm": "Cette action est irréversible. Toutes tes données seront supprimées.",
     "delete_final": "Confirmer la suppression"
   },
   "calendar_feed": {

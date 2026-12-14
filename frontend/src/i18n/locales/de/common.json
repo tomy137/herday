@@ -21,7 +21,7 @@
   "dates": {
     "today": "Heute",
     "yesterday": "Gestern",
-    "choose_date": "Datum wahlen"
+    "choose_date": "Datum wählen"
   },
   "period": {
     "declare": "Ihre Periode hat begonnen",
@@ -29,9 +29,9 @@
     "saved": "Periodenbeginn gespeichert",
     "conflict": {
       "title": "Periode kürzlich bereits gemeldet",
-      "body_one": "Sie haben vor 1 Tag einen Periodenbeginn gemeldet. Ein so kurzer neuer Zyklus ist sehr unwahrscheinlich — war es ein Fehlalarm?",
-      "body_other": "Sie haben vor {{count}} Tagen einen Periodenbeginn gemeldet. Ein so kurzer neuer Zyklus ist sehr unwahrscheinlich — war es ein Fehlalarm?",
-      "body_same": "Sie haben für dieses Datum bereits einen Periodenbeginn gemeldet. Möchten Sie ihn korrigieren?",
+      "body_one": "Du hast vor 1 Tag einen Periodenbeginn gemeldet. Ein so kurzer neuer Zyklus ist sehr unwahrscheinlich — war es ein Fehlalarm?",
+      "body_other": "Du hast vor {{count}} Tagen einen Periodenbeginn gemeldet. Ein so kurzer neuer Zyklus ist sehr unwahrscheinlich — war es ein Fehlalarm?",
+      "body_same": "Du hast für dieses Datum bereits einen Periodenbeginn gemeldet. Möchtest du ihn korrigieren?",
       "correct": "Korrigieren: Das ist der echte Beginn",
       "keep": "Nein, das ist eine neue Periode"
     },
@@ -43,7 +43,7 @@
     "correct_start": "Periodenbeginn korrigieren"
   },
   "confidence": {
-    "unknown": "Noch keine Daten — melden Sie ein erstes Ereignis",
+    "unknown": "Noch keine Daten — melde ein erstes Ereignis",
     "estimating": "Sehr grobe Schatzung — wenig Informationen",
     "partial": "Grobe Schatzung — basierend auf 1 Zyklus",
     "learning": "Gute Schatzung — basierend auf 2 Zyklen",

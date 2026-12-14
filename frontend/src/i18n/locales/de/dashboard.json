@@ -1,12 +1,12 @@
 {
   "welcome": {
     "title": "Willkommen!",
-    "subtitle": "Melden Sie, was Sie beobachten. Die App erledigt den Rest."
+    "subtitle": "Melde, was du beobachtest. Die App erledigt den Rest."
   },
   "learning": {
     "title": "Lernphase",
-    "subtitle": "Die App sammelt Ihre Beobachtungen, um den Zyklus zu verstehen.",
-    "hint": "Melden Sie mindestens 2 Periodenbeginne, um Phasenvorhersagen freizuschalten."
+    "subtitle": "Die App sammelt deine Beobachtungen, um den Zyklus zu verstehen.",
+    "hint": "Melde mindestens 2 Periodenbeginne, um Phasenvorhersagen freizuschalten."
   },
   "actions": {
     "period_started": "Ihre Periode hat begonnen",
@@ -27,10 +27,10 @@
     "ends_in_other": "Noch {{count}} Tage in dieser Phase",
     "confidence_label": "Zuverlässigkeit der Vorhersage"
   },
-  "did_you_know": "Wussten Sie schon?",
+  "did_you_know": "Wusstest du schon?",
   "education": {
     "cycle_average": "Ein Zyklus dauert durchschnittlich 28 Tage, aber jede Frau ist anders.",
     "phases_exist": "Der Zyklus hat 6 Unterphasen, jede mit ihren Besonderheiten.",
-    "track_helps": "Je mehr Ereignisse Sie melden, desto genauer werden die Vorhersagen."
+    "track_helps": "Je mehr Ereignisse du meldest, desto genauer werden die Vorhersagen."
   }
 }

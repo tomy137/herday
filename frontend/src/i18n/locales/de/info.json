@@ -121,7 +121,7 @@
         "condition": "3+ bestätigte Zyklen"
       }
     },
-    "hint": "Je mehr Periodenbeginne Sie melden, desto genauer werden die Vorhersagen. Die App funktioniert am besten nach 2-3 bestätigten Zyklen."
+    "hint": "Je mehr Periodenbeginne du meldest, desto genauer werden die Vorhersagen. Die App funktioniert am besten nach 2-3 bestätigten Zyklen."
   },
   "limits": {
     "title": "Einschränkungen",

@@ -18,6 +18,9 @@ GRACE_DAYS = 7
 # counter resets after the window, so a few typos never block anyone for good.
 MAX_INVITES = 3
 INVITE_WINDOW_HOURS = 24
+# A reminder to the SAME address waits this long after the previous e-mail
+# (changing the address, e.g. after a typo, is not delayed).
+RESEND_COOLDOWN_HOURS = 12
 # An invitation link also signs the invitee in (it was sent to her mailbox,
 # like a magic link), so it expires and works only once.
 INVITE_TTL_DAYS = 14
