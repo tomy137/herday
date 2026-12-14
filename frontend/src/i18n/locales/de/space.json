@@ -22,7 +22,8 @@
     "length_label": "Länge deines Zyklus (optional)",
     "contraception_label": "Verhütest du hormonell?",
     "unknown_hint": "Kein Problem: Sobald deine Periode beginnt, kannst du sie über einen Button auf der Startseite eintragen, und die Begleitung startet.",
-    "day_title": "Dein Zyklus, wie ein Tag."
+    "day_title": "Dein Zyklus, wie ein Tag.",
+    "welcome_body2_joined": "Dein Partner oder deine Partnerin verfolgt deinen Zyklus bereits mit dir, mit deiner Zustimmung: Er oder sie sieht die Phasen und Erklärungen, die helfen, dich besser zu begleiten. Du behältst die Kontrolle: Du kannst den Zugang jederzeit in den Einstellungen entziehen."
   },
   "invite_step": {
     "eyebrow": "Ihre Zustimmung",
@@ -108,10 +109,6 @@
     "partner_title": "{{inviter}} lädt dich ein, ihren Zyklus zu verfolgen",
     "partner_body": "Du siehst die Phasen ihres Zyklus, die Vorhersagen und Tipps, um sie besser zu begleiten. Sie behält die Kontrolle über diesen Bereich.",
     "join": "Ihrem Bereich beitreten",
-    "code_intro": "Zum Annehmen senden wir einen Anmeldecode an {{email}}.",
-    "send_code": "Code erhalten",
-    "code_label": "Per E-Mail erhaltener Code",
-    "confirm": "Bestätigen",
     "wrong_account": "Du bist als {{email}} angemeldet. Diese Einladung ist für eine andere Adresse.",
     "logout": "Konto wechseln",
     "choice_title": "Ihr habt beide einen Verlauf",

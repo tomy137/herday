@@ -22,7 +22,8 @@
     "length_label": "Longueur de ton cycle (facultatif)",
     "contraception_label": "Tu prends une contraception hormonale ?",
     "unknown_hint": "Pas de souci : dès que tes règles arrivent, un bouton sur l'accueil te permet de le noter, et le suivi démarre.",
-    "day_title": "Ton cycle, comme une journée."
+    "day_title": "Ton cycle, comme une journée.",
+    "welcome_body2_joined": "Ton ou ta partenaire suit déjà ton cycle avec toi, avec ton accord : il ou elle voit les phases et des explications pensées pour mieux t'accompagner. Tu gardes la main : tu peux lui retirer l'accès à tout moment, dans les Réglages."
   },
   "invite_step": {
     "eyebrow": "Son accord",
@@ -108,10 +109,6 @@
     "partner_title": "{{inviter}} t'invite à suivre son cycle",
     "partner_body": "Tu auras accès aux phases de son cycle, aux prévisions et à des conseils pour mieux l'accompagner. C'est elle qui garde la main sur cet espace.",
     "join": "Rejoindre son espace",
-    "code_intro": "Pour accepter, on t'envoie un code de connexion à {{email}}.",
-    "send_code": "Recevoir le code",
-    "code_label": "Code reçu par e-mail",
-    "confirm": "Valider",
     "wrong_account": "Tu es connecté·e avec {{email}}. Cette invitation est destinée à une autre adresse.",
     "logout": "Changer de compte",
     "choice_title": "Vous avez chacun un historique",

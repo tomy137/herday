@@ -86,7 +86,7 @@ async def verify_magic_link(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="error.invalid_magic_link",
             )
-        return await _get_or_create_user(settings.DEMO_EMAIL, session)
+        return await get_or_create_user(settings.DEMO_EMAIL, session)
 
     statement = select(MagicLinkToken).where(
         MagicLinkToken.token == token,
@@ -117,10 +117,10 @@ async def verify_magic_link(
     magic_link.used = True
     session.add(magic_link)
 
-    return await _get_or_create_user(email, session)
+    return await get_or_create_user(email, session)
 
 
-async def _get_or_create_user(email: str, session: AsyncSession) -> User:
+async def get_or_create_user(email: str, session: AsyncSession) -> User:
     """Find or create the user, committing any pending changes."""
     user_statement = select(User).where(User.email == email)
     user_result = await session.exec(user_statement)

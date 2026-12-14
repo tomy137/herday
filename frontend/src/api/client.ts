@@ -160,6 +160,15 @@ export const api = {
         method: 'POST',
         body: JSON.stringify(keep ? { keep } : {}),
       }),
+    /** One-click: the link alone accepts and signs the invitee in (no code). */
+    acceptAndLogin: async (token: string, keep?: 'theirs' | 'mine') => {
+      const res = await request<TokenResponse>(`/invite/${encodeURIComponent(token)}/accept-and-login`, {
+        method: 'POST',
+        body: JSON.stringify(keep ? { keep } : {}),
+      });
+      tokenStorage.set(res.access_token, res.refresh_token ?? null);
+      return res;
+    },
     decline: (token: string) =>
       request(`/invite/${encodeURIComponent(token)}/decline`, { method: 'POST' }),
     resolveImport: (action: 'import' | 'discard') =>

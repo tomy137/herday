@@ -16,6 +16,9 @@ from sqlmodel import Field, SQLModel
 GRACE_DAYS = 7
 # Max invitation e-mails per space (first send + resends).
 MAX_INVITES = 3
+# An invitation link also signs the invitee in (it was sent to her mailbox,
+# like a magic link), so it expires and works only once.
+INVITE_TTL_DAYS = 14
 
 
 def utcnow_naive() -> datetime:

@@ -22,7 +22,8 @@
     "length_label": "Your cycle length (optional)",
     "contraception_label": "Do you use hormonal contraception?",
     "unknown_hint": "No problem: as soon as your period starts, a button on the home screen lets you log it, and tracking begins.",
-    "day_title": "Your cycle, like a day."
+    "day_title": "Your cycle, like a day.",
+    "welcome_body2_joined": "Your partner already follows your cycle with you, with your consent: they see the phases and explanations designed to help them support you better. You stay in control: you can revoke their access at any time, in Settings."
   },
   "invite_step": {
     "eyebrow": "Their consent",
@@ -108,10 +109,6 @@
     "partner_title": "{{inviter}} invites you to follow their cycle",
     "partner_body": "You'll see their cycle phases, predictions and tips to support them better. They stay in control of this space.",
     "join": "Join their space",
-    "code_intro": "To accept, we'll send a login code to {{email}}.",
-    "send_code": "Get the code",
-    "code_label": "Code received by e-mail",
-    "confirm": "Confirm",
     "wrong_account": "You're logged in as {{email}}. This invitation is for another address.",
     "logout": "Switch account",
     "choice_title": "You both have a history",

@@ -58,9 +58,13 @@ async def verify(
 ):
     """Verify a magic link token and set authentication cookies."""
     user = await verify_magic_link(body.token, body.email, session)
+    return issue_session(user.id, response)
 
-    access_token = create_access_token(str(user.id))
-    refresh_token = create_refresh_token(str(user.id))
+
+def issue_session(user_id, response: Response) -> TokenResponse:
+    """Set the auth cookies and return the tokens (native clients store them)."""
+    access_token = create_access_token(str(user_id))
+    refresh_token = create_refresh_token(str(user_id))
 
     response.set_cookie(
         key="access_token",

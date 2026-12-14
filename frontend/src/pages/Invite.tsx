@@ -7,7 +7,7 @@ import type { InviteInfo } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { apiErrorDetail } from '../lib/space';
 
-type Stage = 'loading' | 'not_found' | 'intro' | 'code' | 'choice' | 'declined' | 'already' | 'error';
+type Stage = 'loading' | 'not_found' | 'intro' | 'choice' | 'declined' | 'already' | 'error';
 
 function Card({ children }: { children: ReactNode }) {
   return <div className="rounded-[20px] bg-warm-100 px-4 py-4">{children}</div>;
@@ -21,11 +21,10 @@ function Card({ children }: { children: ReactNode }) {
 export default function Invite() {
   const { token = '' } = useParams();
   const { t } = useTranslation('space');
-  const { user, login, logout, refreshUser } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [info, setInfo] = useState<InviteInfo | null>(null);
   const [stage, setStage] = useState<Stage>('loading');
-  const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -34,12 +33,19 @@ export default function Invite() {
       .catch(() => setStage('not_found'));
   }, [token]);
 
+  /**
+   * Accept. Signed out: the link alone signs her in (it reached her mailbox,
+   * like a magic link) — no second e-mail. Signed in with the invited
+   * address: plain acceptance.
+   */
   const accept = async (keep?: 'theirs' | 'mine') => {
     setBusy(true);
     try {
-      await api.space.accept(token, keep);
+      if (user) await api.space.accept(token, keep);
+      else await api.space.acceptAndLogin(token, keep);
       await refreshUser();
-      navigate('/', { replace: true });
+      // Short welcome for whoever just joined.
+      navigate('/onboarding?joined=1', { replace: true });
     } catch (err) {
       const detail = apiErrorDetail(err);
       if (detail === 'error.history_choice_required') setStage('choice');
@@ -49,37 +55,6 @@ export default function Invite() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const startAccept = async () => {
-    if (!info) return;
-    if (user) {
-      await accept();
-      return;
-    }
-    setBusy(true);
-    try {
-      await api.auth.sendMagicLink(info.invitee_email);
-      setStage('code');
-    } catch {
-      setStage('error');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const confirmCode = async () => {
-    if (!info || !code.trim()) return;
-    setBusy(true);
-    try {
-      await login(code.trim(), info.invitee_email);
-    } catch {
-      setBusy(false);
-      setStage('error');
-      return;
-    }
-    setBusy(false);
-    await accept();
   };
 
   const decline = async () => {
@@ -140,26 +115,6 @@ export default function Invite() {
         </button>
       </>
     );
-  } else if (stage === 'code' && info) {
-    content = (
-      <>
-        <p className="text-[14.5px] leading-relaxed text-ink-soft">{t('invite_page.code_intro', { email: info.invitee_email })}</p>
-        <label htmlFor="invite-code" className="text-[13px] font-medium text-ink-soft">{t('invite_page.code_label')}</label>
-        <input
-          id="invite-code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-          onKeyDown={(e) => e.key === 'Enter' && void confirmCode()}
-          className="w-full rounded-[14px] border border-warm-300 bg-warm-100 px-3.5 py-3 text-center text-[22px] tracking-[0.3em] text-ink outline-none focus:border-ink"
-        />
-        <button type="button" disabled={busy || code.length < 6} className={primary} onClick={confirmCode}>
-          {t('invite_page.confirm')}
-        </button>
-      </>
-    );
   } else if (info) {
     content = (
       <>
@@ -192,7 +147,7 @@ export default function Invite() {
           </>
         ) : (
           <div className="flex flex-col gap-2.5">
-            <button type="button" disabled={busy} className={primary} onClick={startAccept}>
+            <button type="button" disabled={busy} className={primary} onClick={() => accept()}>
               {forHer ? t('invite_page.accept') : t('invite_page.join')}
             </button>
             <button type="button" disabled={busy} className={secondary} onClick={decline}>

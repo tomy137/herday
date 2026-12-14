@@ -25,6 +25,9 @@ from app.schemas.space import (
     SpaceStatus,
 )
 from app.services import space as svc
+from app.routers.auth import issue_session
+from app.schemas.auth import TokenResponse
+from app.services.auth import get_or_create_user
 from app.services.email import send_space_invite_email
 from app.services.space import Member
 
@@ -122,6 +125,27 @@ async def accept(
 ):
     await svc.accept_invite(token, user, body.keep if body else None, session)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/api/invite/{token}/accept-and-login", response_model=TokenResponse)
+async def accept_and_login(
+    token: str,
+    response: Response,
+    body: AcceptRequest | None = None,
+    session: AsyncSession = Depends(get_session),
+):
+    """One-click acceptance from the invitation e-mail, without a login code.
+
+    Holding the link proves control of the invited mailbox, exactly like a
+    magic link: the invitee's account is found or created, she joins, and is
+    signed in. The link is single-use (cleared on acceptance) and expires.
+    If both sides have a history, the 409 leaves the link valid so she can
+    retry with her choice.
+    """
+    space = await svc.space_by_token(token, session)
+    user = await get_or_create_user(space.invite_email, session)
+    await svc.accept_invite(token, user, body.keep if body else None, session)
+    return issue_session(user.id, response)
 
 
 @router.post("/api/invite/{token}/decline", status_code=status.HTTP_204_NO_CONTENT)

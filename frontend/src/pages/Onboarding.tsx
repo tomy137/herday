@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Contraception, ExpertiseLevel, Pronouns, SpaceRole } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
@@ -18,6 +18,9 @@ import { openDatePicker } from '../lib/date-input';
 /** Steps of each path. The role is chosen first (its own screen, not counted). */
 const OBSERVER_STEPS = ['welcome', 'invite', 'level', 'day', 'obs', 'first', 'tools'] as const;
 const HER_STEPS = ['her_welcome', 'level', 'day', 'first', 'her_invite'] as const;
+/** Short welcome after accepting an invitation: the space already has data. */
+const JOINED_HER_STEPS = ['her_welcome', 'level', 'day'] as const;
+const JOINED_OBSERVER_STEPS = ['welcome', 'level', 'day', 'obs'] as const;
 type StepKey = (typeof OBSERVER_STEPS)[number] | (typeof HER_STEPS)[number];
 const GRACE_DAYS = 7;
 const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
@@ -72,6 +75,8 @@ export default function Onboarding() {
   const { t: tSpace } = useTranslation('space');
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const joined = searchParams.get('joined') === '1';
 
   const [step, setStep] = useState(0);
   const [roleChoice, setRoleChoice] = useState<SpaceRole | null>(null);
@@ -90,7 +95,10 @@ export default function Onboarding() {
   const [submitting, setSubmitting] = useState(false);
 
   const isHer = user?.role === 'menstruating';
-  const steps: readonly StepKey[] = isHer ? HER_STEPS : OBSERVER_STEPS;
+  const steps: readonly StepKey[] = joined
+    ? isHer ? JOINED_HER_STEPS : JOINED_OBSERVER_STEPS
+    : isHer ? HER_STEPS : OBSERVER_STEPS;
+  const isLast = step >= steps.length - 1;
   const TOTAL = steps.length;
   const key: StepKey = steps[Math.min(step, steps.length - 1)];
 
@@ -167,6 +175,9 @@ export default function Onboarding() {
     }
   };
 
+  /** Last step of a short (joined) path: nothing to save but the « onboarded » marker. */
+  const advance = () => (isLast ? void finishHer() : next());
+
   const finishHer = async () => {
     setSubmitting(true);
     try {
@@ -216,7 +227,7 @@ export default function Onboarding() {
     return (
       <OnbStep index={step} total={TOTAL} eyebrow={tSpace('her.welcome_eyebrow')} title={tSpace('her.welcome_title')} cta={tSpace('her.welcome_cta')} onPrimary={next}>
         <p className={bodyClass}>{tSpace('her.welcome_body')}</p>
-        <p className={`mt-3 ${bodyClass}`}>{tSpace('her.welcome_body2')}</p>
+        <p className={`mt-3 ${bodyClass}`}>{tSpace(joined ? 'her.welcome_body2_joined' : 'her.welcome_body2')}</p>
         <p className="mt-5 text-[14px] font-semibold leading-relaxed text-ink">{tSpace('her.welcome_private')}</p>
       </OnbStep>
     );
@@ -335,7 +346,7 @@ export default function Onboarding() {
     const b = bounds[zone];
     const mid = b ? Math.round((b[0] + b[1]) / 2) : 14;
     return (
-      <OnbStep index={step} total={TOTAL} eyebrow={t('step3.eyebrow')} title={isHer ? tSpace('her.day_title') : t('step3.title')} cta={t('step3.cta')} onPrimary={next} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step3.eyebrow')} title={isHer ? tSpace('her.day_title') : t('step3.title')} cta={isLast ? t('step4.cta') : t('step3.cta')} primaryDisabled={submitting} onPrimary={advance} onBack={back}>
         <p className="mb-3 text-[14px] leading-relaxed text-warm-500">{t('step3.body')}</p>
         <CycleDial dayInCycle={mid > 28 ? mid - 28 : mid} cycleLength={28} phase={ZONE_PHASE[zone]} zoneEndsIn={null} size={210} />
         <div className="mt-3 grid grid-cols-4 gap-1.5">
@@ -371,7 +382,7 @@ export default function Onboarding() {
 
   if (key === 'obs') {
     return (
-      <OnbStep index={step} total={TOTAL} eyebrow={t('step_obs.eyebrow')} title={t('step_obs.title')} cta={t('step_obs.cta')} onPrimary={next} onBack={back}>
+      <OnbStep index={step} total={TOTAL} eyebrow={t('step_obs.eyebrow')} title={t('step_obs.title')} cta={isLast ? t('step4.cta') : t('step_obs.cta')} primaryDisabled={submitting} onPrimary={advance} onBack={back}>
         <div className="flex flex-col gap-5">
           <div>
             <div className="hd-caps mb-1.5 text-warm-500">{t('step_obs.obs_label')}</div>

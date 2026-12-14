@@ -322,3 +322,43 @@ async def test_demo_account_never_locked(world, session):
     c = world.as_(demo)
     me = (await c.get("/api/users/me")).json()
     assert me["consent_status"] == "granted" and me["locked"] is False
+
+
+async def test_one_click_accept_creates_account_and_signs_in(world, session):
+    tom = await world.new_user("tom@example.com")
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    await c.post("/api/space/invite", json={"email": "nina@example.com"})
+    token = await _invite_token(session, tom)
+
+    world.current = None  # anonymous: only the link
+    r = await world.client.post(f"/api/invite/{token}/accept-and-login")
+    assert r.status_code == 200 and r.json()["access_token"]
+    assert "access_token" in r.cookies
+    nina = (await session.exec(select(User).where(User.email == "nina@example.com"))).one()
+    assert nina.role == "menstruating" and nina.space_id == tom.space_id
+    # Single use.
+    assert (await world.client.post(f"/api/invite/{token}/accept-and-login")).status_code == 404
+
+
+async def test_one_click_history_choice_keeps_link(world, session):
+    tom, marie, token = await _two_spaces_with_history(world, session)
+    world.current = None
+    r = await world.client.post(f"/api/invite/{token}/accept-and-login")
+    assert r.status_code == 409 and r.json()["detail"] == "error.history_choice_required"
+    r = await world.client.post(f"/api/invite/{token}/accept-and-login", json={"keep": "theirs"})
+    assert r.status_code == 200
+
+
+async def test_invite_link_expires(world, session):
+    tom = await world.new_user("tom@example.com")
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    await c.post("/api/space/invite", json={"email": "nina@example.com"})
+    token = await _invite_token(session, tom)
+    space = await session.get(Space, tom.space_id)
+    space.invite_sent_at = utcnow_naive() - timedelta(days=15)
+    session.add(space)
+    await session.commit()
+    assert (await world.client.get(f"/api/invite/{token}")).status_code == 404
+    assert (await world.client.post(f"/api/invite/{token}/accept-and-login")).status_code == 404

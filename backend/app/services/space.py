@@ -23,7 +23,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.journal import JournalEntry
-from app.models.space import GRACE_DAYS, MAX_INVITES, Space, utcnow_naive
+from app.models.space import GRACE_DAYS, INVITE_TTL_DAYS, MAX_INVITES, Space, utcnow_naive
 from app.models.user import User
 from app.services.auth import is_demo_email
 from app.services.cycle_engine import recalculate_cycles
@@ -228,6 +228,9 @@ async def space_by_token(token: str, session: AsyncSession) -> Space:
     result = await session.exec(select(Space).where(Space.invite_token == token))
     space = result.first()
     if space is None or not space.invite_email:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "error.invite_not_found")
+    sent = space.invite_sent_at
+    if sent is not None and utcnow_naive() - sent > timedelta(days=INVITE_TTL_DAYS):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "error.invite_not_found")
     return space
 
