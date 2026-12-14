@@ -131,17 +131,23 @@
     "resend_too_soon": "Du hast vor Kurzem schon erinnert. Versuch es später noch einmal."
   },
   "journal": {
-    "shared_hint_observer": "Was du hier notierst, sieht deine Partnerin, außer deinen persönlichen Notizen.",
-    "shared_hint_her": "Was du hier notierst, sieht dein Partner oder deine Partnerin, außer deinem geheimen Garten.",
     "disclaimer_her": "Notiere, wie du dich fühlst, mit deinen Worten. Kein Urteil.",
     "private_label_observer": "Meine persönlichen Notizen",
-    "private_hint_observer": "Wie es dir ging, was du nächstes Mal tust. Nur du siehst sie.",
+    "private_hint_observer": "Wie es dir ging, was du nächstes Mal tust. Nur du siehst sie: werden nie geteilt.",
     "private_label_her": "Mein geheimer Garten",
     "private_hint_her": "Nur du siehst ihn. Wird nie geteilt.",
-    "legacy": "Vor dem Paarmodus geschrieben: Diese Notiz bleibt nur für dich sichtbar.",
     "partner_title_observer": "Was sie an diesem Tag notiert hat",
     "partner_title_her": "Was dein Partner oder deine Partnerin an diesem Tag notiert hat",
-    "partner_free": "Seine oder ihre Worte"
+    "partner_free": "Seine oder ihre Worte",
+    "shared_title": "Geteilt mit ihr",
+    "shared_title_il": "Geteilt mit ihm",
+    "shared_title_iel": "Geteilt mit sier",
+    "shared_title_name": "Geteilt mit {{name}}",
+    "shared_title_her": "Geteilt mit deinem Partner oder deiner Partnerin",
+    "shared_hint": "In eurem gemeinsamen Bereich sichtbar, nur zum Lesen: niemand außer dir kann es ändern.",
+    "partner_title_observer_il": "Was er an diesem Tag notiert hat",
+    "partner_title_observer_iel": "Was sier an diesem Tag notiert hat",
+    "partner_title_name": "Was {{name}} an diesem Tag notiert hat"
   },
   "her_view": {
     "posture_eyebrow": "Was HerDays deinem Partner oder deiner Partnerin rät",

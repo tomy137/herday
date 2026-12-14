@@ -260,7 +260,8 @@ async def test_backfill_legacy_accounts(session):
     ev = (await session.exec(select(Event).where(Event.user_id == legacy.id))).one()
     assert ev.space_id == legacy.space_id
     entry = (await session.exec(select(JournalEntry).where(JournalEntry.user_id == legacy.id))).one()
-    assert entry.legacy_private is True and entry.space_id == legacy.space_id
+    assert entry.space_id == legacy.space_id and entry.legacy_private is False
+    assert entry.free_text is None and entry.private_note == "privé"  # free text kept, but personal
 
 
 async def test_demo_account_never_locked(world, session):

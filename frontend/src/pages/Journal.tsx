@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { JournalDraft, SharedJournalEntry } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
+import { usePartner } from '../lib/partner';
 import { formatDate, parseDate, today, isToday } from '../lib/date-utils';
 import { PASTILLE_IDS, PASTILLE_GLYPHS } from '../constants/phase-meta';
 import type { PastilleId } from '../constants/phase-meta';
@@ -41,6 +42,14 @@ export default function Journal() {
   const { t: tSpace } = useTranslation('space');
   const { user } = useAuth();
   const isHer = user?.role === 'menstruating';
+  const partner = usePartner();
+  // « Partagé avec elle / lui / iel / Lou », or « ton ou ta partenaire » for her.
+  const aboutPartner = (base: 'shared_title' | 'partner_title') => {
+    if (partner.nickname) return tSpace(`journal.${base}_name`, { name: partner.nickname });
+    if (isHer) return tSpace(`journal.${base}_her`);
+    const key = base === 'partner_title' ? 'journal.partner_title_observer' : 'journal.shared_title';
+    return tSpace(key, { context: partner.pronouns === 'elle' ? undefined : partner.pronouns });
+  };
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
@@ -51,13 +60,11 @@ export default function Journal() {
   const [saved, setSaved] = useState(false);
   const [definition, setDefinition] = useState<PastilleId | null>(null);
   const [partnerEntry, setPartnerEntry] = useState<SharedJournalEntry | null>(null);
-  const [legacy, setLegacy] = useState(false);
 
   useEffect(() => {
     let active = true;
     setDraft(EMPTY);
     setPartnerEntry(null);
-    setLegacy(false);
     api.journal.get(formatDate(selectedDate))
       .then((e) => {
         if (!active) return;
@@ -69,7 +76,6 @@ export default function Journal() {
           private_note: e.private_note ?? null,
         });
         setPartnerEntry(e.partner ?? null);
-        setLegacy(!!e.legacy_private);
       })
       .catch(() => {});
     return () => { active = false; };
@@ -171,13 +177,10 @@ export default function Journal() {
         </div>
 
         <p className="text-[13.5px] leading-snug text-warm-500">{isHer ? tSpace('journal.disclaimer_her') : t('full.disclaimer')}</p>
-        <p className="-mt-2 text-[12.5px] leading-snug text-warm-500">
-          {legacy ? tSpace('journal.legacy') : isHer ? tSpace('journal.shared_hint_her') : tSpace('journal.shared_hint_observer')}
-        </p>
 
         {partnerEntry && (
-          <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={isHer ? tSpace('journal.partner_title_her') : tSpace('journal.partner_title_observer')}>
-            <div className="hd-caps mb-2 text-warm-500">{isHer ? tSpace('journal.partner_title_her') : tSpace('journal.partner_title_observer')}</div>
+          <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={aboutPartner('partner_title')}>
+            <div className="hd-caps mb-2 text-warm-500">{aboutPartner('partner_title')}</div>
             {partnerEntry.pastilles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {partnerEntry.pastilles.map((id) => (
@@ -198,6 +201,17 @@ export default function Journal() {
             )}
           </section>
         )}
+
+        <section aria-labelledby="note-shared-title" aria-describedby="note-shared-hint" className="flex flex-col gap-5 rounded-[16px] border border-warm-300 px-3.5 py-3.5">
+          <div>
+            <h2 id="note-shared-title" className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
+              </svg>
+              {aboutPartner('shared_title')}
+            </h2>
+            <p id="note-shared-hint" className="mt-0.5 text-[12.5px] leading-snug text-warm-500">{tSpace('journal.shared_hint')}</p>
+          </div>
 
         <div>
           <div className="mb-2.5 flex items-baseline justify-between gap-2">
@@ -270,6 +284,7 @@ export default function Journal() {
           />
           <div id="note-free-hint" className="text-[12px] text-warm-500">{t('note.free_hint')}</div>
         </div>
+        </section>
 
         <div className="flex flex-col gap-1.5 rounded-[16px] border border-dashed border-warm-300 px-3.5 py-3">
           <label htmlFor="note-private" className="flex items-center gap-1.5 text-[13px] font-medium text-ink">

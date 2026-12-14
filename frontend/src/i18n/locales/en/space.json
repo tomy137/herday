@@ -131,17 +131,23 @@
     "resend_too_soon": "You already sent a reminder recently. Try again later."
   },
   "journal": {
-    "shared_hint_observer": "What you note here is visible to your partner, except your personal notes.",
-    "shared_hint_her": "What you note here is visible to your partner, except your secret garden.",
     "disclaimer_her": "Note how you feel, in your own words. No judgment.",
     "private_label_observer": "My personal notes",
-    "private_hint_observer": "How you felt, what you'll do next time. Only you can see them.",
+    "private_hint_observer": "How you felt, what you'll do next time. Only you can see them: never shared.",
     "private_label_her": "My secret garden",
     "private_hint_her": "Only you can see it. Never shared.",
-    "legacy": "Written before couple mode: this note stays visible to you only.",
     "partner_title_observer": "What she noted that day",
     "partner_title_her": "What your partner noted that day",
-    "partner_free": "Their words"
+    "partner_free": "Their words",
+    "shared_title": "Shared with her",
+    "shared_title_il": "Shared with him",
+    "shared_title_iel": "Shared with them",
+    "shared_title_name": "Shared with {{name}}",
+    "shared_title_her": "Shared with your partner",
+    "shared_hint": "Visible in your shared space, read-only: no one but you can change it.",
+    "partner_title_observer_il": "What he noted that day",
+    "partner_title_observer_iel": "What they noted that day",
+    "partner_title_name": "What {{name}} noted that day"
   },
   "her_view": {
     "posture_eyebrow": "What HerDays advises your partner",

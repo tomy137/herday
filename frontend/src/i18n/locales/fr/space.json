@@ -131,17 +131,23 @@
     "resend_too_soon": "Tu as déjà relancé récemment. Réessaie plus tard."
   },
   "journal": {
-    "shared_hint_observer": "Ce que tu notes ici est visible par ta compagne, sauf tes notes perso.",
-    "shared_hint_her": "Ce que tu notes ici est visible par ton ou ta partenaire, sauf ton jardin secret.",
     "disclaimer_her": "Note ce que tu ressens, avec tes mots. Pas de jugement.",
     "private_label_observer": "Mes notes perso",
-    "private_hint_observer": "Ce que tu as ressenti, ce que tu feras la prochaine fois. Toi seul les vois.",
+    "private_hint_observer": "Ce que tu as ressenti, ce que tu feras la prochaine fois. Toi seul les vois : jamais partagées.",
     "private_label_her": "Mon jardin secret",
     "private_hint_her": "Toi seule le vois. Jamais partagé.",
-    "legacy": "Note écrite avant le mode couple : elle reste visible de toi seul·e.",
     "partner_title_observer": "Ce qu'elle a noté ce jour-là",
     "partner_title_her": "Ce que ton ou ta partenaire a noté ce jour-là",
-    "partner_free": "Son mot"
+    "partner_free": "Son mot",
+    "shared_title": "Partagé avec elle",
+    "shared_title_il": "Partagé avec lui",
+    "shared_title_iel": "Partagé avec iel",
+    "shared_title_name": "Partagé avec {{name}}",
+    "shared_title_her": "Partagé avec ton ou ta partenaire",
+    "shared_hint": "Visible dans votre espace commun, en lecture seule : personne d'autre que toi ne peut le modifier.",
+    "partner_title_observer_il": "Ce qu'il a noté ce jour-là",
+    "partner_title_observer_iel": "Ce qu'iel a noté ce jour-là",
+    "partner_title_name": "Ce que {{name}} a noté ce jour-là"
   },
   "her_view": {
     "posture_eyebrow": "Ce que HerDays conseille à ton ou ta partenaire",

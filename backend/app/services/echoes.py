@@ -45,6 +45,7 @@ def _is_blank(entry: JournalEntry) -> bool:
         or _text(entry.free_text)
         or _text(entry.helpful)
         or _text(entry.not_helpful)
+        or _text(entry.private_note)
     )
 
 
@@ -133,8 +134,10 @@ async def aggregate_echoes(
         if len(history) == _HISTORY_LIMIT:
             break
         rows = by_cycle[cycle_start]
-        # representative note: the longest non-empty free_text of the occurrence
-        notes = [n for _, e in rows if (n := _text(e.free_text))]
+        # representative note: the longest non-empty free_text of the occurrence.
+        # Echoes only ever show the author's own entries, so their personal note
+        # can stand in (the pre-couple free texts were moved there).
+        notes = [n for _, e in rows if (n := _text(e.free_text) or _text(e.private_note))]
         if not notes:
             continue
         days = [d for d, _ in rows]

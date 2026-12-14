@@ -88,11 +88,13 @@ async def create_db_and_tables() -> None:
         await conn.run_sync(SQLModel.metadata.create_all)
         await conn.run_sync(_ensure_added_columns)
 
-    # Pre-couple accounts get their space (idempotent, no-op once done).
-    from app.services.space import backfill_spaces
+    # Pre-couple accounts get their space; pre-couple notes get their free
+    # text moved to the personal note (both idempotent, no-op once done).
+    from app.services.space import backfill_spaces, release_legacy_journal
 
     async with AsyncSession(engine, expire_on_commit=False) as session:
         await backfill_spaces(session)
+        await release_legacy_journal(session)
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:

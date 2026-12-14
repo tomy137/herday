@@ -480,12 +480,24 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _privatize_free_text(entry: JournalEntry) -> None:
+    """Pre-couple note: its free text was written for oneself, so it moves to
+    the personal note (never shared). Pastilles and helped / not helped stay
+    and become shared like any note."""
+    text = (entry.free_text or "").strip()
+    if text:
+        mine = (entry.private_note or "").strip()
+        entry.private_note = f"{text}\n\n{mine}" if mine else text
+    entry.free_text = None
+    entry.legacy_private = False
+
+
 async def backfill_spaces(session: AsyncSession) -> int:
     """Give every pre-couple account a space (idempotent).
 
     Existing accounts were all partners using the app alone: they become
-    pending observers with a fresh 7-day grace, and their journal — written
-    when it was private — is flagged ``legacy_private`` so it never surfaces.
+    pending observers with a fresh 7-day grace; the free text of their
+    journal moves to the personal note (see ``_privatize_free_text``).
     """
     result = await session.exec(select(User).where(User.space_id.is_(None)))  # type: ignore[union-attr]
     users = list(result.all())
@@ -504,10 +516,22 @@ async def backfill_spaces(session: AsyncSession) -> int:
             JournalEntry, session, JournalEntry.user_id == user.id, JournalEntry.space_id.is_(None)  # type: ignore[union-attr]
         ):
             entry.space_id = space.id
-            entry.legacy_private = True
+            _privatize_free_text(entry)
             session.add(entry)
     await session.commit()
     return len(users)
+
+
+async def release_legacy_journal(session: AsyncSession) -> int:
+    """One-off (idempotent): notes kept fully private since the couple mode
+    shipped now follow the same rule — free text to the personal note, the
+    rest shared."""
+    entries = (await session.exec(select(JournalEntry).where(JournalEntry.legacy_private == True))).all()  # noqa: E712
+    for entry in entries:
+        _privatize_free_text(entry)
+        session.add(entry)
+    await session.commit()
+    return len(entries)
 
 
 # ---------------------------------------------------------------------------

@@ -43,17 +43,25 @@ async def test_private_notes_never_cross(world, session):
     assert "SECRET-MARIE" not in str((await world.client.get("/api/echoes/current")).json())
 
 
-async def test_legacy_journal_stays_private(world, session):
+async def test_pre_couple_notes_free_text_moves_to_personal_note(world, session):
+    from app.services.journal import PASTILLE_IDS
+    from app.services.space import release_legacy_journal
+
     marie, tom = await _couple(world, session)
+    pid = sorted(PASTILLE_IDS)[0]
     session.add(JournalEntry(user_id=tom.id, space_id=tom.space_id, entry_date=date(2026, 10, 1),
-                             free_text="ANCIEN-PRIVE", legacy_private=True))
+                             pastilles_json=f'["{pid}"]', helpful="un thé", free_text="ANCIEN-MOT",
+                             private_note="perso", legacy_private=True))
     await session.commit()
-    c = world.as_(marie)
-    assert "ANCIEN-PRIVE" not in str((await c.get("/api/journal/2026-10-01")).json())
-    assert (await c.get("/api/journal/shared")).json()["total"] == 0
-    # Tom still has it, flagged.
+    assert await release_legacy_journal(session) == 1
+    assert await release_legacy_journal(session) == 0  # idempotent
+
+    seen = (await world.as_(marie).get("/api/journal/2026-10-01")).json()
+    assert pid in str(seen) and "un thé" in str(seen)  # pastilles and helped: shared
+    assert "ANCIEN-MOT" not in str(seen) and "perso" not in str(seen)
     own = (await world.as_(tom).get("/api/journal/2026-10-01")).json()
-    assert own["free_text"] == "ANCIEN-PRIVE" and own["legacy_private"] is True
+    assert own["free_text"] is None
+    assert own["private_note"] == "ANCIEN-MOT\n\nperso" and own["legacy_private"] is False
 
 
 async def test_removed_observer_private_notes_wiped(world, session):
