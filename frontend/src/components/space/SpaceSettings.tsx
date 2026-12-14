@@ -7,6 +7,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../ui/Toast';
 import SettingsGroup from '../settings/SettingsGroup';
 import SettingsRow from '../settings/SettingsRow';
+import InlineConfirm from '../ui/InlineConfirm';
 import InviteForm from './InviteForm';
 import { graceDaysLeft } from '../../lib/space';
 
@@ -28,16 +29,17 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
 
   if (!space) return null;
 
-  const me = space.members.find((m) => m.is_me);
   const others = space.members.filter((m) => !m.is_me);
   const isObserver = space.role !== 'menstruating';
   const granted = space.consent_status === 'granted';
+  // A real couple: consent given and someone on the other side.
+  const paired = granted && (isObserver || others.length > 0);
   const days = graceDaysLeft(space.grace_until);
   const canInvite = isObserver ? !granted : space.is_owner && others.length === 0;
 
-  const status = isObserver
-    ? granted ? t('settings.status_granted') : t('settings.status_pending')
-    : others.length > 0 ? t('settings.status_granted') : t('settings.status_alone');
+  const status = paired
+    ? t('settings.status_granted')
+    : isObserver ? t('settings.status_pending') : t('settings.status_alone');
 
   const roleLabel = (m: SpaceMember) =>
     m.is_me ? t('settings.you') : m.role === 'menstruating' ? t('settings.her') : t('settings.partner');
@@ -118,8 +120,8 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
   return (
     <SettingsGroup title={t('settings.group')} status={standalone ? undefined : status} >
       <div className="px-[18px] py-4">
-        <div className="hd-caps mb-2" style={{ color: granted && (isObserver || others.length > 0) ? 'var(--color-success)' : 'var(--color-warm-500)' }}>
-          {granted && (isObserver || others.length > 0) ? '✓ ' : ''}{status}
+        <div className="hd-caps mb-2" style={{ color: paired ? 'var(--color-success)' : 'var(--color-warm-500)' }}>
+          {paired ? '✓ ' : ''}{status}
         </div>
         {isObserver && !granted && !space.locked && days !== null && days > 0 && (
           <p className="mb-2 text-[13.5px] font-medium text-ink">{t('settings.days_left', { count: days })}</p>
@@ -129,8 +131,8 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
         </p>
       </div>
 
-      {space.members.length > 1 && [me, ...others].filter(Boolean).map((m) => (
-        <SettingsRow key={m!.id} label={roleLabel(m!)} value={m!.email} />
+      {others.length > 0 && [...space.members].sort((a, b) => Number(b.is_me) - Number(a.is_me)).map((m) => (
+        <SettingsRow key={m.id} label={roleLabel(m)} value={m.email} />
       ))}
 
       {inviteBlock}
@@ -156,20 +158,14 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
 
       {space.is_owner && others.map((m) => (
         confirm !== null && confirm !== 'leave' && confirm.id === m.id ? (
-          <div key={`rm-${m.id}`} className="px-[18px] py-4">
-            <p className="mb-3 text-[13.5px] text-danger">{t('settings.remove_confirm', { email: m.email })}</p>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => setConfirm(null)}
-                className="min-h-[44px] flex-1 rounded-[10px] bg-warm-200 text-[13px] font-medium text-ink-soft">
-                {tCommon('actions.cancel')}
-              </button>
-              <button type="button" disabled={busy} onClick={() => run(() => api.space.removeMember(m.id), t('settings.removed'))}
-                className="min-h-[44px] flex-1 rounded-[10px] text-[13px] font-medium text-warm-50 disabled:opacity-50"
-                style={{ background: 'var(--color-danger)' }}>
-                {t('settings.remove_final')}
-              </button>
-            </div>
-          </div>
+          <InlineConfirm
+            key={`rm-${m.id}`}
+            message={t('settings.remove_confirm', { email: m.email })}
+            confirmLabel={t('settings.remove_final')}
+            busy={busy}
+            onConfirm={() => run(() => api.space.removeMember(m.id), t('settings.removed'))}
+            onCancel={() => setConfirm(null)}
+          />
         ) : (
           <SettingsRow key={`rm-${m.id}`} label={t('settings.remove', { email: m.email })} tone="warn" onClick={() => setConfirm(m)} />
         )
@@ -177,20 +173,13 @@ export default function SpaceSettings({ standalone = false }: { standalone?: boo
 
       {!space.is_owner && isObserver && granted && (
         confirm === 'leave' ? (
-          <div className="px-[18px] py-4">
-            <p className="mb-3 text-[13.5px] text-danger">{t('settings.leave_confirm')}</p>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => setConfirm(null)}
-                className="min-h-[44px] flex-1 rounded-[10px] bg-warm-200 text-[13px] font-medium text-ink-soft">
-                {tCommon('actions.cancel')}
-              </button>
-              <button type="button" disabled={busy} onClick={() => run(() => api.space.leave())}
-                className="min-h-[44px] flex-1 rounded-[10px] text-[13px] font-medium text-warm-50 disabled:opacity-50"
-                style={{ background: 'var(--color-danger)' }}>
-                {t('settings.leave_final')}
-              </button>
-            </div>
-          </div>
+          <InlineConfirm
+            message={t('settings.leave_confirm')}
+            confirmLabel={t('settings.leave_final')}
+            busy={busy}
+            onConfirm={() => run(() => api.space.leave())}
+            onCancel={() => setConfirm(null)}
+          />
         ) : (
           <SettingsRow label={t('settings.leave')} tone="warn" onClick={() => setConfirm('leave')} />
         )

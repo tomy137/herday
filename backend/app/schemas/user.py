@@ -6,7 +6,6 @@ from datetime import datetime
 
 from pydantic import BaseModel, field_validator
 
-
 TRANSPARENCY_STATUSES = {"not_yet", "told_soon", "told_already"}
 PRONOUNS = {"elle", "il", "iel"}
 EXPERTISE_LEVELS = {"decouverte", "bases", "expert"}

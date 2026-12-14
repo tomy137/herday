@@ -4,16 +4,14 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.deps import get_current_user, get_member
 from app.database import get_session
-from app.models.cycle import Cycle
-from app.models.event import Event
-from app.models.journal import JournalEntry
 from app.models.space import MAX_INVITES
 from app.models.user import User
+from app.routers.auth import issue_session
+from app.schemas.auth import TokenResponse
 from app.schemas.space import (
     AcceptRequest,
     ImportDecision,
@@ -25,8 +23,6 @@ from app.schemas.space import (
     SpaceStatus,
 )
 from app.services import space as svc
-from app.routers.auth import issue_session
-from app.schemas.auth import TokenResponse
 from app.services.auth import get_or_create_user
 from app.services.email import send_space_invite_email
 from app.services.space import Member
@@ -188,44 +184,5 @@ async def export(
     member: Member = Depends(get_member),
     session: AsyncSession = Depends(get_session),
 ):
-    """Her data, as JSON: cycle history, her journal, his shared observations."""
-    if not member.is_owner:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "error.owner_only")
-    sid = member.space.id
-    events = (await session.exec(select(Event).where(Event.space_id == sid).order_by(Event.event_date))).all()
-    cycles = (await session.exec(select(Cycle).where(Cycle.space_id == sid).order_by(Cycle.start_date))).all()
-    entries = (
-        await session.exec(select(JournalEntry).where(JournalEntry.space_id == sid).order_by(JournalEntry.entry_date))
-    ).all()
-    me = member.user.id
-    journal = []
-    for e in entries:
-        mine = e.user_id == me
-        if not mine and e.legacy_private:
-            continue
-        journal.append({
-            "date": e.entry_date.isoformat(),
-            "author": "me" if mine else "partner",
-            "pastilles": e.pastilles_json,
-            "free_text": e.free_text,
-            "helpful": e.helpful,
-            "not_helpful": e.not_helpful,
-            **({"private_note": e.private_note} if mine else {}),
-        })
-    return {
-        "events": [
-            {"type": e.event_type, "date": e.event_date.isoformat(), "metadata": e.metadata_json}
-            for e in events
-        ],
-        "cycles": [
-            {
-                "start": c.start_date.isoformat(),
-                "end": c.end_date.isoformat() if c.end_date else None,
-                "length": c.cycle_length,
-                "period_duration": c.period_duration,
-                "source": c.source,
-            }
-            for c in cycles
-        ],
-        "journal": journal,
-    }
+    """Her data, as JSON (see ``services.space.export_space``)."""
+    return await svc.export_space(member, session)

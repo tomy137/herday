@@ -23,7 +23,13 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.journal import JournalEntry
-from app.models.space import GRACE_DAYS, INVITE_TTL_DAYS, MAX_INVITES, Space, utcnow_naive
+from app.models.space import (
+    GRACE_DAYS,
+    INVITE_TTL_DAYS,
+    MAX_INVITES,
+    Space,
+    utcnow_naive,
+)
 from app.models.user import User
 from app.services.auth import is_demo_email
 from app.services.cycle_engine import recalculate_cycles
@@ -83,9 +89,22 @@ async def ensure_space(user: User, session: AsyncSession) -> Space:
     return space
 
 
+async def _rows(model, session: AsyncSession, *where) -> list:
+    return list((await session.exec(select(model).where(*where))).all())
+
+
+async def _delete_rows(model, session: AsyncSession, *where) -> None:
+    for row in await _rows(model, session, *where):
+        await session.delete(row)
+
+
 async def members_of(space_id: uuid.UUID, session: AsyncSession) -> list[User]:
-    result = await session.exec(select(User).where(User.space_id == space_id))
-    return list(result.all())
+    return await _rows(User, session, User.space_id == space_id)
+
+
+async def _others(space_id: uuid.UUID, user_id: uuid.UUID, session: AsyncSession) -> list[User]:
+    """Members of the space other than ``user_id``."""
+    return [u for u in await members_of(space_id, session) if u.id != user_id]
 
 
 async def _has_history(space_id: uuid.UUID, session: AsyncSession) -> bool:
@@ -96,34 +115,26 @@ async def _has_history(space_id: uuid.UUID, session: AsyncSession) -> bool:
 
 
 async def _count_cycles(space_id: uuid.UUID, session: AsyncSession) -> int:
-    result = await session.exec(
-        select(Cycle.id).where(Cycle.space_id == space_id, Cycle.source == "confirmed")
-    )
-    return len(result.all())
+    return len(await _rows(Cycle, session, Cycle.space_id == space_id, Cycle.source == "confirmed"))
 
 
 async def _delete_history(space_id: uuid.UUID, session: AsyncSession) -> None:
     for model in (Event, Cycle):
-        rows = await session.exec(select(model).where(model.space_id == space_id))
-        for row in rows.all():
-            await session.delete(row)
+        await _delete_rows(model, session, model.space_id == space_id)
     await session.flush()
 
 
 async def _move_history(src: uuid.UUID, dst: uuid.UUID, session: AsyncSession) -> None:
-    rows = await session.exec(select(Event).where(Event.space_id == src))
-    for ev in rows.all():
+    """Move the period events; cycles are derived, the caller recalculates."""
+    for ev in await _rows(Event, session, Event.space_id == src):
         ev.space_id = dst
         session.add(ev)
-    cycles = await session.exec(select(Cycle).where(Cycle.space_id == src))
-    for c in cycles.all():
-        await session.delete(c)
+    await _delete_rows(Cycle, session, Cycle.space_id == src)
     await session.flush()
 
 
 async def _move_journal(user_id: uuid.UUID, dst: uuid.UUID, session: AsyncSession) -> None:
-    rows = await session.exec(select(JournalEntry).where(JournalEntry.user_id == user_id))
-    for entry in rows.all():
+    for entry in await _rows(JournalEntry, session, JournalEntry.user_id == user_id):
         entry.space_id = dst
         session.add(entry)
     await session.flush()
@@ -133,6 +144,14 @@ async def _delete_space(space: Space, session: AsyncSession) -> None:
     await _delete_history(space.id, session)
     await session.delete(space)
     await session.flush()
+
+
+def _grant(space: Space, owner: User) -> None:
+    """``owner`` (the menstruating person) holds the space: consent given."""
+    space.owner_user_id = owner.id
+    space.consent_status = "granted"
+    space.consented_at = utcnow_naive()
+    space.grace_until = None
 
 
 def _clear_invite(space: Space) -> None:
@@ -162,17 +181,13 @@ async def choose_role(member: Member, role: str, session: AsyncSession) -> None:
         if member.user.role == role:
             return
         raise HTTPException(status.HTTP_409_CONFLICT, "error.role_already_set")
-    others = [u for u in await members_of(member.space.id, session) if u.id != member.user.id]
-    if others:
+    if await _others(member.space.id, member.user.id, session):
         raise HTTPException(status.HTTP_409_CONFLICT, "error.role_already_set")
 
     space = member.space
     member.user.role = role
     if role == "menstruating":
-        space.owner_user_id = member.user.id
-        space.consent_status = "granted"
-        space.consented_at = utcnow_naive()
-        space.grace_until = None
+        _grant(space, member.user)
     elif space.consent_status != "granted":
         space.grace_until = utcnow_naive() + timedelta(days=GRACE_DAYS)
     session.add(member.user)
@@ -271,10 +286,8 @@ async def accept_invite(
     old: Space | None = None
     if user.space_id is not None:
         old = await session.get(Space, user.space_id)
-    if old is not None:
-        others = [u for u in await members_of(old.id, session) if u.id != user.id]
-        if others:
-            raise HTTPException(status.HTTP_409_CONFLICT, "error.already_in_couple")
+    if old is not None and await _others(old.id, user.id, session):
+        raise HTTPException(status.HTTP_409_CONFLICT, "error.already_in_couple")
 
     role = target.invite_role
     if role == "menstruating":
@@ -287,10 +300,7 @@ async def accept_invite(
                     await _move_history(old.id, target.id, session)
             else:
                 await _move_history(old.id, target.id, session)
-        target.owner_user_id = user.id
-        target.consent_status = "granted"
-        target.consented_at = utcnow_naive()
-        target.grace_until = None
+        _grant(target, user)
     else:
         # She invited him: her history is authoritative. His own, if any, is
         # set aside until she decides whether to import it.
@@ -358,13 +368,12 @@ async def detach_observer(observer: User, session: AsyncSession) -> None:
     """
     fresh = _new_space(observer)
     session.add(fresh)
-    rows = await session.exec(
-        select(JournalEntry).where(
-            JournalEntry.user_id == observer.id,
-            JournalEntry.space_id == observer.space_id,
-        )
+    rows = await _rows(
+        JournalEntry, session,
+        JournalEntry.user_id == observer.id,
+        JournalEntry.space_id == observer.space_id,
     )
-    for entry in rows.all():
+    for entry in rows:
         if entry.legacy_private:
             # His pre-couple journal was never shared: it leaves with him.
             entry.space_id = fresh.id
@@ -402,29 +411,19 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
       authored are re-attributed to her). If nobody else is in the space, it
       is deleted entirely.
     """
-    space = await session.get(Space, user.space_id) if user.space_id else None
-    others = (
-        [u for u in await members_of(space.id, session) if u.id != user.id]
-        if space is not None
-        else []
-    )
-
-    rows = await session.exec(select(JournalEntry).where(JournalEntry.user_id == user.id))
-    for entry in rows.all():
-        await session.delete(entry)
-
     from app.services.wellbeing import erase as erase_wellbeing
 
+    space = await session.get(Space, user.space_id) if user.space_id else None
+    others = await _others(space.id, user.id, session) if space is not None else []
+
+    await _delete_rows(JournalEntry, session, JournalEntry.user_id == user.id)
     await erase_wellbeing(user, session)
 
     if space is not None:
-        is_owner = space.owner_user_id == user.id
-        if is_owner or not others:
+        if space.owner_user_id == user.id or not others:
             for other in others:
                 await detach_observer(other, session)
-            entries = await session.exec(select(JournalEntry).where(JournalEntry.space_id == space.id))
-            for entry in entries.all():
-                await session.delete(entry)
+            await _delete_rows(JournalEntry, session, JournalEntry.space_id == space.id)
             if space.import_candidate_space_id is not None:
                 candidate = await session.get(Space, space.import_candidate_space_id)
                 if candidate is not None:
@@ -433,10 +432,7 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
         else:
             heir = others[0].id
             for model in (Event, Cycle):
-                authored = await session.exec(
-                    select(model).where(model.space_id == space.id, model.user_id == user.id)
-                )
-                for row in authored.all():
+                for row in await _rows(model, session, model.space_id == space.id, model.user_id == user.id):
                     row.user_id = heir
                     session.add(row)
             _clear_invite(space)
@@ -444,11 +440,7 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
 
     # Legacy rows without a space (shouldn't exist after the backfill).
     for model in (Event, Cycle):
-        leftovers = await session.exec(
-            select(model).where(model.user_id == user.id, model.space_id.is_(None))  # type: ignore[union-attr]
-        )
-        for row in leftovers.all():
-            await session.delete(row)
+        await _delete_rows(model, session, model.user_id == user.id, model.space_id.is_(None))  # type: ignore[union-attr]
 
 
 # ---------------------------------------------------------------------------
@@ -473,21 +465,64 @@ async def backfill_spaces(session: AsyncSession) -> int:
             user.role = "observer"
         session.add(user)
         for model in (Event, Cycle):
-            rows = await session.exec(
-                select(model).where(model.user_id == user.id, model.space_id.is_(None))  # type: ignore[union-attr]
-            )
-            for row in rows.all():
+            for row in await _rows(model, session, model.user_id == user.id, model.space_id.is_(None)):  # type: ignore[union-attr]
                 row.space_id = space.id
                 session.add(row)
-        entries = await session.exec(
-            select(JournalEntry).where(
-                JournalEntry.user_id == user.id,
-                JournalEntry.space_id.is_(None),  # type: ignore[union-attr]
-            )
-        )
-        for entry in entries.all():
+        for entry in await _rows(
+            JournalEntry, session, JournalEntry.user_id == user.id, JournalEntry.space_id.is_(None)  # type: ignore[union-attr]
+        ):
             entry.space_id = space.id
             entry.legacy_private = True
             session.add(entry)
     await session.commit()
     return len(users)
+
+
+# ---------------------------------------------------------------------------
+# Export (owner only)
+# ---------------------------------------------------------------------------
+
+
+async def export_space(member: Member, session: AsyncSession) -> dict:
+    """Her data: cycle history, her journal (with her private notes) and her
+    partner's shared observations — never his private notes nor his
+    pre-couple journal."""
+    if not member.is_owner:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "error.owner_only")
+    sid, me = member.space.id, member.user.id
+    events = (await session.exec(select(Event).where(Event.space_id == sid).order_by(Event.event_date))).all()
+    cycles = (await session.exec(select(Cycle).where(Cycle.space_id == sid).order_by(Cycle.start_date))).all()
+    entries = (
+        await session.exec(select(JournalEntry).where(JournalEntry.space_id == sid).order_by(JournalEntry.entry_date))
+    ).all()
+    journal = []
+    for e in entries:
+        mine = e.user_id == me
+        if not mine and e.legacy_private:
+            continue
+        journal.append({
+            "date": e.entry_date.isoformat(),
+            "author": "me" if mine else "partner",
+            "pastilles": e.pastilles_json,
+            "free_text": e.free_text,
+            "helpful": e.helpful,
+            "not_helpful": e.not_helpful,
+            **({"private_note": e.private_note} if mine else {}),
+        })
+    return {
+        "events": [
+            {"type": e.event_type, "date": e.event_date.isoformat(), "metadata": e.metadata_json}
+            for e in events
+        ],
+        "cycles": [
+            {
+                "start": c.start_date.isoformat(),
+                "end": c.end_date.isoformat() if c.end_date else None,
+                "length": c.cycle_length,
+                "period_duration": c.period_duration,
+                "source": c.source,
+            }
+            for c in cycles
+        ],
+        "journal": journal,
+    }

@@ -7,12 +7,11 @@ from sqlmodel import select
 
 from app.models.space import utcnow_naive
 from app.models.wellbeing import WellbeingCheck
-from tests.test_journal_privacy import _couple
-from tests.test_space import world  # noqa: F401  (fixture)
+from tests.couple import couple as _couple
 
 
 async def test_partner_cannot_detect_feature(world, session):
-    marie, tom = await _couple(world, session)
+    _marie, tom = await _couple(world, session)
     c = world.as_(tom)
     for method, path in (("get", "/api/wellbeing/due"), ("post", "/api/wellbeing"),
                          ("get", "/api/wellbeing/history"), ("get", "/api/wellbeing/prefs")):

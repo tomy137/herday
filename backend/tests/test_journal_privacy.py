@@ -4,18 +4,7 @@
 from datetime import date
 
 from app.models.journal import JournalEntry
-from tests.test_space import World, _invite_token, world  # noqa: F401  (fixture)
-
-
-async def _couple(world, session):
-    marie = await world.new_user("marie@example.com")
-    tom = await world.new_user("tom@example.com")
-    c = world.as_(marie)
-    await c.post("/api/space/role", json={"role": "menstruating"})
-    await c.post("/api/space/invite", json={"email": "tom@example.com"})
-    token = await _invite_token(session, marie)
-    await world.as_(tom).post(f"/api/invite/{token}/accept")
-    return marie, tom
+from tests.couple import couple as _couple
 
 
 def _walk(obj, key):

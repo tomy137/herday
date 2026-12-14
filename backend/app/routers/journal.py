@@ -13,7 +13,13 @@ from app.core.deps import get_active_user
 from app.database import get_session
 from app.models.journal import JournalEntry
 from app.models.user import User
-from app.schemas.journal import JournalList, JournalResponse, JournalUpsert, SharedEntry, SharedList
+from app.schemas.journal import (
+    JournalList,
+    JournalResponse,
+    JournalUpsert,
+    SharedEntry,
+    SharedList,
+)
 
 router = APIRouter(prefix="/api/journal", tags=["journal"])
 
@@ -48,7 +54,7 @@ def _shared_filter(user: User):
     return (
         JournalEntry.space_id == user.space_id,
         JournalEntry.user_id != user.id,
-        JournalEntry.legacy_private == False,  # noqa: E712 (SQL expression)
+        JournalEntry.legacy_private == False,
     )
 
 

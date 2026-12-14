@@ -7,6 +7,8 @@ import type { WellbeingLevel } from '../../api/client';
 import { useToast } from '../ui/Toast';
 import SettingsGroup from '../settings/SettingsGroup';
 import SettingsRow from '../settings/SettingsRow';
+import InlineConfirm from '../ui/InlineConfirm';
+import { parseUtc } from '../../lib/space';
 
 /** « Mon suivi »: her check-in history and rhythm. Her settings only. */
 export default function FollowUpSettings() {
@@ -47,7 +49,7 @@ export default function FollowUpSettings() {
   };
 
   const fmt = (iso: string) =>
-    new Date(/[zZ]$/.test(iso) ? iso : `${iso}Z`).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
+    parseUtc(iso).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     <SettingsGroup title={t('followup.group')}>
@@ -72,20 +74,12 @@ export default function FollowUpSettings() {
       )}
       <SettingsRow label={t('followup.help')} onClick={() => navigate('/aide')} />
       {history.length > 0 && (confirmErase ? (
-        <div className="px-[18px] py-4">
-          <p className="mb-3 text-[13.5px] text-danger">{t('followup.erase_confirm')}</p>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => setConfirmErase(false)}
-              className="min-h-[44px] flex-1 rounded-[10px] bg-warm-200 text-[13px] font-medium text-ink-soft">
-              {tCommon('actions.cancel')}
-            </button>
-            <button type="button" onClick={erase}
-              className="min-h-[44px] flex-1 rounded-[10px] text-[13px] font-medium text-warm-50"
-              style={{ background: 'var(--color-danger)' }}>
-              {t('followup.erase_final')}
-            </button>
-          </div>
-        </div>
+        <InlineConfirm
+          message={t('followup.erase_confirm')}
+          confirmLabel={t('followup.erase_final')}
+          onConfirm={erase}
+          onCancel={() => setConfirmErase(false)}
+        />
       ) : (
         <SettingsRow label={t('followup.erase')} tone="warn" onClick={() => setConfirmErase(true)} />
       ))}

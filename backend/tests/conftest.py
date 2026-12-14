@@ -73,3 +73,13 @@ async def client(session: AsyncSession, user: User):
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
+
+
+@pytest.fixture
+async def world(session: AsyncSession):
+    """Several accounts against one app (couple-mode tests)."""
+    from tests.couple import World
+
+    w = World(session)
+    yield w
+    await w.client.aclose()

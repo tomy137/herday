@@ -12,26 +12,15 @@ export function apiErrorDetail(err: unknown): string | null {
   }
 }
 
+/** The backend sends naive UTC datetimes (no « Z »): read them as UTC. */
+export function parseUtc(value: string): Date {
+  return new Date(/[zZ]|[+-]\d\d:\d\d$/.test(value) ? value : `${value}Z`);
+}
+
 /** Days left (rounded up) before an observer's grace period ends; 0 once it has ended. */
 export function graceDaysLeft(graceUntil: string | null): number | null {
   if (!graceUntil) return null;
-  // The backend sends naive UTC datetimes.
-  const iso = /[zZ]|[+-]\d\d:\d\d$/.test(graceUntil) ? graceUntil : `${graceUntil}Z`;
-  const ms = new Date(iso).getTime() - Date.now();
+  const ms = parseUtc(graceUntil).getTime() - Date.now();
   if (Number.isNaN(ms)) return null;
   return Math.max(0, Math.ceil(ms / 86_400_000));
 }
-
-const PENDING_INVITE_KEY = 'herdays.pendingInvite';
-
-export const pendingInvite = {
-  get: () => {
-    try { return localStorage.getItem(PENDING_INVITE_KEY); } catch { return null; }
-  },
-  set: (token: string) => {
-    try { localStorage.setItem(PENDING_INVITE_KEY, token); } catch { /* private mode */ }
-  },
-  clear: () => {
-    try { localStorage.removeItem(PENDING_INVITE_KEY); } catch { /* private mode */ }
-  },
-};

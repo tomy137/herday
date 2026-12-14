@@ -3,69 +3,15 @@
 
 from datetime import date, timedelta
 
-import pytest
-from httpx import ASGITransport, AsyncClient
 from sqlmodel import select
-from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.core.deps import get_current_user
-from app.database import get_session
-from app.main import create_app
 from app.models.event import Event
 from app.models.journal import JournalEntry
 from app.models.space import Space, utcnow_naive
 from app.models.user import User
 from app.services.space import backfill_spaces
-
-
-class World:
-    """Several accounts against one app; ``as_(user)`` switches identity."""
-
-    def __init__(self, session: AsyncSession):
-        self.session = session
-        self.current: User | None = None
-        app = create_app()
-
-        async def _session():
-            yield session
-
-        async def _user():
-            assert self.current is not None
-            return self.current
-
-        app.dependency_overrides[get_session] = _session
-        app.dependency_overrides[get_current_user] = _user
-        self.client = AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
-
-    async def new_user(self, email: str) -> User:
-        u = User(email=email)
-        self.session.add(u)
-        await self.session.commit()
-        await self.session.refresh(u)
-        return u
-
-    def as_(self, user: User) -> AsyncClient:
-        self.current = user
-        return self.client
-
-
-@pytest.fixture
-async def world(session):
-    w = World(session)
-    yield w
-    await w.client.aclose()
-
-
-async def _period(c: AsyncClient, days_ago: int):
-    d = (date.today() - timedelta(days=days_ago)).isoformat()
-    r = await c.post("/api/events", json={"event_type": "period_started", "event_date": d})
-    assert r.status_code == 201, r.text
-
-
-async def _invite_token(session: AsyncSession, user: User) -> str:
-    space = await session.get(Space, user.space_id)
-    await session.refresh(space)
-    return space.invite_token
+from tests.couple import invite_token as _invite_token
+from tests.couple import period as _period
 
 
 async def test_observer_invites_and_she_accepts(world, session):
@@ -195,7 +141,7 @@ async def _two_spaces_with_history(world, session):
 
 
 async def test_merge_requires_her_choice(world, session):
-    tom, marie, token = await _two_spaces_with_history(world, session)
+    _tom, marie, token = await _two_spaces_with_history(world, session)
     marie_old = marie.space_id
     c = world.as_(marie)
     r = await c.post(f"/api/invite/{token}/accept")
@@ -245,7 +191,7 @@ async def test_she_invites_him_with_history_then_imports(world, session):
 
 
 async def test_already_in_couple_refused(world, session):
-    tom, marie, token = await _two_spaces_with_history(world, session)
+    _tom, marie, token = await _two_spaces_with_history(world, session)
     await world.as_(marie).post(f"/api/invite/{token}/accept", json={"keep": "theirs"})
     paul = await world.new_user("paul@example.com")
     c = world.as_(paul)
@@ -342,7 +288,7 @@ async def test_one_click_accept_creates_account_and_signs_in(world, session):
 
 
 async def test_one_click_history_choice_keeps_link(world, session):
-    tom, marie, token = await _two_spaces_with_history(world, session)
+    _tom, _marie, token = await _two_spaces_with_history(world, session)
     world.current = None
     r = await world.client.post(f"/api/invite/{token}/accept-and-login")
     assert r.status_code == 409 and r.json()["detail"] == "error.history_choice_required"

@@ -11,6 +11,7 @@ import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
 import SpaceSettings from '../components/space/SpaceSettings';
+import InlineConfirm from '../components/ui/InlineConfirm';
 import FollowUpSettings from '../components/wellbeing/FollowUpSettings';
 import BottomSheet from '../components/ui/BottomSheet';
 import { formatDate, parseDate, today } from '../lib/date-utils';
@@ -264,27 +265,13 @@ export default function Settings() {
           {!showDeleteConfirm ? (
             <SettingsRow label={t('account.delete')} tone="warn" onClick={() => setShowDeleteConfirm(true)} />
           ) : (
-            <div className="px-[18px] py-4">
-              <p className="mb-3 text-[13.5px] text-danger">{t('account.delete_confirm')}</p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowDeleteConfirm(false)}
-                  className="min-h-[44px] flex-1 rounded-[10px] bg-warm-200 text-[13px] font-medium text-ink-soft"
-                >
-                  {tCommon('actions.cancel')}
-                </button>
-                <button
-                  type="button"
-                  onClick={deleteAccount}
-                  disabled={deleting}
-                  className="min-h-[44px] flex-1 rounded-[10px] text-[13px] font-medium text-warm-50 disabled:opacity-50"
-                  style={{ background: 'var(--color-danger)' }}
-                >
-                  {t('account.delete_final')}
-                </button>
-              </div>
-            </div>
+            <InlineConfirm
+              message={t('account.delete_confirm')}
+              confirmLabel={t('account.delete_final')}
+              busy={deleting}
+              onConfirm={deleteAccount}
+              onCancel={() => setShowDeleteConfirm(false)}
+            />
           )}
         </SettingsGroup>
 

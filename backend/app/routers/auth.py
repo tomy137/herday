@@ -11,7 +11,12 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.config import settings
 from app.core.security import create_access_token, create_refresh_token, decode_token
 from app.database import get_session
-from app.schemas.auth import MagicLinkRequest, RefreshRequest, TokenResponse, VerifyRequest
+from app.schemas.auth import (
+    MagicLinkRequest,
+    RefreshRequest,
+    TokenResponse,
+    VerifyRequest,
+)
 from app.services.auth import generate_magic_link, is_demo_email, verify_magic_link
 from app.services.email import send_magic_link_email
 

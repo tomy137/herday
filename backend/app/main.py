@@ -14,11 +14,22 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.database import create_db_and_tables
-from app.routers import auth, beta, calendar, cycles, echoes, events, journal, phases, space, users, wellbeing
+from app.routers import (
+    auth,
+    beta,
+    calendar,
+    cycles,
+    echoes,
+    events,
+    journal,
+    phases,
+    space,
+    users,
+    wellbeing,
+)
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 

@@ -6,7 +6,7 @@ Uses an in-memory SQLite database so tests are fast and self-contained.
 
 import json
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -17,9 +17,6 @@ from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.user import User
 from app.services.cycle_engine import (
-    DEFAULT_CYCLE_LENGTH,
-    DEFAULT_PERIOD_DURATION,
-    LUTEAL_PHASE_LENGTH,
     PARENT_OF_SUBPHASE,
     Phase,
     SystemState,
