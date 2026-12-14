@@ -28,7 +28,13 @@
       "non": "No",
       "oui": "Yes",
       "inconnu": "I don’t know"
-    }
+    },
+    "last_period_hint": "Tap to correct",
+    "last_period_edit": "Correct the last period date",
+    "last_period_edit_body": "The current cycle and predictions will be recalculated from this date.",
+    "last_period_saved": "Date corrected, predictions updated",
+    "last_period_too_close": "This date is too close to another period start (less than 18 days). Please check it.",
+    "last_period_future": "The date can't be in the future."
   },
   "journal_section": {
     "history": "Open the journal",

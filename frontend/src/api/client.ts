@@ -124,6 +124,8 @@ export const api = {
       request<{ items: Event[]; total: number }>(`/events?skip=${skip}&limit=${limit}`),
     create: (data: { event_type: string; event_date: string; metadata?: Record<string, unknown>; confidence?: number }) =>
       request<Event>('/events', { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: { event_date: string }) =>
+      request<Event>(`/events/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
     delete: (id: string) =>
       request(`/events/${id}`, { method: 'DELETE' }),
   },

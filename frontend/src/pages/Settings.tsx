@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../api/client';
+import { api, ApiError } from '../api/client';
 import type { Contraception, Event, Pronouns, UserUpdate } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../components/ui/Toast';
@@ -10,6 +10,9 @@ import Header from '../components/layout/Header';
 import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
+import BottomSheet from '../components/ui/BottomSheet';
+import { formatDate, parseDate, today } from '../lib/date-utils';
+import { openDatePicker } from '../lib/date-input';
 import { APP_VERSION } from '../constants/version';
 import { useThemePref } from '../lib/theme';
 import type { ThemePref } from '../lib/theme';
@@ -63,9 +66,16 @@ export default function Settings() {
   const [showData, setShowData] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [periodSheet, setPeriodSheet] = useState(false);
+  const [periodDate, setPeriodDate] = useState('');
+  const [periodError, setPeriodError] = useState<string | null>(null);
+  const [savingPeriod, setSavingPeriod] = useState(false);
+
+  const loadEvents = () =>
+    api.events.list(0, 100).then((d) => setEvents(d.items)).catch(() => {});
 
   useEffect(() => {
-    api.events.list(0, 100).then((d) => setEvents(d.items)).catch(() => {});
+    void loadEvents();
   }, []);
 
   const changeLanguage = async (lang: string) => {
@@ -115,7 +125,44 @@ export default function Settings() {
       : status === 'told_soon'
         ? t('transparency.accepted_soon')
         : t('transparency.not_yet');
-  const lastPeriod = events.find((e) => e.event_type === 'period_started')?.event_date;
+  const lastPeriodEvent = events
+    .filter((e) => e.event_type === 'period_started')
+    .sort((a, b) => b.event_date.localeCompare(a.event_date))[0];
+  const lastPeriod = lastPeriodEvent?.event_date;
+  const lastPeriodLabel = lastPeriod
+    ? parseDate(lastPeriod).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+    : '—';
+
+  const openPeriodSheet = () => {
+    setPeriodDate(lastPeriod ?? formatDate(today()));
+    setPeriodError(null);
+    setPeriodSheet(true);
+  };
+
+  // Correct the last period start. Without any recorded start yet, declare one.
+  const savePeriod = async () => {
+    if (!periodDate) return;
+    setSavingPeriod(true);
+    setPeriodError(null);
+    try {
+      if (lastPeriodEvent) {
+        if (periodDate !== lastPeriodEvent.event_date) {
+          await api.events.update(lastPeriodEvent.id, { event_date: periodDate });
+        }
+      } else {
+        await api.events.create({ event_type: 'period_started', event_date: periodDate, confidence: 1.0 });
+      }
+      await loadEvents();
+      setPeriodSheet(false);
+      showToast(t('her_data.last_period_saved'));
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) setPeriodError(t('her_data.last_period_too_close'));
+      else if (err instanceof ApiError && err.status === 422) setPeriodError(t('her_data.last_period_future'));
+      else setPeriodError(tCommon('error'));
+    } finally {
+      setSavingPeriod(false);
+    }
+  };
 
   return (
     <div>
@@ -168,7 +215,12 @@ export default function Settings() {
 
         {/* Her cycle */}
         <SettingsGroup title={t('groups.her_data')}>
-          <SettingsRow label={t('her_data.last_period')} value={lastPeriod ?? '—'} />
+          <SettingsRow
+            label={t('her_data.last_period')}
+            value={lastPeriodLabel}
+            hint={t('her_data.last_period_hint')}
+            onClick={openPeriodSheet}
+          />
           <Choice
             label={t('her_data.contraception')}
             options={CONTRACEPTION}
@@ -242,6 +294,30 @@ export default function Settings() {
             </div>
           )}
         </SettingsGroup>
+
+        <BottomSheet open={periodSheet} onClose={() => setPeriodSheet(false)} title={t('her_data.last_period_edit')}>
+          <div className="flex flex-col gap-3 pb-4">
+            <p className="text-[13.5px] leading-relaxed text-ink-soft">{t('her_data.last_period_edit_body')}</p>
+            <input
+              type="date"
+              aria-label={t('her_data.last_period')}
+              value={periodDate}
+              max={formatDate(today())}
+              onChange={(e) => setPeriodDate(e.target.value)}
+              onClick={openDatePicker}
+              className="rounded-[10px] border-[0.5px] border-warm-300 bg-warm-50 px-3.5 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink"
+            />
+            {periodError && <p role="alert" className="text-[13px] text-danger">{periodError}</p>}
+            <button
+              type="button"
+              onClick={savePeriod}
+              disabled={savingPeriod || !periodDate}
+              className="rounded-[10px] bg-ink px-5 py-3 text-[14px] font-medium text-warm-50 disabled:opacity-50"
+            >
+              {tCommon('actions.confirm')}
+            </button>
+          </div>
+        </BottomSheet>
 
         <button
           type="button"

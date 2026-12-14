@@ -28,7 +28,13 @@
       "non": "Nein",
       "oui": "Ja",
       "inconnu": "Weiß nicht"
-    }
+    },
+    "last_period_hint": "Tippen zum Korrigieren",
+    "last_period_edit": "Datum der letzten Periode korrigieren",
+    "last_period_edit_body": "Der aktuelle Zyklus und die Vorhersagen werden ab diesem Datum neu berechnet.",
+    "last_period_saved": "Datum korrigiert, Vorhersagen aktualisiert",
+    "last_period_too_close": "Dieses Datum liegt zu nah an einem anderen Periodenbeginn (weniger als 18 Tage). Bitte prüfen.",
+    "last_period_future": "Das Datum darf nicht in der Zukunft liegen."
   },
   "journal_section": {
     "history": "Tagebuch öffnen",

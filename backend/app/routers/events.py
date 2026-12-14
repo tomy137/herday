@@ -3,6 +3,7 @@
 
 import json
 import uuid
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import func, select
@@ -12,8 +13,8 @@ from app.core.deps import get_current_user
 from app.database import get_session
 from app.models.event import Event
 from app.models.user import User
-from app.schemas.event import EventCreate, EventList, EventResponse
-from app.services.cycle_engine import recalculate_cycles
+from app.schemas.event import EventCreate, EventList, EventResponse, EventUpdate
+from app.services.cycle_engine import MIN_CYCLE_LENGTH, recalculate_cycles
 
 router = APIRouter(prefix="/api/events", tags=["events"])
 
@@ -93,6 +94,58 @@ async def create_event(
     await session.commit()
     await session.refresh(event)
 
+    return _event_to_response(event)
+
+
+@router.patch("/{event_id}", response_model=EventResponse)
+async def update_event(
+    event_id: uuid.UUID,
+    body: EventUpdate,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Correct an event's date (e.g. the last period start) and recalculate cycles.
+
+    A period start can't be moved into the future, nor within
+    ``MIN_CYCLE_LENGTH`` days of another period start (that would open a
+    biologically impossible cycle — almost always a typo).
+    """
+    stmt = select(Event).where(Event.id == event_id, Event.user_id == user.id)
+    event = (await session.exec(stmt)).first()
+    if event is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="error.event_not_found",
+        )
+
+    # One day of slack for time zones (the client sends its local date).
+    if body.event_date > date.today() + timedelta(days=1):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="error.date_in_future",
+        )
+
+    if event.event_type == "period_started":
+        others = await session.exec(
+            select(Event).where(
+                Event.user_id == user.id,
+                Event.event_type == "period_started",
+                Event.id != event.id,
+            )
+        )
+        for other in others.all():
+            if abs((other.event_date - body.event_date).days) < MIN_CYCLE_LENGTH:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="error.period_too_close",
+                )
+
+    event.event_date = body.event_date
+    session.add(event)
+    await session.flush()
+    await recalculate_cycles(user.id, session)
+    await session.commit()
+    await session.refresh(event)
     return _event_to_response(event)
 
 

@@ -16,6 +16,12 @@ class EventCreate(BaseModel):
     confidence: float = 1.0
 
 
+class EventUpdate(BaseModel):
+    """Schema for correcting an event (only its date for now)."""
+
+    event_date: date
+
+
 class EventResponse(BaseModel):
     """Schema for returning an event."""
 

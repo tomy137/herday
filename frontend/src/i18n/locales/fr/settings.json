@@ -28,7 +28,13 @@
       "non": "Non",
       "oui": "Oui",
       "inconnu": "Je ne sais pas"
-    }
+    },
+    "last_period_hint": "Touche pour corriger",
+    "last_period_edit": "Corriger la date des dernières règles",
+    "last_period_edit_body": "Le cycle en cours et les prévisions seront recalculés à partir de cette date.",
+    "last_period_saved": "Date corrigée, prévisions recalculées",
+    "last_period_too_close": "Cette date est trop proche d'un autre début de règles (moins de 18 jours). Vérifie la date.",
+    "last_period_future": "La date ne peut pas être dans le futur."
   },
   "journal_section": {
     "history": "Ouvrir le carnet",
