@@ -88,7 +88,6 @@ export default function Calendar() {
   const firstDay = new Date(year, month, 1).getDay();
   const offset = firstDay === 0 ? 6 : firstDay - 1;
   const todayStr = formatDate(now);
-  const effectivePhase = selectedPhase ?? (info?.phase as Phase | undefined);
   const ovulationDay = (info?.cycle_length ?? 28) - 14;
 
   const symbolFor = (day: CalendarDay): SymbolKey | null => {
@@ -100,6 +99,18 @@ export default function Calendar() {
 
   const selected = days.find((d) => d.date === selectedDay) ?? null;
   const selectedPhaseOfDay = (selected?.phase as Phase | null) ?? null;
+  // Legend filter first, else the tapped day's phase, else today's.
+  const effectivePhase = selectedPhase ?? selectedPhaseOfDay ?? (info?.phase as Phase | undefined);
+  // « Today » details (J, days left) only when the shown phase is today's
+  // stretch: a tapped day in the same phase of another cycle is not « now ».
+  const inTodayStretch = (() => {
+    if (!info || effectivePhase !== info.phase) return false;
+    if (selectedPhase || selectedDay === todayStr) return true;
+    const a = days.findIndex((d) => d.date === todayStr);
+    const b = days.findIndex((d) => d.date === selectedDay);
+    if (a < 0 || b < 0) return false;
+    return days.slice(Math.min(a, b), Math.max(a, b) + 1).every((d) => d.phase === info.phase);
+  })();
   const selectedLabel = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
     .format(parseDate(selectedDay))
     .replace(/^\w/, (c) => c.toUpperCase());
@@ -184,7 +195,11 @@ export default function Calendar() {
                     <button
                       key={day.date}
                       type="button"
-                      onClick={() => setSelectedDay(day.date)}
+                      onClick={() => {
+                        // Below the day card, show the phase of the tapped day.
+                        setSelectedDay(day.date);
+                        setSelectedPhase(null);
+                      }}
                       aria-pressed={isSelected}
                       aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}`}
                       className="relative flex flex-col items-center justify-center gap-0.5 rounded-[10px] transition-opacity"
@@ -268,10 +283,10 @@ export default function Calendar() {
             {/* Complete card of the selected (or current) phase, then the science */}
             {effectivePhase && info && (
               <>
-                <PhaseCard phase={effectivePhase} info={info} />
+                <PhaseCard phase={effectivePhase} info={info} current={inTodayStretch} />
                 <div className="rounded-[20px] bg-warm-100 px-2 pb-2 pt-3.5">
                   <CycleGraph
-                    dayInCycle={info.day_in_cycle}
+                    dayInCycle={selected?.day_in_cycle ?? info.day_in_cycle}
                     cycleLength={info.cycle_length}
                     phase={effectivePhase}
                     onSelectPhase={setSelectedPhase}

@@ -16,6 +16,8 @@ interface PhaseCardProps {
   phase: Phase;
   /** Current-day info — its day-specific bits show only when phase is current. */
   info: PhaseInfo;
+  /** Override: is this the phase she is in today? (calendar: the tapped day may be another cycle). */
+  current?: boolean;
 }
 
 /**
@@ -23,13 +25,13 @@ interface PhaseCardProps {
  * row (J{n}, confidence, progress) only when showing the *current* phase.
  * Stack a <PhaseDetail> after it to get the "complete" card.
  */
-export default function PhaseCard({ phase, info }: PhaseCardProps) {
+export default function PhaseCard({ phase, info, current }: PhaseCardProps) {
   const { t } = useTranslation('phases');
   const { t: tSpace } = useTranslation('space');
   const isHer = useAuth().user?.role === 'menstruating';
   const content = usePhaseContent(phase);
   const partner = usePartner();
-  const isCurrent = phase === (info.phase as Phase);
+  const isCurrent = current ?? phase === (info.phase as Phase);
   const endsIn = info.phase_ends_in ?? 0;
   const daysLabel =
     endsIn > 0 ? t('labels.days_left', { count: endsIn }) : t('labels.switch_today');
