@@ -23,9 +23,12 @@ export default function ConsentBanner() {
 
   const pending = !!user && user.role !== 'menstruating' && user.consent_status !== 'granted' && !user.locked;
 
+  // Invitation state (sent? reminder allowed?); quiet on failure: the banner
+  // then simply offers « Inviter ».
+  const reload = () => api.space.get().then(setSpace).catch(() => {});
+
   useEffect(() => {
-    if (!pending) return;
-    api.space.get().then(setSpace).catch(() => {});
+    if (pending) reload();
   }, [pending]);
 
   if (!pending) return null;
@@ -44,7 +47,7 @@ export default function ConsentBanner() {
     } catch (err) {
       const code = apiErrorDetail(err)?.replace(/^error\./, '');
       showToast(t(`errors.${code === 'resend_too_soon' || code === 'invite_limit' ? code : 'generic'}`), 'error');
-      api.space.get().then(setSpace).catch(() => {});
+      reload();
     } finally {
       setBusy(false);
     }

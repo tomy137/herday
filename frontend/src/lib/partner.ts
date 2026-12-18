@@ -5,6 +5,7 @@
  * with the partner, e.g. t('labels.she_needs_you_to_be', partnerVars).
  */
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useAuth } from '../contexts/AuthContext';
 import type { Pronouns } from '../api/client';
 
@@ -20,6 +21,11 @@ export function usePartner(): {
   vars: PartnerVars & Record<string, string | undefined>;
   nickname: string | null;
   pronouns: Pronouns;
+  /**
+   * A sentence about the partner, from keys `key` (elle), `key_il`, `key_iel`
+   * and `key_name` (with {{name}}, used when a nickname is set).
+   */
+  phrase: (tf: TFunction, key: string) => string;
 } {
   const { t } = useTranslation('common');
   const { user } = useAuth();
@@ -29,5 +35,9 @@ export function usePartner(): {
     vars: { who: nickname ?? t(`partner.pronoun.${pronouns}`), context: nickname ? undefined : pronouns },
     nickname,
     pronouns,
+    phrase: (tf, key) =>
+      nickname
+        ? tf(`${key}_name`, { name: nickname })
+        : tf(key, { context: pronouns === 'elle' ? undefined : pronouns }),
   };
 }

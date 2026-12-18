@@ -400,11 +400,8 @@ async def detach_observer(observer: User, session: AsyncSession) -> Space:
         JournalEntry.space_id == observer.space_id,
     )
     for entry in rows:
-        if entry.legacy_private:
-            # His pre-couple journal was never shared: it leaves with him.
-            entry.space_id = fresh.id
-        else:
-            entry.private_note = None
+        # His shared observations stay with her; his personal notes go.
+        entry.private_note = None
         session.add(entry)
     observer.space_id = fresh.id
     observer.calendar_feed_enabled = False
@@ -526,9 +523,10 @@ async def backfill_spaces(session: AsyncSession) -> int:
 
 
 async def release_legacy_journal(session: AsyncSession) -> int:
-    """One-off (idempotent): notes kept fully private since the couple mode
-    shipped now follow the same rule — free text to the personal note, the
-    rest shared."""
+    """One-off (idempotent), run at startup before any request: notes flagged
+    ``legacy_private`` by the first couple-mode release follow the common rule
+    — free text to the personal note, the rest shared. Afterwards nothing
+    reads the flag any more."""
     entries = (await session.exec(select(JournalEntry).where(JournalEntry.legacy_private == True))).all()  # noqa: E712
     for entry in entries:
         _privatize_free_text(entry)
@@ -544,8 +542,7 @@ async def release_legacy_journal(session: AsyncSession) -> int:
 
 async def export_space(member: Member, session: AsyncSession) -> dict:
     """Her data: cycle history, her journal (with her private notes) and her
-    partner's shared observations — never his private notes nor his
-    pre-couple journal."""
+    partner's shared observations — never his private notes."""
     if not member.is_owner:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "error.owner_only")
     sid, me = member.space.id, member.user.id
@@ -557,8 +554,6 @@ async def export_space(member: Member, session: AsyncSession) -> dict:
     journal = []
     for e in entries:
         mine = e.user_id == me
-        if not mine and e.legacy_private:
-            continue
         journal.append({
             "date": e.entry_date.isoformat(),
             "author": "me" if mine else "partner",

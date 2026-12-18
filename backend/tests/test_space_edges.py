@@ -19,16 +19,12 @@ async def test_export_is_hers_and_hides_his_private_notes(world, session):
     await period(world.as_(marie), 10)
     await world.as_(marie).put(f"/api/journal/{TODAY}", json={"free_text": "moi", "private_note": "SECRET-MARIE"})
     await world.as_(tom).put(f"/api/journal/{TODAY}", json={"helpful": "un thé", "private_note": "SECRET-TOM"})
-    # His pre-couple journal, never shared.
-    session.add(JournalEntry(user_id=tom.id, space_id=marie.space_id, entry_date=date(2025, 1, 1),
-                             free_text="ANCIEN-TOM", legacy_private=True))
-    await session.commit()
 
     r = await world.as_(marie).get("/api/space/export")
     assert r.status_code == 200
     body = r.text
     assert "SECRET-MARIE" in body and "un thé" in body
-    assert "SECRET-TOM" not in body and "ANCIEN-TOM" not in body
+    assert "SECRET-TOM" not in body
     data = r.json()
     assert len(data["events"]) == 1 and data["cycles"]
     assert {e["author"] for e in data["journal"]} == {"me", "partner"}

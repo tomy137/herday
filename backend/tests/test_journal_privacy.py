@@ -61,7 +61,7 @@ async def test_pre_couple_notes_free_text_moves_to_personal_note(world, session)
     assert "ANCIEN-MOT" not in str(seen) and "perso" not in str(seen)
     own = (await world.as_(tom).get("/api/journal/2026-10-01")).json()
     assert own["free_text"] is None
-    assert own["private_note"] == "ANCIEN-MOT\n\nperso" and own["legacy_private"] is False
+    assert own["private_note"] == "ANCIEN-MOT\n\nperso"
 
 
 async def test_removed_observer_private_notes_wiped(world, session):

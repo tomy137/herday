@@ -14,6 +14,9 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+# Languages the e-mails are written in; anything else gets French.
+EMAIL_LOCALES = ("fr", "en", "de")
+
 
 async def send_magic_link_email(
     email: str,

@@ -96,8 +96,6 @@ class JournalResponse(BaseModel):
     helpful: str | None
     not_helpful: str | None
     private_note: str | None = None
-    # Written before couple mode: stays private to its author.
-    legacy_private: bool = False
     created_at: datetime | None = None
     updated_at: datetime | None = None
     # What the partner shared for the same day (single-entry routes only).

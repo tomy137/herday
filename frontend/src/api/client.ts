@@ -381,7 +381,6 @@ export interface SharedJournalEntry {
 export interface JournalEntry extends JournalDraft {
   entry_date: string;
   /** Written before couple mode: never shared. */
-  legacy_private?: boolean;
   created_at: string | null;
   updated_at: string | null;
   /** What the partner shared for the same day (single-day routes). */

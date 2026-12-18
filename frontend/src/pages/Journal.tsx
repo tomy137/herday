@@ -43,13 +43,9 @@ export default function Journal() {
   const { user } = useAuth();
   const isHer = user?.role === 'menstruating';
   const partner = usePartner();
-  // « Partagé avec elle / lui / iel / Lou », or « ton ou ta partenaire » for her.
-  const aboutPartner = (base: 'shared_title' | 'partner_title') => {
-    if (partner.nickname) return tSpace(`journal.${base}_name`, { name: partner.nickname });
-    if (isHer) return tSpace(`journal.${base}_her`);
-    const key = base === 'partner_title' ? 'journal.partner_title_observer' : 'journal.shared_title';
-    return tSpace(key, { context: partner.pronouns === 'elle' ? undefined : partner.pronouns });
-  };
+  // « Partagé avec elle / lui / iel / Lou »; she, without a nickname: « ton ou ta partenaire ».
+  const aboutPartner = (key: 'shared_title' | 'partner_title') =>
+    isHer && !partner.nickname ? tSpace(`journal.${key}_her`) : partner.phrase(tSpace, `journal.${key}`);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
@@ -178,9 +174,7 @@ export default function Journal() {
 
         <p className="text-[13.5px] leading-snug text-warm-500">{isHer
           ? tSpace('journal.disclaimer_her')
-          : partner.nickname
-            ? t('full.disclaimer_name', { name: partner.nickname })
-            : t('full.disclaimer', { context: partner.pronouns === 'elle' ? undefined : partner.pronouns })}</p>
+          : partner.phrase(t, 'full.disclaimer')}</p>
 
         {partnerEntry && (
           <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={aboutPartner('partner_title')}>

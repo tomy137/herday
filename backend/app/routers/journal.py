@@ -32,7 +32,6 @@ def _to_response(entry: JournalEntry) -> JournalResponse:
         helpful=entry.helpful,
         not_helpful=entry.not_helpful,
         private_note=entry.private_note,
-        legacy_private=entry.legacy_private,
         created_at=entry.created_at,
         updated_at=entry.updated_at,
     )
@@ -54,7 +53,6 @@ def _shared_filter(user: User):
     return (
         JournalEntry.space_id == user.space_id,
         JournalEntry.user_id != user.id,
-        JournalEntry.legacy_private == False,
     )
 
 

@@ -8,6 +8,7 @@ import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today, monthKey, parseDate } from '../lib/date-utils';
 import { PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
 import { PHASE_ORDER } from '../constants/phase-meta';
+import { inSamePhaseStretch } from '../lib/calendar';
 import Header from '../components/layout/Header';
 import CycleGraph from '../components/CycleGraph';
 import PhaseCard from '../components/home/PhaseCard';
@@ -103,14 +104,9 @@ export default function Calendar() {
   const effectivePhase = selectedPhase ?? selectedPhaseOfDay ?? (info?.phase as Phase | undefined);
   // « Today » details (J, days left) only when the shown phase is today's
   // stretch: a tapped day in the same phase of another cycle is not « now ».
-  const inTodayStretch = (() => {
-    if (!info || effectivePhase !== info.phase) return false;
-    if (selectedPhase || selectedDay === todayStr) return true;
-    const a = days.findIndex((d) => d.date === todayStr);
-    const b = days.findIndex((d) => d.date === selectedDay);
-    if (a < 0 || b < 0) return false;
-    return days.slice(Math.min(a, b), Math.max(a, b) + 1).every((d) => d.phase === info.phase);
-  })();
+  const inTodayStretch =
+    !!info && effectivePhase === info.phase
+    && (!!selectedPhase || selectedDay === todayStr || inSamePhaseStretch(days, todayStr, selectedDay, info.phase));
   const selectedLabel = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
     .format(parseDate(selectedDay))
     .replace(/^\w/, (c) => c.toUpperCase());
