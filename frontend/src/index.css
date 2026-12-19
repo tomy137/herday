@@ -21,21 +21,21 @@
 
   /* UI feedback (independent of the cycle palette) */
   --color-success: #2DA87E;
-  --color-danger: #DC3D5A;
+  --color-danger: #B81F3F;
 
   /* Phase accents — "4 teintes" palette, one hue per zone (mirror constants/phases.ts):
-     Nuit #DC3D5A, Aube #E5B30B, Jour #2DA87E, Crépuscule #4A6FB5.
+     Nuit #B81F3F, Aube #E5B30B, Jour #2DA87E, Crépuscule #4A6FB5.
      A zone's secondary phase (pre-menstrual, pre-ovulatory) is a lighter tint. */
-  --color-phase-menstruation: #DC3D5A;
+  --color-phase-menstruation: #B81F3F;
   --color-phase-post-menstrual: #E5B30B;
   --color-phase-pre-ovulatory: #8CCFB8;
   --color-phase-ovulation: #2DA87E;
   --color-phase-post-ovulatory: #4A6FB5;
-  --color-phase-pre-menstrual: #EC94A4;
+  --color-phase-pre-menstrual: #E07A90;
 
   /* Per-phase soft (pale fill) + ink (readable dark text on soft) — AA-checked */
-  --color-phase-menstruation-soft: #F7D4DB;
-  --color-phase-menstruation-ink: #8E1F33;
+  --color-phase-menstruation-soft: #F4CAD3;
+  --color-phase-menstruation-ink: #7D1529;
   --color-phase-post-menstrual-soft: #F9EEC9;
   --color-phase-post-menstrual-ink: #765600;
   --color-phase-pre-ovulatory-soft: #EAF6F2;
@@ -44,19 +44,19 @@
   --color-phase-ovulation-ink: #1C6B50;
   --color-phase-post-ovulatory-soft: #D7DFEF;
   --color-phase-post-ovulatory-ink: #2B4475;
-  --color-phase-pre-menstrual-soft: #FCECEF;
-  --color-phase-pre-menstrual-ink: #8E1F33;
+  --color-phase-pre-menstrual-soft: #FBE5E9;
+  --color-phase-pre-menstrual-ink: #7D1529;
 
   /* Raised surfaces (cards, sheets) */
   --color-surface: #FFFFFF;
 
   /* Zones of the dial: ring hue, accent text (posture, selection), and the
      colour drawn on top of a full ring segment. */
-  --color-zone-nuit: #DC3D5A;
+  --color-zone-nuit: #B81F3F;
   --color-zone-aube: #E5B30B;
   --color-zone-jour: #2DA87E;
   --color-zone-crepuscule: #4A6FB5;
-  --color-zone-nuit-ink: #8E1F33;
+  --color-zone-nuit-ink: #7D1529;
   --color-zone-aube-ink: #765600;
   --color-zone-jour-ink: #1C6B50;
   --color-zone-crepuscule-ink: #2B4475;

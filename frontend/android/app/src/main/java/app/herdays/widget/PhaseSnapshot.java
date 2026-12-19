@@ -15,7 +15,7 @@ public class PhaseSnapshot {
 
     /** The four zones of the dial; they group the phases like the ICS periods (Nuit = A, Jour = B). */
     public enum Zone {
-        NUIT("nuit", 0xFFDC3D5A, 0xFF8E1F33, 0xFFFAE2E6, "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"),
+        NUIT("nuit", 0xFFB81F3F, 0xFF7D1529, 0xFFFAE2E6, "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"),
         AUBE(
             "aube",
             0xFFE5B30B,
@@ -106,7 +106,7 @@ public class PhaseSnapshot {
     static int[] phaseStyle(String phase) {
         switch (phase) {
             case "menstruation":
-                return new int[] { 0xFFDC3D5A, 0xFFF7D4DB, 0xFF8E1F33 };
+                return new int[] { 0xFFB81F3F, 0xFFF4CAD3, 0xFF7D1529 };
             case "post_menstrual":
                 return new int[] { 0xFFE5B30B, 0xFFF9EEC9, 0xFF765600 };
             case "pre_ovulatory":
@@ -116,7 +116,7 @@ public class PhaseSnapshot {
             case "post_ovulatory":
                 return new int[] { 0xFF4A6FB5, 0xFFD7DFEF, 0xFF2B4475 };
             case "pre_menstrual":
-                return new int[] { 0xFFEC94A4, 0xFFFCECEF, 0xFF8E1F33 };
+                return new int[] { 0xFFE07A90, 0xFFFBE5E9, 0xFF7D1529 };
             default:
                 return new int[] { 0xFF8A8A8A, 0xFFEFEFEF, 0xFF6B6B6B };
         }

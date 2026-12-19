@@ -76,11 +76,11 @@ export const PHASE_COLORS: Record<Phase, {
   gradient: string;
 }> = {
   menstruation: {
-    bg: 'bg-[#DC3D5A]',
-    text: 'text-[#8E1F33]',
-    light: 'bg-[#DC3D5A]/8',
-    border: 'border-[#DC3D5A]/20',
-    gradient: 'from-[#DC3D5A] to-[#E8647D]',
+    bg: 'bg-[#B81F3F]',
+    text: 'text-[#7D1529]',
+    light: 'bg-[#B81F3F]/8',
+    border: 'border-[#B81F3F]/20',
+    gradient: 'from-[#B81F3F] to-[#E8647D]',
   },
   post_menstrual: {
     bg: 'bg-[#E5B30B]',
@@ -111,11 +111,11 @@ export const PHASE_COLORS: Record<Phase, {
     gradient: 'from-[#4A6FB5] to-[#7391CA]',
   },
   pre_menstrual: {
-    bg: 'bg-[#EC94A4]',
-    text: 'text-[#8E1F33]',
-    light: 'bg-[#EC94A4]/12',
-    border: 'border-[#EC94A4]/30',
-    gradient: 'from-[#EC94A4] to-[#F4BCC6]',
+    bg: 'bg-[#E07A90]',
+    text: 'text-[#7D1529]',
+    light: 'bg-[#E07A90]/12',
+    border: 'border-[#E07A90]/30',
+    gradient: 'from-[#E07A90] to-[#F4BCC6]',
   },
 };
 

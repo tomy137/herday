@@ -154,7 +154,7 @@ enum CycleZone: String, CaseIterable {
 
     var color: Color {
         switch self {
-        case .nuit: return hex(0xDC3D5A)
+        case .nuit: return hex(0xB81F3F)
         case .aube: return hex(0xE5B30B)
         case .jour: return hex(0x2DA87E)
         case .crepuscule: return hex(0x4A6FB5)
@@ -164,7 +164,7 @@ enum CycleZone: String, CaseIterable {
     /// Dark tone: centre disc and text (white on it ≥ 4.5:1).
     var ink: Color {
         switch self {
-        case .nuit: return hex(0x8E1F33)
+        case .nuit: return hex(0x7D1529)
         case .aube: return hex(0x765600)
         case .jour: return hex(0x1C6B50)
         case .crepuscule: return hex(0x2B4475)
@@ -213,7 +213,7 @@ private struct PhaseStyle {
     static func from(_ phase: String) -> PhaseStyle {
         switch phase {
         case "menstruation":
-            return PhaseStyle(primary: hex(0xDC3D5A), soft: hex(0xF7D4DB), ink: hex(0x8E1F33))
+            return PhaseStyle(primary: hex(0xB81F3F), soft: hex(0xF4CAD3), ink: hex(0x7D1529))
         case "post_menstrual":
             return PhaseStyle(primary: hex(0xE5B30B), soft: hex(0xF9EEC9), ink: hex(0x765600))
         case "pre_ovulatory":
@@ -223,7 +223,7 @@ private struct PhaseStyle {
         case "post_ovulatory":
             return PhaseStyle(primary: hex(0x4A6FB5), soft: hex(0xD7DFEF), ink: hex(0x2B4475))
         case "pre_menstrual":
-            return PhaseStyle(primary: hex(0xEC94A4), soft: hex(0xFCECEF), ink: hex(0x8E1F33))
+            return PhaseStyle(primary: hex(0xE07A90), soft: hex(0xFBE5E9), ink: hex(0x7D1529))
         default:
             return PhaseStyle(primary: .gray, soft: Color.gray.opacity(0.12), ink: Color.gray)
         }
