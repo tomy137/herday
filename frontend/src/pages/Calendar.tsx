@@ -6,8 +6,9 @@ import { api } from '../api/client';
 import type { CalendarDay, PhaseInfo } from '../api/client';
 import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today, monthKey, parseDate } from '../lib/date-utils';
-import { PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
+import { PHASE_HEX, PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
 import { PHASE_ORDER } from '../constants/phase-meta';
+import { usePartner } from '../lib/partner';
 import { inSamePhaseStretch } from '../lib/calendar';
 import Header from '../components/layout/Header';
 import CycleGraph from '../components/CycleGraph';
@@ -20,19 +21,30 @@ const MONTH_KEYS = [
 ] as const;
 const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
-/** Symbols for the key days, on top of the colour — readable without telling hues apart. */
+/** Symbols for the key days, on top of the colour — readable without telling hues apart.
+ *  Drop and sun are filled; the drop takes the full red of the period. */
 const SYMBOLS = {
   drop: 'M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z',
-  sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 1v3M12 20v3M1 12h3M20 12h3',
+  sun: 'M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 1.3v1M12 21.7v1M1.3 12h1M21.7 12h1M4.4 4.4l.7.7M18.9 18.9l.7.7M4.4 19.6l.7-.7M18.9 5.1l.7-.7',
   wave: 'M2 12c3-4 5-4 8 0s5 4 8 0 3-2 4-1',
 } as const;
 type SymbolKey = keyof typeof SYMBOLS;
 
-function DaySymbol({ name, color, size = 10 }: { name: SymbolKey; color: string; size?: number }) {
+function DaySymbol({ name, color, size = 12 }: { name: SymbolKey; color: string; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ stroke: color }}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={name === 'wave' ? 'none' : color} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ stroke: color }}>
       <path d={SYMBOLS[name]} />
     </svg>
+  );
+}
+
+/** Filled: my note. Hollow: my partner's shared note. */
+function NoteDot({ color, hollow = false }: { color: string; hollow?: boolean }) {
+  return (
+    <span
+      className="h-[5px] w-[5px] rounded-full"
+      style={hollow ? { border: `1.2px solid ${color}` } : { background: color }}
+    />
   );
 }
 
@@ -42,6 +54,8 @@ export default function Calendar() {
   const { t, i18n } = useTranslation('calendar');
   const { t: tCommon } = useTranslation('common');
   const { t: tPhases } = useTranslation('phases');
+  const { t: tSpace } = useTranslation('space');
+  const partnerNotes = usePartner().about(tSpace, 'journal.partner_notes');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const paramPhase = searchParams.get('phase');
@@ -197,7 +211,7 @@ export default function Calendar() {
                         setSelectedPhase(null);
                       }}
                       aria-pressed={isSelected}
-                      aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}`}
+                      aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}${day.has_partner_journal ? ` · ${partnerNotes}` : ''}`}
                       className="relative flex flex-col items-center justify-center gap-0.5 rounded-[10px] transition-opacity"
                       style={{
                         aspectRatio: '1 / 1.1',
@@ -212,10 +226,13 @@ export default function Calendar() {
                       }}
                     >
                       {symbol && (
-                        <span className="absolute left-1 top-1"><DaySymbol name={symbol} color={ink} /></span>
+                        <span className="absolute left-1 top-1"><DaySymbol name={symbol} color={symbol === 'drop' ? PHASE_HEX.menstruation : ink} /></span>
                       )}
-                      {day.has_journal && (
-                        <span className="absolute right-1.5 top-1.5 h-1 w-1 rounded-full" style={{ background: ink }} />
+                      {(day.has_journal || day.has_partner_journal) && (
+                        <span className="absolute right-1 top-1.5 flex gap-0.5">
+                          {day.has_partner_journal && <NoteDot color={ink} hollow />}
+                          {day.has_journal && <NoteDot color={ink} />}
+                        </span>
                       )}
                       <span className="text-[14px] leading-none" style={{ fontWeight: isToday ? 700 : 400 }}>{dom}</span>
                       {firstOfPhase && day.day_in_cycle != null && (
@@ -242,12 +259,20 @@ export default function Calendar() {
                     className="inline-flex h-4 w-5 items-center justify-center rounded-[4px]"
                     style={{ background: PHASE_SOFT_HEX[l.phase], border: `1px solid ${withAlpha(PHASE_INK_HEX[l.phase], 0.25)}` }}
                   >
-                    {l.symbol && <DaySymbol name={l.symbol} color={PHASE_INK_HEX[l.phase]} />}
+                    {l.symbol && <DaySymbol name={l.symbol} color={l.symbol === 'drop' ? PHASE_HEX.menstruation : PHASE_INK_HEX[l.phase]} />}
                   </span>
                   {l.label}
                 </button>
               ))}
             </div>
+
+            {/* Whose note is whose, once both sides write */}
+            {days.some((d) => d.has_partner_journal) && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-ink-soft">
+                <span className="inline-flex items-center gap-1.5"><NoteDot color="var(--color-ink)" />{t('my_notes')}</span>
+                <span className="inline-flex items-center gap-1.5"><NoteDot color="var(--color-ink)" hollow />{partnerNotes}</span>
+              </div>
+            )}
 
             {/* Selected day */}
             <div className="flex flex-col gap-2.5 rounded-[20px] bg-warm-100 px-4 py-3.5">
@@ -264,6 +289,16 @@ export default function Calendar() {
               </div>
               {selectedPhaseOfDay && (
                 <div className="text-[13px] text-ink-soft">{tPhases(`${selectedPhaseOfDay}.short`)}</div>
+              )}
+              {selected?.has_partner_journal && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/journal?date=${selectedDay}`)}
+                  className="flex min-h-[44px] items-center justify-between rounded-[12px] border border-warm-300 px-3.5 text-left text-[14px] text-ink"
+                >
+                  <span>{partnerNotes}</span>
+                  <span className="text-warm-500" aria-hidden="true">›</span>
+                </button>
               )}
               {selectedDay <= todayStr && (
                 <button

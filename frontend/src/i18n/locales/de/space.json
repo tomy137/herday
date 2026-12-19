@@ -14,7 +14,7 @@
     "welcome_eyebrow": "Willkommen",
     "welcome_title": "Dein Zyklus, endlich geteilt.",
     "welcome_body": "Verfolge deinen Zyklus ganz einfach: die vier Momente des Monats, Vorhersagen und ein Tagebuch für das, was du fühlst.",
-    "welcome_body2": "Und wenn du möchtest, kann dein Partner oder deine Partnerin mitverfolgen. Er oder sie sieht die Phasen und Erklärungen, die helfen, dich besser zu begleiten. Du entscheidest: Du kannst den Zugang jederzeit entziehen.",
+    "welcome_body2": "Und wenn du möchtest, kann dein Partner oder deine Partnerin mitverfolgen. Er oder sie sieht, in welcher Phase du bist, die Vorhersagen, Tipps, um dich zu begleiten, und was du in deinem Tagebuch teilen möchtest. Du entscheidest: Du kannst den Zugang jederzeit entziehen.",
     "welcome_private": "Dein geheimer Garten und deine persönliche Begleitung bleiben nur für dich.",
     "welcome_cta": "Loslegen",
     "level_title": "Wie gut kennst du den Menstruationszyklus?",
@@ -23,7 +23,7 @@
     "contraception_label": "Verhütest du hormonell?",
     "unknown_hint": "Kein Problem: Sobald deine Periode beginnt, kannst du sie über einen Button auf der Startseite eintragen, und die Begleitung startet.",
     "day_title": "Dein Zyklus, wie ein Tag.",
-    "welcome_body2_joined": "Dein Partner oder deine Partnerin verfolgt deinen Zyklus bereits mit dir, mit deiner Zustimmung: Er oder sie sieht die Phasen und Erklärungen, die helfen, dich besser zu begleiten. Du behältst die Kontrolle: Du kannst den Zugang jederzeit in den Einstellungen entziehen."
+    "welcome_body2_joined": "Dein Partner oder deine Partnerin verfolgt deinen Zyklus mit dir, mit deiner Zustimmung. Er oder sie sieht, in welcher Phase du bist, die Vorhersagen, Tipps, um dich zu begleiten, und was du in deinem Tagebuch teilen möchtest. Du behältst die Kontrolle: Du kannst den Zugang jederzeit in den Einstellungen entziehen."
   },
   "invite_step": {
     "eyebrow": "Ihre Zustimmung",
@@ -37,7 +37,7 @@
     "sent": "Einladung an {{email}} gesendet.",
     "her_eyebrow": "Zu zweit",
     "her_title": "Deinen Partner oder deine Partnerin einladen?",
-    "her_body": "Er oder sie bekommt einen eigenen Zugang: die Phasen, Vorhersagen und Tipps, um dich zu begleiten. Deine privaten Notizen und deine persönliche Begleitung bleiben für ihn oder sie unsichtbar.",
+    "her_body": "Er oder sie bekommt einen eigenen Zugang: in welcher Phase du bist, die Vorhersagen, Tipps, um dich zu begleiten, und was du in deinem Tagebuch teilen möchtest. Deine privaten Notizen und deine persönliche Begleitung bleiben für ihn oder sie unsichtbar.",
     "her_email_label": "Seine oder ihre E-Mail-Adresse",
     "her_later": "Später, oder nie",
     "her_send": "Einladen"
@@ -100,9 +100,9 @@
     "her_title": "{{inviter}} möchte deinen Zyklus verfolgen",
     "her_body": "{{inviter}} nutzt HerDays, eine App, die Partnern hilft, den Menstruationszyklus ihrer Partnerin zu verstehen und sie besser zu begleiten. Das geht nur mit deiner Zustimmung weiter.",
     "sees_title": "Was er sieht",
-    "sees": "Die Phasen deines Zyklus und die Vorhersagen · Erklärungen und Tipps, um dich zu begleiten · die Beobachtungen, die er mit dir teilt.",
+    "sees": "In welcher Phase du bist und die Vorhersagen · Die Daten deiner Periode, die ihr beide eintragen könnt · Tipps, um dich in jeder Phase gut zu begleiten · Was du in deinem Tagebuch teilen möchtest: wie du dich fühlst, was dir geholfen hat oder nicht, ein paar Worte",
     "not_sees_title": "Was er nie sieht",
-    "not_sees": "Deine privaten Notizen · deine persönliche Begleitung.",
+    "not_sees": "Deine privaten Notizen · Deine persönliche Begleitung",
     "you_get_title": "Was du bekommst",
     "you_get": "Deinen eigenen Zugang zum selben Bereich: Du siehst alles, was er sieht, korrigierst die Daten und kannst ihm den Zugang jederzeit entziehen.",
     "accept": "Ich stimme zu",
@@ -120,7 +120,10 @@
     "keep_mine": "Meinen behalten",
     "already_in_couple": "Du teilst deinen Bereich bereits mit jemandem. Verlasse ihn zuerst in den Einstellungen.",
     "done": "Geschafft, willkommen in eurem Bereich.",
-    "error": "Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal."
+    "error": "Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal.",
+    "since": "Er nutzt sie seit dem {{date}}.",
+    "example_title": "Konkret: die Tipps, die er bekommt",
+    "example": "Während deiner Periode zum Beispiel: „Komfort vorausdenken. Wärmflasche bereit, Decke, heißer Tee.“ Oder: „Den Schmerz glauben. Keine Verharmlosung.“ In deinem eigenen Zugang liest du genau dieselben Tipps wie er."
   },
   "errors": {
     "invalid_email": "Diese E-Mail-Adresse scheint ungültig zu sein.",
@@ -148,7 +151,12 @@
     "partner_title_name": "Was {{name}} an diesem Tag notiert hat",
     "partner_title": "Was sie an diesem Tag notiert hat",
     "partner_title_il": "Was er an diesem Tag notiert hat",
-    "partner_title_iel": "Was sier an diesem Tag notiert hat"
+    "partner_title_iel": "Was sier an diesem Tag notiert hat",
+    "partner_notes": "Ihre Notizen",
+    "partner_notes_il": "Seine Notizen",
+    "partner_notes_iel": "Notizen von sier",
+    "partner_notes_name": "Notizen von {{name}}",
+    "partner_notes_her": "Notizen deines Partners oder deiner Partnerin"
   },
   "her_view": {
     "posture_eyebrow": "Was HerDays deinem Partner oder deiner Partnerin rät",
@@ -200,5 +208,15 @@
     "erase_final": "Löschen",
     "erased": "Antworten gelöscht",
     "help": "Hilfe finden"
+  },
+  "app_step": {
+    "eyebrow": "Letzter Schritt",
+    "title": "Euer gemeinsamer Bereich in der App.",
+    "have_title": "Du hast die HerDays-App schon",
+    "have_body": "Öffne sie und melde dich mit {{email}} an: Euer gemeinsamer Bereich wartet dort.",
+    "get_title": "Du hast sie noch nicht",
+    "get_body": "Es gibt sie für iPhone und Android, mit einem Widget für den Startbildschirm.",
+    "get_cta": "App installieren",
+    "web": "Im Browser weitermachen"
   }
 }

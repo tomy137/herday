@@ -106,6 +106,7 @@
       "nuit": "Nacht",
       "clair": "Hell",
       "auto": "Auto"
-    }
+    },
+    "level": "Erklärungsniveau"
   }
 }

@@ -26,18 +26,23 @@ export function usePartner(): {
    * and `key_name` (with {{name}}, used when a nickname is set).
    */
   phrase: (tf: TFunction, key: string) => string;
+  /** Same, but for her and without a nickname: the neutral `key_her` (« ton ou ta partenaire »). */
+  about: (tf: TFunction, key: string) => string;
 } {
   const { t } = useTranslation('common');
   const { user } = useAuth();
   const pronouns: Pronouns = user?.partner_pronouns ?? 'elle';
   const nickname = user?.partner_nickname?.trim() || null;
+  const phrase = (tf: TFunction, key: string) =>
+    nickname
+      ? tf(`${key}_name`, { name: nickname })
+      : tf(key, { context: pronouns === 'elle' ? undefined : pronouns });
   return {
     vars: { who: nickname ?? t(`partner.pronoun.${pronouns}`), context: nickname ? undefined : pronouns },
     nickname,
     pronouns,
-    phrase: (tf, key) =>
-      nickname
-        ? tf(`${key}_name`, { name: nickname })
-        : tf(key, { context: pronouns === 'elle' ? undefined : pronouns }),
+    phrase,
+    about: (tf, key) =>
+      user?.role === 'menstruating' && !nickname ? tf(`${key}_her`) : phrase(tf, key),
   };
 }

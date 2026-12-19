@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../api/client';
-import type { Contraception, Event, Pronouns, UserUpdate } from '../api/client';
+import type { Contraception, Event, Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../components/ui/Toast';
 import Header from '../components/layout/Header';
@@ -21,6 +21,7 @@ import { useThemePref } from '../lib/theme';
 import type { ThemePref } from '../lib/theme';
 
 const LANGUAGES = ['fr', 'en', 'de'] as const;
+const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const THEMES: ThemePref[] = ['nuit', 'clair', 'auto'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
 const CONTRACEPTION: Contraception[] = ['non', 'oui', 'inconnu'];
@@ -44,7 +45,7 @@ function Choice<T extends string>({ label, options, value, onChange, labelOf }: 
             role="radio"
             aria-checked={value === o}
             onClick={() => onChange(o)}
-            className={`min-h-[40px] flex-1 rounded-[10px] text-[13px] font-medium transition-colors ${
+            className={`min-h-[40px] flex-1 rounded-[10px] px-1.5 text-[13px] leading-tight font-medium transition-colors ${
               value === o ? 'bg-ink text-warm-50' : 'bg-warm-200 text-ink-soft hover:bg-warm-300'
             }`}
           >
@@ -60,6 +61,7 @@ export default function Settings() {
   const { t, i18n } = useTranslation('settings');
   const { t: tCommon } = useTranslation('common');
   const { t: tSpace } = useTranslation('space');
+  const { t: tOnb } = useTranslation('onboarding');
   const { user, logout, refreshUser } = useAuth();
   const isHer = user?.role === 'menstruating';
   const navigate = useNavigate();
@@ -232,8 +234,15 @@ export default function Settings() {
           <SettingsRow label={t('journal_section.history')} onClick={() => navigate('/echoes')} />
         </SettingsGroup>
 
-        {/* Display — theme + language */}
+        {/* Display — explanation level, theme, language */}
         <SettingsGroup title={t('groups.display')}>
+          <Choice
+            label={t('display.level')}
+            options={LEVELS}
+            value={user?.expertise_level}
+            onChange={(l) => updateProfile({ expertise_level: l })}
+            labelOf={(l) => tOnb(`step_partner.level.${l}.title`)}
+          />
           <Choice
             label={t('display.theme')}
             options={THEMES}

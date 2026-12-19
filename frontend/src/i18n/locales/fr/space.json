@@ -14,7 +14,7 @@
     "welcome_eyebrow": "Bienvenue",
     "welcome_title": "Ton cycle, enfin partagé.",
     "welcome_body": "Tu suis ton cycle, simplement : les quatre moments du mois, les prévisions, et un carnet pour noter ce que tu ressens.",
-    "welcome_body2": "Et si tu le veux, ton ou ta partenaire peut suivre avec toi. Il ou elle voit les phases et des explications pensées pour l'aider à mieux t'accompagner. C'est toi qui décides : tu peux lui retirer l'accès à tout moment.",
+    "welcome_body2": "Et si tu le veux, ton ou ta partenaire peut suivre avec toi. Il ou elle voit la phase où tu en es, les prévisions, des conseils pour t'accompagner, et ce que tu choisis de partager dans ton carnet. C'est toi qui décides : tu peux lui retirer l'accès à tout moment.",
     "welcome_private": "Ton jardin secret et ton suivi personnel restent à toi seule.",
     "welcome_cta": "Commencer",
     "level_title": "Le cycle menstruel, tu le connais bien ?",
@@ -23,7 +23,7 @@
     "contraception_label": "Tu prends une contraception hormonale ?",
     "unknown_hint": "Pas de souci : dès que tes règles arrivent, un bouton sur l'accueil te permet de le noter, et le suivi démarre.",
     "day_title": "Ton cycle, comme une journée.",
-    "welcome_body2_joined": "Ton ou ta partenaire suit déjà ton cycle avec toi, avec ton accord : il ou elle voit les phases et des explications pensées pour mieux t'accompagner. Tu gardes la main : tu peux lui retirer l'accès à tout moment, dans les Réglages."
+    "welcome_body2_joined": "Ton ou ta partenaire suit ton cycle avec toi, avec ton accord. Il ou elle voit la phase où tu en es, les prévisions, des conseils pour t'accompagner, et ce que tu choisis de partager dans ton carnet. Tu gardes la main : tu peux lui retirer l'accès à tout moment, dans les Réglages."
   },
   "invite_step": {
     "eyebrow": "Son accord",
@@ -37,7 +37,7 @@
     "sent": "Invitation envoyée à {{email}}.",
     "her_eyebrow": "À deux",
     "her_title": "Inviter ton ou ta partenaire ?",
-    "her_body": "Il ou elle aura son propre accès : les phases, les prévisions et des conseils pour t'accompagner. Tes notes privées et ton suivi personnel restent invisibles pour lui ou elle.",
+    "her_body": "Il ou elle aura son propre accès : la phase où tu en es, les prévisions, des conseils pour t'accompagner, et ce que tu choisis de partager dans ton carnet. Tes notes privées et ton suivi personnel restent invisibles pour lui ou elle.",
     "her_email_label": "Son adresse e-mail",
     "her_later": "Plus tard, ou jamais",
     "her_send": "Inviter"
@@ -100,9 +100,9 @@
     "her_title": "{{inviter}} voudrait suivre ton cycle",
     "her_body": "{{inviter}} utilise HerDays, une app qui aide un partenaire à comprendre le cycle menstruel de sa compagne et à mieux l'accompagner. Il ne peut continuer qu'avec ton accord.",
     "sees_title": "Ce qu'il voit",
-    "sees": "Les phases de ton cycle et les prévisions · des explications et conseils pour t'accompagner · les observations qu'il partage avec toi.",
+    "sees": "La phase où tu en es et les prévisions · Les dates de tes règles, que vous pouvez noter tous les deux · Des conseils pour bien t'accompagner à chaque phase · Ce que tu choisis de partager dans ton carnet : ton ressenti, ce qui t'a aidée ou non, un mot",
     "not_sees_title": "Ce qu'il ne voit jamais",
-    "not_sees": "Tes notes privées · ton suivi personnel.",
+    "not_sees": "Tes notes privées · Ton suivi personnel",
     "you_get_title": "Ce que tu obtiens",
     "you_get": "Ton propre accès au même espace : tu vois tout ce qu'il voit, tu corriges les dates, et tu peux lui retirer l'accès à tout moment.",
     "accept": "J'accepte",
@@ -120,7 +120,10 @@
     "keep_mine": "Garder le mien",
     "already_in_couple": "Tu partages déjà ton espace avec quelqu'un. Quitte-le d'abord depuis les réglages.",
     "done": "C'est fait, bienvenue dans votre espace.",
-    "error": "Une erreur est survenue. Réessaie dans un instant."
+    "error": "Une erreur est survenue. Réessaie dans un instant.",
+    "since": "Il l'utilise depuis le {{date}}.",
+    "example_title": "Concrètement, les conseils qu'il reçoit",
+    "example": "Pendant tes règles, par exemple : « Anticiper le confort. Bouillotte prête, plaid, tisane chaude. » Ou encore : « Croire la douleur. Pas de minimisation. » Tu lis exactement les mêmes conseils que lui, dans ton propre accès."
   },
   "errors": {
     "invalid_email": "Cette adresse e-mail ne semble pas valide.",
@@ -148,7 +151,12 @@
     "partner_title_name": "Ce que {{name}} a noté ce jour-là",
     "partner_title": "Ce qu'elle a noté ce jour-là",
     "partner_title_il": "Ce qu'il a noté ce jour-là",
-    "partner_title_iel": "Ce qu'iel a noté ce jour-là"
+    "partner_title_iel": "Ce qu'iel a noté ce jour-là",
+    "partner_notes": "Ses notes",
+    "partner_notes_il": "Ses notes",
+    "partner_notes_iel": "Ses notes",
+    "partner_notes_name": "Notes de {{name}}",
+    "partner_notes_her": "Notes de ton ou ta partenaire"
   },
   "her_view": {
     "posture_eyebrow": "Ce que HerDays conseille à ton ou ta partenaire",
@@ -200,5 +208,15 @@
     "erase_final": "Effacer",
     "erased": "Réponses effacées",
     "help": "Trouver de l'aide"
+  },
+  "app_step": {
+    "eyebrow": "Dernière étape",
+    "title": "Retrouve votre espace dans l'app.",
+    "have_title": "Tu as déjà l'app HerDays",
+    "have_body": "Ouvre-la et connecte-toi avec {{email}} : votre espace partagé t'y attend.",
+    "get_title": "Tu ne l'as pas encore",
+    "get_body": "Elle existe sur iPhone et Android, avec un widget pour l'écran d'accueil.",
+    "get_cta": "Installer l'app",
+    "web": "Continuer dans le navigateur"
   }
 }

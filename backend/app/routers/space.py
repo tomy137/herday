@@ -3,7 +3,7 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.deps import get_current_user, get_member
@@ -23,7 +23,7 @@ from app.schemas.space import (
 )
 from app.services import space as svc
 from app.services.auth import get_or_create_user
-from app.services.email import send_space_invite_email
+from app.services.email import send_invite_accepted_emails, send_space_invite_email
 from app.services.space import Member
 
 router = APIRouter(tags=["space"])
@@ -108,17 +108,42 @@ async def invite_info(token: str, session: AsyncSession = Depends(get_session)):
         inviter_email=inviter.email if inviter else None,
         invitee_email=space.invite_email,
         invitee_role=space.invite_role,
+        inviter_since=inviter.created_at.date() if inviter else None,
     )
+
+
+async def _accept(
+    token: str,
+    user: User,
+    body: AcceptRequest | None,
+    tasks: BackgroundTasks,
+    session: AsyncSession,
+) -> None:
+    """Join, then tell both sides by e-mail (after the response, best effort)."""
+    inviter = await svc.inviter_of(await svc.space_by_token(token, session), session)
+    await svc.accept_invite(token, user, body.keep if body else None, session)
+    if inviter is not None:
+        await session.refresh(inviter)
+        await session.refresh(user)
+        tasks.add_task(
+            send_invite_accepted_emails,
+            inviter_email=inviter.email,
+            inviter_locale=inviter.locale,
+            joiner_email=user.email,
+            joiner_locale=user.locale,
+            joiner_role=user.role,
+        )
 
 
 @router.post("/api/invite/{token}/accept", status_code=status.HTTP_204_NO_CONTENT)
 async def accept(
     token: str,
+    tasks: BackgroundTasks,
     body: AcceptRequest | None = None,
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    await svc.accept_invite(token, user, body.keep if body else None, session)
+    await _accept(token, user, body, tasks, session)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -126,6 +151,7 @@ async def accept(
 async def accept_and_login(
     token: str,
     response: Response,
+    tasks: BackgroundTasks,
     body: AcceptRequest | None = None,
     session: AsyncSession = Depends(get_session),
 ):
@@ -139,7 +165,7 @@ async def accept_and_login(
     """
     space = await svc.space_by_token(token, session)
     user = await get_or_create_user(space.invite_email, session)
-    await svc.accept_invite(token, user, body.keep if body else None, session)
+    await _accept(token, user, body, tasks, session)
     return issue_session(user.id, response)
 
 

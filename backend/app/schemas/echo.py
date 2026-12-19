@@ -32,3 +32,6 @@ class EchoResponse(BaseModel):
     helpful: list[str]
     not_helpful: list[str]
     frequent: list[FrequencyItem]
+    # The same memory built from what the partner shared; None when they
+    # shared nothing at this phase. Their personal notes are never used.
+    partner: "EchoResponse | None" = None

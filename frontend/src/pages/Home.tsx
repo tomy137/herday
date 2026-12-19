@@ -375,7 +375,7 @@ export default function Home() {
           </div>
         )}
 
-        {echo && <EchoCard echo={echo} onSeeAll={() => navigate('/echoes')} />}
+        {echo && <EchoCard echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
 
         {!periodSpotlight && (
           <button

@@ -20,6 +20,7 @@ from app.schemas.journal import (
     SharedEntry,
     SharedList,
 )
+from app.services.journal import shared_by_partner
 
 router = APIRouter(prefix="/api/journal", tags=["journal"])
 
@@ -48,19 +49,11 @@ def _to_shared(entry: JournalEntry, author_role: str | None) -> SharedEntry:
     )
 
 
-def _shared_filter(user: User):
-    """Entries of the OTHER members of the space that may be shown to ``user``."""
-    return (
-        JournalEntry.space_id == user.space_id,
-        JournalEntry.user_id != user.id,
-    )
-
-
 async def _partner_entry(user: User, entry_date: date, session: AsyncSession) -> SharedEntry | None:
     result = await session.exec(
         select(JournalEntry, User.role)
         .join(User, User.id == JournalEntry.user_id, isouter=True)
-        .where(*_shared_filter(user), JournalEntry.entry_date == entry_date)
+        .where(*shared_by_partner(user.space_id, user.id), JournalEntry.entry_date == entry_date)
     )
     row = result.first()
     return _to_shared(row[0], row[1]) if row else None
@@ -136,12 +129,16 @@ async def list_shared(
 ):
     """The partner's shared observations (never their private notes)."""
     total = (
-        await session.exec(select(func.count()).select_from(JournalEntry).where(*_shared_filter(user)))
+        await session.exec(
+            select(func.count())
+            .select_from(JournalEntry)
+            .where(*shared_by_partner(user.space_id, user.id))
+        )
     ).one()
     result = await session.exec(
         select(JournalEntry, User.role)
         .join(User, User.id == JournalEntry.user_id, isouter=True)
-        .where(*_shared_filter(user))
+        .where(*shared_by_partner(user.space_id, user.id))
         .order_by(JournalEntry.entry_date.desc())  # type: ignore[union-attr]
         .offset(offset)
         .limit(limit)

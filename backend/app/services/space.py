@@ -340,6 +340,10 @@ async def accept_invite(
 
     await _move_journal(user.id, target.id, session)
     user.space_id = target.id
+    if user.role != role:
+        # The nickname and pronouns described someone else (from the other role).
+        user.partner_nickname = None
+        user.partner_pronouns = "elle"
     user.role = role
     _clear_invite(target)
     target.invite_send_count = 0

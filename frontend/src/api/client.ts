@@ -144,6 +144,9 @@ export const api = {
       request<JournalEntry>(`/journal/${date}`, { method: 'PUT', body: JSON.stringify(draft) }),
     list: (offset = 0, limit = 50) =>
       request<{ items: JournalEntry[]; total: number }>(`/journal?offset=${offset}&limit=${limit}`),
+    /** What the partner shared (never their personal notes). */
+    shared: (offset = 0, limit = 50) =>
+      request<{ items: SharedJournalEntry[]; total: number }>(`/journal/shared?offset=${offset}&limit=${limit}`),
   },
   echoes: {
     current: () => request<EchoAggregate>('/echoes/current'),
@@ -284,6 +287,8 @@ export interface CalendarDay {
   day_in_cycle: number | null;
   parent_phase: string | null;
   has_journal: boolean;
+  /** The partner shared a note that day. */
+  has_partner_journal: boolean;
 }
 
 export type TransparencyStatus = 'not_yet' | 'told_soon' | 'told_already';
@@ -344,6 +349,8 @@ export interface InviteInfo {
   inviter_email: string | null;
   invitee_email: string;
   invitee_role: SpaceRole;
+  /** Date the inviter started using the app (YYYY-MM-DD). */
+  inviter_since: string | null;
 }
 
 export type Pronouns = 'elle' | 'il' | 'iel';
@@ -407,6 +414,8 @@ export interface EchoAggregate {
   helpful: string[];
   not_helpful: string[];
   frequent: FrequencyItem[];
+  /** Same memory from what the partner shared, kept apart; null when nothing. */
+  partner?: EchoAggregate | null;
 }
 
 export { ApiError };

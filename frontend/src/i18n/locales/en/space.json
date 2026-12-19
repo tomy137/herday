@@ -14,7 +14,7 @@
     "welcome_eyebrow": "Welcome",
     "welcome_title": "Your cycle, finally shared.",
     "welcome_body": "Track your cycle, simply: the four moments of the month, predictions, and a journal to note how you feel.",
-    "welcome_body2": "And if you want, your partner can follow along. They see the phases and explanations designed to help them support you better. You decide: you can revoke their access at any time.",
+    "welcome_body2": "And if you want, your partner can follow along. They see the phase you're in, the predictions, tips to support you, and what you choose to share in your journal. You decide: you can revoke their access at any time.",
     "welcome_private": "Your secret garden and your personal check-ins stay yours alone.",
     "welcome_cta": "Start",
     "level_title": "How well do you know the menstrual cycle?",
@@ -23,7 +23,7 @@
     "contraception_label": "Do you use hormonal contraception?",
     "unknown_hint": "No problem: as soon as your period starts, a button on the home screen lets you log it, and tracking begins.",
     "day_title": "Your cycle, like a day.",
-    "welcome_body2_joined": "Your partner already follows your cycle with you, with your consent: they see the phases and explanations designed to help them support you better. You stay in control: you can revoke their access at any time, in Settings."
+    "welcome_body2_joined": "Your partner follows your cycle with you, with your consent. They see the phase you're in, the predictions, tips to support you, and what you choose to share in your journal. You stay in control: you can revoke their access at any time, in Settings."
   },
   "invite_step": {
     "eyebrow": "Their consent",
@@ -37,7 +37,7 @@
     "sent": "Invitation sent to {{email}}.",
     "her_eyebrow": "Together",
     "her_title": "Invite your partner?",
-    "her_body": "They'll have their own access: the phases, predictions and tips to support you. Your private notes and personal check-ins stay invisible to them.",
+    "her_body": "They'll have their own access: the phase you're in, the predictions, tips to support you, and what you choose to share in your journal. Your private notes and personal check-ins stay invisible to them.",
     "her_email_label": "Their e-mail address",
     "her_later": "Later, or never",
     "her_send": "Invite"
@@ -100,9 +100,9 @@
     "her_title": "{{inviter}} would like to follow your cycle",
     "her_body": "{{inviter}} uses HerDays, an app that helps a partner understand their companion's menstrual cycle and support them better. They can only continue with your consent.",
     "sees_title": "What they see",
-    "sees": "Your cycle phases and predictions · explanations and tips to support you · the observations they share with you.",
+    "sees": "The phase you're in and the predictions · Your period dates, which you can both log · Tips to support you well in each phase · What you choose to share in your journal: how you feel, what helped you or not, a few words",
     "not_sees_title": "What they never see",
-    "not_sees": "Your private notes · your personal check-ins.",
+    "not_sees": "Your private notes · Your personal check-ins",
     "you_get_title": "What you get",
     "you_get": "Your own access to the same space: you see everything they see, you correct the dates, and you can revoke their access at any time.",
     "accept": "I accept",
@@ -120,7 +120,10 @@
     "keep_mine": "Keep mine",
     "already_in_couple": "You already share your space with someone. Leave it first from the settings.",
     "done": "Done, welcome to your space.",
-    "error": "Something went wrong. Please try again in a moment."
+    "error": "Something went wrong. Please try again in a moment.",
+    "since": "They have been using it since {{date}}.",
+    "example_title": "In practice, the tips they get",
+    "example": "During your period, for example: “Anticipate her comfort. Hot-water bottle ready, blanket, warm herbal tea.” Or: “Believe the pain. No minimizing.” You read exactly the same tips they do, in your own access."
   },
   "errors": {
     "invalid_email": "This e-mail address doesn't look valid.",
@@ -148,7 +151,12 @@
     "partner_title_name": "What {{name}} noted that day",
     "partner_title": "What she noted that day",
     "partner_title_il": "What he noted that day",
-    "partner_title_iel": "What they noted that day"
+    "partner_title_iel": "What they noted that day",
+    "partner_notes": "Her notes",
+    "partner_notes_il": "His notes",
+    "partner_notes_iel": "Their notes",
+    "partner_notes_name": "{{name}}'s notes",
+    "partner_notes_her": "Your partner's notes"
   },
   "her_view": {
     "posture_eyebrow": "What HerDays advises your partner",
@@ -200,5 +208,15 @@
     "erase_final": "Erase",
     "erased": "Answers erased",
     "help": "Find help"
+  },
+  "app_step": {
+    "eyebrow": "Last step",
+    "title": "Find your shared space in the app.",
+    "have_title": "You already have the HerDays app",
+    "have_body": "Open it and sign in with {{email}}: your shared space is waiting there.",
+    "get_title": "You don't have it yet",
+    "get_body": "It's available on iPhone and Android, with a home screen widget.",
+    "get_cta": "Install the app",
+    "web": "Continue in the browser"
   }
 }

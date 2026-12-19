@@ -25,6 +25,7 @@ from app.services.cycle_engine import (
     Phase,
     calculate_phase,
 )
+from app.services.journal import shared_by_partner
 
 _HISTORY_LIMIT = 6  # at most ~6 previous occurrences
 
@@ -79,8 +80,9 @@ async def aggregate_echoes(
     per selector chip, so two chips never share the same content. It accepts
     several so the legacy parent-phase routes keep working.
 
-    Cycle data comes from the couple space; journal entries are the member's
-    own (each partner gets echoes of what *they* wrote).
+    Cycle data comes from the couple space. The main echo is built from the
+    member's own entries; what the partner shared is aggregated apart, under
+    ``partner``, so it is always clear who wrote what.
     """
     cycles_result = await session.exec(
         select(Cycle).where(Cycle.space_id == space_id).order_by(Cycle.start_date),  # type: ignore[arg-type]
@@ -97,15 +99,31 @@ async def aggregate_echoes(
         phases = [calculate_phase(target_date, cycles, events)["phase"]]
 
     sub_phases = [Phase(p) for p in phases]
+
+    async def build(own: bool, *where) -> EchoResponse:
+        result = await session.exec(
+            select(JournalEntry).where(*where).order_by(JournalEntry.entry_date),  # type: ignore[arg-type]
+        )
+        return _build_echo(list(result.all()), own, target_date, cycles, events, sub_phases)
+
+    echo = await build(True, JournalEntry.user_id == user_id)
+    partner = await build(False, *shared_by_partner(space_id, user_id))
+    if partner.history or partner.helpful or partner.not_helpful or partner.frequent:
+        echo.partner = partner
+    return echo
+
+
+def _build_echo(
+    entries: list[JournalEntry],
+    own: bool,
+    target_date: date,
+    cycles: list[Cycle],
+    events: list[Event],
+    sub_phases: list[Phase],
+) -> EchoResponse:
+    """Echo of one author's entries. ``own`` False: never read ``private_note``."""
     wanted = set(sub_phases)
     parent = PARENT_OF_SUBPHASE[sub_phases[0]]
-
-    journal_result = await session.exec(
-        select(JournalEntry)
-        .where(JournalEntry.user_id == user_id)
-        .order_by(JournalEntry.entry_date),  # type: ignore[arg-type]
-    )
-    entries = list(journal_result.all())
 
     # Keep entries landing on one of the wanted sub-phases. The current cycle's
     # earlier same-phase entries are included; only today's own entry is
@@ -135,9 +153,12 @@ async def aggregate_echoes(
             break
         rows = by_cycle[cycle_start]
         # representative note: the longest non-empty free_text of the occurrence.
-        # Echoes only ever show the author's own entries, so their personal note
-        # can stand in (the pre-couple free texts were moved there).
-        notes = [n for _, e in rows if (n := _text(e.free_text) or _text(e.private_note))]
+        # In the author's own echo their personal note can stand in (the
+        # pre-couple free texts were moved there).
+        notes = [
+            n for _, e in rows
+            if (n := _text(e.free_text) or (_text(e.private_note) if own else None))
+        ]
         if not notes:
             continue
         days = [d for d, _ in rows]

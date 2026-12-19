@@ -16,7 +16,11 @@ interface OnbStepProps {
   onBack?: () => void;
 }
 
-/** Shared full-screen onboarding step scaffold. */
+/**
+ * Shared full-screen onboarding step scaffold. The buttons stick to the bottom
+ * of the visible area (dvh: mobile browser bars excluded), so a long step never
+ * hides « Continuer »; on a wide screen they follow the content.
+ */
 export default function OnbStep({
   index,
   total,
@@ -32,7 +36,7 @@ export default function OnbStep({
 }: OnbStepProps) {
   const { t } = useTranslation('onboarding');
   return (
-    <div className="flex min-h-screen flex-col bg-warm-50">
+    <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col bg-warm-50 supports-[height:1dvh]:min-h-dvh md:justify-center md:py-10">
       <div className="flex items-center justify-between px-[22px] pt-3.5">
         {onBack ? (
           <button type="button" onClick={onBack} className="-ml-2 px-2 py-1.5 text-warm-500">
@@ -51,7 +55,7 @@ export default function OnbStep({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-[26px] pb-6 pt-10">
+      <div className="flex flex-1 flex-col px-[26px] pb-6 pt-6 md:flex-none">
         <div className="hd-caps mb-[18px] text-warm-400">{eyebrow}</div>
         <h1 className="mb-6 text-[28px] font-bold leading-tight tracking-tight text-ink" style={{ textWrap: 'pretty' }}>
           {title}
@@ -59,7 +63,10 @@ export default function OnbStep({
         <div className="flex-1">{children}</div>
       </div>
 
-      <div className="flex flex-col gap-2 px-[22px] pb-7">
+      <div
+        className="sticky bottom-0 flex flex-col gap-2 bg-warm-50 px-[22px] pt-3"
+        style={{ paddingBottom: 'calc(1.25rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))' }}
+      >
         {secondaryCta && (
           <button
             type="button"

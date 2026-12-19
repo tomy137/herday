@@ -30,7 +30,7 @@ async def test_observer_invites_and_she_accepts(world, session):
 
     info = (await world.client.get(f"/api/invite/{token}")).json()
     assert info == {"inviter_email": "tom@example.com", "invitee_email": "marie@example.com",
-                    "invitee_role": "menstruating"}
+                    "invitee_role": "menstruating", "inviter_since": tom.created_at.date().isoformat()}
 
     c = world.as_(marie)
     assert (await c.post(f"/api/invite/{token}/accept")).status_code == 204
@@ -310,3 +310,56 @@ async def test_invite_link_expires(world, session):
     await session.commit()
     assert (await world.client.get(f"/api/invite/{token}")).status_code == 404
     assert (await world.client.post(f"/api/invite/{token}/accept-and-login")).status_code == 404
+
+
+async def test_acceptance_tells_inviter_and_confirms_consent(world, session, monkeypatch):
+    sent = []
+
+    async def _send(to, subject, body):
+        sent.append((to, subject, body))
+
+    monkeypatch.setattr("app.services.email.settings.SMTP_HOST", "smtp.test")
+    monkeypatch.setattr("app.services.email._send", _send)
+    tom = await world.new_user("tom@example.com")
+    marie = await world.new_user("marie@example.com")
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    await c.post("/api/space/invite", json={"email": "marie@example.com"})
+    sent.clear()
+    token = await _invite_token(session, tom)
+    assert (await world.as_(marie).post(f"/api/invite/{token}/accept")).status_code == 204
+    assert [to for to, _, _ in sent] == ["tom@example.com", "marie@example.com"]
+    assert "marie@example.com a accepté" in sent[0][2]
+    assert "Réglages" in sent[1][2]
+
+
+async def test_acceptance_survives_mail_failure(world, session, monkeypatch):
+    async def _boom(*_):
+        raise OSError("smtp down")
+
+    tom = await world.new_user("tom@example.com")
+    marie = await world.new_user("marie@example.com")
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    await c.post("/api/space/invite", json={"email": "marie@example.com"})
+    token = await _invite_token(session, tom)
+    monkeypatch.setattr("app.services.email.settings.SMTP_HOST", "smtp.test")
+    monkeypatch.setattr("app.services.email._send", _boom)
+    assert (await world.as_(marie).post(f"/api/invite/{token}/accept")).status_code == 204
+    assert (await world.client.get("/api/users/me")).json()["consent_status"] == "granted"
+
+
+async def test_switching_role_forgets_partner_wording(world, session):
+    """She used the app as an observer before: « elle / Lou » meant someone else."""
+    tom = await world.new_user("tom@example.com")
+    marie = await world.new_user("marie@example.com")
+    marie.role, marie.partner_nickname, marie.partner_pronouns = "observer", "Lou", "iel"
+    session.add(marie)
+    await session.commit()
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    await c.post("/api/space/invite", json={"email": "marie@example.com"})
+    token = await _invite_token(session, tom)
+    await world.as_(marie).post(f"/api/invite/{token}/accept")
+    me = (await world.client.get("/api/users/me")).json()
+    assert me["partner_nickname"] is None and me["partner_pronouns"] == "elle"

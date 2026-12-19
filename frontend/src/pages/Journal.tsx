@@ -44,8 +44,7 @@ export default function Journal() {
   const isHer = user?.role === 'menstruating';
   const partner = usePartner();
   // « Partagé avec elle / lui / iel / Lou »; she, without a nickname: « ton ou ta partenaire ».
-  const aboutPartner = (key: 'shared_title' | 'partner_title') =>
-    isHer && !partner.nickname ? tSpace(`journal.${key}_her`) : partner.phrase(tSpace, `journal.${key}`);
+  const aboutPartner = (key: 'shared_title' | 'partner_title') => partner.about(tSpace, `journal.${key}`);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();

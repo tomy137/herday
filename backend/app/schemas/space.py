@@ -2,7 +2,7 @@
 """Couple space schemas."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, EmailStr
 
@@ -47,6 +47,8 @@ class InviteInfo(BaseModel):
     inviter_email: str | None
     invitee_email: str
     invitee_role: str
+    # Since when the inviter uses the app, so she knows before accepting.
+    inviter_since: date | None = None
 
 
 class AcceptRequest(BaseModel):

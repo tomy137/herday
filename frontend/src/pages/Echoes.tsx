@@ -3,7 +3,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
-import type { EchoAggregate, JournalEntry } from '../api/client';
+import type { EchoAggregate, JournalEntry, SharedJournalEntry } from '../api/client';
+import { useAuth } from '../contexts/AuthContext';
+import { usePartner } from '../lib/partner';
 import { parseDate } from '../lib/date-utils';
 import type { Phase } from '../lib/cycle-engine';
 import { PHASE_HEX } from '../constants/phases';
@@ -14,6 +16,73 @@ import EchoRow from '../components/home/EchoRow';
 import FrequencyRow from '../components/echoes/FrequencyRow';
 
 const RECENT_NOTES = 5;
+
+const filled = (echo: EchoAggregate | null | undefined): boolean =>
+  !!echo && (echo.frequent.length > 0 || echo.helpful.length > 0 || echo.not_helpful.length > 0 || echo.history.length > 0);
+
+const monthLabel = (iso: string) =>
+  new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' })
+    .format(new Date(iso))
+    .replace(/^\w/, (c) => c.toUpperCase());
+
+/** One author's echoes: frequent moments, what helped, note excerpts. */
+function EchoBlocks({ echo, notesTitle }: { echo: EchoAggregate; notesTitle: string }) {
+  const { t } = useTranslation('echoes');
+  const { t: tJournal } = useTranslation('journal');
+  return (
+    <>
+      {echo.frequent.length > 0 && (
+        <div className="hd-card">
+          <div className="hd-caps mb-3 text-warm-500">{t('frequent_title')}</div>
+          <div className="flex flex-col gap-2">
+            {echo.frequent.map((f) => (
+              <FrequencyRow
+                key={f.pastille}
+                glyph={PASTILLE_GLYPHS[f.pastille as PastilleId] ?? '·'}
+                label={tJournal(`pastilles.${f.pastille}`)}
+                count={f.count}
+                total={f.total}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(echo.helpful.length > 0 || echo.not_helpful.length > 0) && (
+        <div className="hd-card">
+          <div className="hd-caps mb-3 text-warm-500">{t('loop_title')}</div>
+          <div className="flex flex-col gap-2.5">
+            {echo.helpful.map((h, i) => (
+              <EchoRow key={`h${i}`} tone="helpful" label={t('helped')} item={h} />
+            ))}
+            {echo.not_helpful.map((h, i) => (
+              <EchoRow key={`n${i}`} tone="avoid" label={t('not_helped')} item={h} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {echo.history.length > 0 && (
+        <div className="hd-card">
+          <div className="hd-caps mb-3 text-warm-500">{notesTitle}</div>
+          {echo.history.map((h, i) => (
+            <div
+              key={i}
+              className={`pb-3 ${i === 0 ? '' : 'pt-3'} ${
+                i < echo.history.length - 1 ? 'border-b-[0.5px] border-warm-300' : ''
+              }`}
+            >
+              <div className="hd-meta mb-1 text-warm-400">
+                {monthLabel(h.cycle_start)} · J{h.day_from}–J{h.day_to}
+              </div>
+              {h.note && <p className="text-[13.5px] leading-relaxed text-ink-soft">« {h.note} »</p>}
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
 
 export default function Echoes() {
   const { t, i18n } = useTranslation('echoes');
@@ -27,12 +96,19 @@ export default function Echoes() {
   const [echo, setEcho] = useState<EchoAggregate | null>(null);
   const [loading, setLoading] = useState(true);
   const [notes, setNotes] = useState<JournalEntry[] | null>(null);
+  const [partnerList, setPartnerList] = useState<SharedJournalEntry[]>([]);
   const requestId = useRef(0);
+  const { t: tSpace } = useTranslation('space');
+  const isHer = useAuth().user?.role === 'menstruating';
+  const partnerNotes = usePartner().about(tSpace, 'journal.partner_notes');
 
   useEffect(() => {
     api.journal.list(0, RECENT_NOTES)
       .then((d) => setNotes(d.items))
       .catch(() => setNotes([]));
+    api.journal.shared(0, RECENT_NOTES)
+      .then((d) => setPartnerList(d.items))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -73,24 +149,20 @@ export default function Echoes() {
     }
   };
 
-  const monthLabel = (iso: string) =>
-    new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' })
-      .format(new Date(iso))
-      .replace(/^\w/, (c) => c.toUpperCase());
-
-  const hasContent =
-    echo && (echo.frequent.length > 0 || echo.helpful.length > 0 || echo.not_helpful.length > 0 || echo.history.length > 0);
+  const hasContent = filled(echo) || filled(echo?.partner);
 
   const dayLabel = (iso: string) =>
     new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
       .format(parseDate(iso))
       .replace(/^\w/, (c) => c.toUpperCase());
-  const noteSummary = (n: JournalEntry) =>
+  const noteSummary = (n: SharedJournalEntry | JournalEntry) =>
     [
       ...n.pastilles.map((p) => `${PASTILLE_GLYPHS[p as PastilleId] ?? '·'} ${tJournal(`pastilles.${p}`)}`),
       n.helpful ? `${t('helped').toLowerCase()} : ${n.helpful}` : null,
       n.not_helpful ? `${t('not_helped').toLowerCase()} : ${n.not_helpful}` : null,
       n.free_text ? `« ${n.free_text} »` : null,
+      // Only in the author's own list.
+      'private_note' in n && n.private_note ? `🔒 ${n.private_note}` : null,
     ]
       .filter(Boolean)
       .join(' · ');
@@ -143,10 +215,29 @@ export default function Echoes() {
           )}
         </section>
 
+        {partnerList.length > 0 && (
+          <section className="flex flex-col gap-2">
+            <h2 className="hd-caps text-warm-500">{partnerNotes}</h2>
+            <div className="overflow-hidden rounded-[20px] bg-warm-100">
+              {partnerList.map((n, i) => (
+                <button
+                  key={n.entry_date}
+                  type="button"
+                  onClick={() => navigate(`/journal?date=${n.entry_date}`)}
+                  className={`flex min-h-[60px] w-full flex-col justify-center gap-0.5 px-4 py-2.5 text-left ${i > 0 ? 'border-t border-warm-300' : ''}`}
+                >
+                  <span className="text-[12px] text-warm-500">{dayLabel(n.entry_date)}</span>
+                  <span className="w-full truncate text-[14px] text-ink">{noteSummary(n)}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div>
           <h2 className="text-[20px] font-bold leading-tight tracking-tight text-ink">{t('carnet.echoes_title')}</h2>
           <p className="mt-1 text-[13.5px] leading-snug text-warm-500">
-            {t('title', { phase: selected ? tPhases(`${selected}.short`).toLowerCase() : '' })}
+            {t(isHer ? 'title_her' : 'title', { phase: selected ? tPhases(`${selected}.short`).toLowerCase() : '' })}
           </p>
         </div>
 
@@ -176,54 +267,12 @@ export default function Echoes() {
           <p className="py-6 text-center text-[13.5px] leading-relaxed text-warm-500">{t('empty')}</p>
         ) : (
           <>
-            {echo!.frequent.length > 0 && (
-              <div className="hd-card">
-                <div className="hd-caps mb-3 text-warm-500">{t('frequent_title')}</div>
-                <div className="flex flex-col gap-2">
-                  {echo!.frequent.map((f) => (
-                    <FrequencyRow
-                      key={f.pastille}
-                      glyph={PASTILLE_GLYPHS[f.pastille as PastilleId] ?? '·'}
-                      label={tJournal(`pastilles.${f.pastille}`)}
-                      count={f.count}
-                      total={f.total}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {(echo!.helpful.length > 0 || echo!.not_helpful.length > 0) && (
-              <div className="hd-card">
-                <div className="hd-caps mb-3 text-warm-500">{t('loop_title')}</div>
-                <div className="flex flex-col gap-2.5">
-                  {echo!.helpful.map((h, i) => (
-                    <EchoRow key={`h${i}`} tone="helpful" label={t('helped')} item={h} />
-                  ))}
-                  {echo!.not_helpful.map((h, i) => (
-                    <EchoRow key={`n${i}`} tone="avoid" label={t('not_helped')} item={h} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {echo!.history.length > 0 && (
-              <div className="hd-card">
-                <div className="hd-caps mb-3 text-warm-500">{t('notes_title')}</div>
-                {echo!.history.map((h, i) => (
-                  <div
-                    key={i}
-                    className={`pb-3 ${i === 0 ? '' : 'pt-3'} ${
-                      i < echo!.history.length - 1 ? 'border-b-[0.5px] border-warm-300' : ''
-                    }`}
-                  >
-                    <div className="hd-meta mb-1 text-warm-400">
-                      {monthLabel(h.cycle_start)} · J{h.day_from}–J{h.day_to}
-                    </div>
-                    {h.note && <p className="text-[13.5px] leading-relaxed text-ink-soft">« {h.note} »</p>}
-                  </div>
-                ))}
-              </div>
+            {filled(echo) && <EchoBlocks echo={echo!} notesTitle={t('notes_title')} />}
+            {filled(echo?.partner) && (
+              <>
+                <h3 className="text-[16px] font-bold text-ink">{partnerNotes}</h3>
+                <EchoBlocks echo={echo!.partner!} notesTitle={t('notes_title_partner')} />
+              </>
             )}
           </>
         )}

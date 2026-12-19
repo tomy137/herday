@@ -15,7 +15,8 @@
   "card": {
     "eyebrow": "Echo · vorheriger Zyklus",
     "title": "In derselben Phase vor einem Monat hattest du notiert:",
-    "see_all": "Alle Echos ansehen"
+    "see_all": "Alle Echos ansehen",
+    "title_partner": "{{title}}, in derselben Phase vor einem Monat:"
   },
   "carnet": {
     "title": "Tagebuch",
@@ -26,5 +27,7 @@
     "empty_note": "Leere Notiz",
     "edit": "Bearbeiten",
     "echoes_title": "Echos"
-  }
+  },
+  "title_her": "Was ihr in der Phase {{phase}} während der letzten Zyklen notiert habt.",
+  "notes_title_partner": "Auszüge aus diesen Notizen"
 }

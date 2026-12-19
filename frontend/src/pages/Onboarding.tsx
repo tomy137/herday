@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
@@ -18,10 +19,15 @@ import { openDatePicker } from '../lib/date-input';
 /** Steps of each path. The role is chosen first (its own screen, not counted). */
 const OBSERVER_STEPS = ['welcome', 'invite', 'level', 'day', 'obs', 'first', 'tools'] as const;
 const HER_STEPS = ['her_welcome', 'level', 'day', 'first', 'her_invite'] as const;
-/** Short welcome after accepting an invitation: the space already has data. */
-const JOINED_HER_STEPS = ['her_welcome', 'level', 'day'] as const;
-const JOINED_OBSERVER_STEPS = ['welcome', 'level', 'day', 'obs'] as const;
-type StepKey = (typeof OBSERVER_STEPS)[number] | (typeof HER_STEPS)[number];
+/**
+ * Short welcome after accepting an invitation: the space already has data.
+ * The invitation link opens in the browser, so on the web it ends by pointing
+ * to the app.
+ */
+const ON_WEB = !Capacitor.isNativePlatform();
+const JOINED_HER_STEPS: readonly StepKey[] = ['her_welcome', 'level', 'day', ...(ON_WEB ? (['app'] as const) : [])];
+const JOINED_OBSERVER_STEPS: readonly StepKey[] = ['welcome', 'level', 'day', 'obs', ...(ON_WEB ? (['app'] as const) : [])];
+type StepKey = (typeof OBSERVER_STEPS)[number] | (typeof HER_STEPS)[number] | 'app';
 const GRACE_DAYS = 7;
 const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
@@ -348,7 +354,9 @@ export default function Onboarding() {
     return (
       <OnbStep index={step} total={TOTAL} eyebrow={t('step3.eyebrow')} title={isHer ? tSpace('her.day_title') : t('step3.title')} cta={isLast ? t('step4.cta') : t('step3.cta')} primaryDisabled={submitting} onPrimary={advance} onBack={back}>
         <p className="mb-3 text-[14px] leading-relaxed text-warm-500">{t('step3.body')}</p>
-        <CycleDial dayInCycle={mid > 28 ? mid - 28 : mid} cycleLength={28} phase={ZONE_PHASE[zone]} zoneEndsIn={null} size={210} />
+        <div className="flex justify-center">
+          <CycleDial dayInCycle={mid > 28 ? mid - 28 : mid} cycleLength={28} phase={ZONE_PHASE[zone]} zoneEndsIn={null} size={210} />
+        </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           {ZONE_ORDER.map((z) => {
             const on = z === zone;
@@ -376,6 +384,26 @@ export default function Onboarding() {
           <p className="text-[13px] font-bold" style={{ color: ZONE_INK_HEX[zone] }}>{t(`moments.${zone}.posture`)}</p>
         </div>
         <p className="mt-3 text-[12.5px] leading-snug text-warm-500">{t('step3.more_info')}</p>
+      </OnbStep>
+    );
+  }
+
+  if (key === 'app') {
+    return (
+      <OnbStep index={step} total={TOTAL} eyebrow={tSpace('app_step.eyebrow')} title={tSpace('app_step.title')} cta={tSpace('app_step.web')} primaryDisabled={submitting} onPrimary={finishHer} onBack={back}>
+        <div className="flex flex-col gap-3">
+          <div className="rounded-[20px] bg-warm-100 px-4 py-4">
+            <div className="text-[15px] font-bold text-ink">{tSpace('app_step.have_title')}</div>
+            <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{tSpace('app_step.have_body', { email: user.email })}</p>
+          </div>
+          <div className="rounded-[20px] bg-warm-100 px-4 py-4">
+            <div className="text-[15px] font-bold text-ink">{tSpace('app_step.get_title')}</div>
+            <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{tSpace('app_step.get_body')}</p>
+            <a href="/welcome#inscription" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center text-[14px] font-bold text-ink underline underline-offset-4">
+              {tSpace('app_step.get_cta')}
+            </a>
+          </div>
+        </div>
       </OnbStep>
     );
   }

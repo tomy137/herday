@@ -179,6 +179,100 @@ async def send_space_invite_email(
     await _send(to, subject, body)
 
 
+async def send_invite_accepted_emails(
+    *,
+    inviter_email: str,
+    inviter_locale: str,
+    joiner_email: str,
+    joiner_locale: str,
+    joiner_role: str,
+) -> None:
+    """The invitation was accepted: tell the inviter, and, when she is the one
+    who just gave her consent, send her a confirmation of what she agreed to.
+
+    Runs after the response: a mail failure is logged, never raised.
+    """
+    url = settings.FRONTEND_URL
+    subjects = {
+        "fr": "HerDays : ton invitation est acceptée",
+        "en": "HerDays: your invitation was accepted",
+        "de": "HerDays: Deine Einladung wurde angenommen",
+    }
+    bodies = {
+        "fr": (
+            f"Bonjour,\n\n"
+            f"{joiner_email} a accepté ton invitation : votre espace HerDays est maintenant "
+            f"partagé.\n\n"
+            f"Ouvre l'application pour le retrouver, ou passe par le navigateur :\n{url}\n"
+        ),
+        "en": (
+            f"Hello,\n\n"
+            f"{joiner_email} accepted your invitation: your HerDays space is now shared.\n\n"
+            f"Open the app to find it, or use your browser:\n{url}\n"
+        ),
+        "de": (
+            f"Hallo,\n\n"
+            f"{joiner_email} hat deine Einladung angenommen: Euer HerDays-Bereich ist jetzt "
+            f"geteilt.\n\n"
+            f"Öffne die App, um ihn zu sehen, oder nutze den Browser:\n{url}\n"
+        ),
+    }
+    await _send_quietly(inviter_email, inviter_locale, subjects, bodies)
+    if joiner_role != "menstruating":
+        return
+
+    subjects = {
+        "fr": "HerDays : ton accord est enregistré",
+        "en": "HerDays: your consent is recorded",
+        "de": "HerDays: Deine Zustimmung ist gespeichert",
+    }
+    bodies = {
+        "fr": (
+            f"Bonjour,\n\n"
+            f"Tu as accepté de partager ton cycle avec {inviter_email} sur HerDays.\n\n"
+            f"Ce qui est partagé : les phases de ton cycle, les prévisions, et ce que tu notes "
+            f"dans la partie « Partagé » du carnet. Tes notes privées et ton suivi personnel "
+            f"restent à toi.\n\n"
+            f"Tu peux lui retirer l'accès à tout moment : Réglages, puis « Notre espace ».\n\n"
+            f"Pour retrouver ton espace, ouvre l'application HerDays et connecte-toi avec cette "
+            f"adresse e-mail, ou passe par le navigateur :\n{url}\n"
+        ),
+        "en": (
+            f"Hello,\n\n"
+            f"You agreed to share your cycle with {inviter_email} on HerDays.\n\n"
+            f"What is shared: your cycle phases, the predictions, and what you write in the "
+            f"“Shared” part of the journal. Your private notes and personal check-ins stay "
+            f"yours.\n\n"
+            f"You can revoke their access at any time: Settings, then “Our space”.\n\n"
+            f"To find your space, open the HerDays app and sign in with this e-mail address, or "
+            f"use your browser:\n{url}\n"
+        ),
+        "de": (
+            f"Hallo,\n\n"
+            f"Du hast zugestimmt, deinen Zyklus auf HerDays mit {inviter_email} zu teilen.\n\n"
+            f"Geteilt werden: die Phasen deines Zyklus, die Vorhersagen und was du im Teil "
+            f"„Geteilt“ des Tagebuchs notierst. Deine privaten Notizen und deine persönliche "
+            f"Begleitung bleiben bei dir.\n\n"
+            f"Du kannst den Zugang jederzeit entziehen: Einstellungen, dann „Unser Bereich“.\n\n"
+            f"Öffne die HerDays-App und melde dich mit dieser E-Mail-Adresse an, oder nutze den "
+            f"Browser:\n{url}\n"
+        ),
+    }
+    await _send_quietly(joiner_email, joiner_locale, subjects, bodies)
+
+
+async def _send_quietly(to: str, locale: str, subjects: dict[str, str], bodies: dict[str, str]) -> None:
+    """Localised informational mail: a failure is logged, not raised."""
+    subject = subjects.get(locale, subjects["fr"])
+    if not settings.SMTP_HOST:
+        logger.warning("SMTP not configured — mail not sent: %s", subject)
+        return
+    try:
+        await _send(to, subject, bodies.get(locale, bodies["fr"]))
+    except Exception:
+        logger.exception("Informational e-mail could not be sent")
+
+
 async def send_beta_signup_notification(signup: "BetaSignup") -> None:
     """Tell the maintainer (BETA_NOTIFY_EMAIL) that someone signed up on /welcome."""
     if not settings.BETA_NOTIFY_EMAIL:

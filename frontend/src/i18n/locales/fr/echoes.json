@@ -15,7 +15,8 @@
   "card": {
     "eyebrow": "Écho · cycle précédent",
     "title": "À la même phase il y a un mois, tu avais noté :",
-    "see_all": "Voir tous les échos"
+    "see_all": "Voir tous les échos",
+    "title_partner": "{{title}}, à la même phase il y a un mois :"
   },
   "carnet": {
     "title": "Carnet",
@@ -26,5 +27,7 @@
     "empty_note": "Note vide",
     "edit": "Modifier",
     "echoes_title": "Échos"
-  }
+  },
+  "title_her": "Ce que vous avez noté, à la phase {{phase}}, lors des derniers cycles.",
+  "notes_title_partner": "Extraits de ses notes"
 }

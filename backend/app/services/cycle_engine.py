@@ -25,6 +25,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.journal import JournalEntry
+from app.services.journal import shared_by_partner
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -542,6 +543,16 @@ async def calculate_calendar_month(
     )
     journal_dates = set(journal_result.all())
 
+    # Days where the partner shared something (their personal notes stay unseen).
+    partner_result = await session.exec(
+        select(JournalEntry.entry_date).where(
+            *shared_by_partner(space_id, user_id),
+            JournalEntry.entry_date >= first_day,
+            JournalEntry.entry_date <= last_day,
+        ),
+    )
+    partner_dates = set(partner_result.all())
+
     days: list[dict] = []
 
     for d in range(1, num_days + 1):
@@ -566,6 +577,7 @@ async def calculate_calendar_month(
             "day_in_cycle": day_in_cycle,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
+            "has_partner_journal": current in partner_dates,
         })
 
     return days

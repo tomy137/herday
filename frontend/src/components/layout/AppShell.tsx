@@ -45,7 +45,8 @@ export default function AppShell() {
           style={{ paddingBottom: 'calc(8.5rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))' }}
         >
           <ConsentBanner />
-          <Outlet />
+          {/* New role or consent: reload the page's data along with its wording. */}
+          <Outlet key={`${user?.role}:${user?.consent_status}`} />
         </main>
         <nav
           aria-label={t('nav.label')}

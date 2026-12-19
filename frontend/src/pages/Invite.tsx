@@ -6,11 +6,21 @@ import { api } from '../api/client';
 import type { InviteInfo } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { apiErrorDetail } from '../lib/space';
+import { parseDate } from '../lib/date-utils';
 
 type Stage = 'loading' | 'not_found' | 'intro' | 'choice' | 'declined' | 'already' | 'error';
 
 function Card({ children }: { children: ReactNode }) {
   return <div className="rounded-[20px] bg-warm-100 px-4 py-4">{children}</div>;
+}
+
+/** « a · b · c » from the i18n files, one line each. */
+function Points({ text }: { text: string }) {
+  return (
+    <ul className="mt-1 flex list-disc flex-col gap-1 pl-4 text-[13.5px] leading-snug text-ink-soft">
+      {text.split(' · ').map((x) => <li key={x}>{x}</li>)}
+    </ul>
+  );
 }
 
 /**
@@ -20,7 +30,7 @@ function Card({ children }: { children: ReactNode }) {
  */
 export default function Invite() {
   const { token = '' } = useParams();
-  const { t } = useTranslation('space');
+  const { t, i18n } = useTranslation('space');
   const { user, logout, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [info, setInfo] = useState<InviteInfo | null>(null);
@@ -71,6 +81,9 @@ export default function Invite() {
   };
 
   const inviter = info?.inviter_email ?? '';
+  const since = info?.inviter_since
+    ? parseDate(info.inviter_since).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
+    : null;
   const forHer = info?.invitee_role === 'menstruating';
   const wrongAccount = !!user && !!info && user.email.toLowerCase() !== info.invitee_email.toLowerCase();
 
@@ -125,15 +138,22 @@ export default function Invite() {
         <p className="text-[14.5px] leading-relaxed text-ink-soft">
           {forHer ? t('invite_page.her_body', { inviter }) : t('invite_page.partner_body')}
         </p>
+        {forHer && since && (
+          <p className="text-[14.5px] font-semibold leading-relaxed text-ink">{t('invite_page.since', { date: since })}</p>
+        )}
         {forHer && (
           <div className="flex flex-col gap-2.5">
             <Card>
               <div className="text-[14px] font-bold text-ink">{t('invite_page.sees_title')}</div>
-              <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('invite_page.sees')}</p>
+              <Points text={t('invite_page.sees')} />
+            </Card>
+            <Card>
+              <div className="text-[14px] font-bold text-ink">{t('invite_page.example_title')}</div>
+              <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('invite_page.example')}</p>
             </Card>
             <Card>
               <div className="text-[14px] font-bold text-ink">{t('invite_page.not_sees_title')}</div>
-              <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('invite_page.not_sees')}</p>
+              <Points text={t('invite_page.not_sees')} />
             </Card>
             <Card>
               <div className="text-[14px] font-bold text-ink">{t('invite_page.you_get_title')}</div>

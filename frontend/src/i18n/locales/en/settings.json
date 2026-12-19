@@ -106,6 +106,7 @@
       "nuit": "Night",
       "clair": "Light",
       "auto": "Auto"
-    }
+    },
+    "level": "Explanation level"
   }
 }

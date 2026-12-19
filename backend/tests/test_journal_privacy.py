@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Couple journal: shared observations, private notes never cross over."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from app.models.journal import JournalEntry
 from tests.couple import couple as _couple
+from tests.couple import period as _period
 
 
 def _walk(obj, key):
@@ -74,3 +75,42 @@ async def test_removed_observer_private_notes_wiped(world, session):
     from sqlmodel import select
     rows = (await session.exec(select(JournalEntry).where(JournalEntry.user_id == tom.id))).all()
     assert all(e.private_note is None for e in rows)
+
+
+async def test_partner_notes_marked_in_calendar_but_not_private_ones(world, session):
+    marie, tom = await _couple(world, session)
+    c = world.as_(tom)
+    await c.put("/api/journal/2026-10-05", json={"helpful": "un thé", "private_note": "SECRET"})
+    await c.put("/api/journal/2026-10-06", json={"private_note": "SECRET"})
+
+    def day(r, d):
+        return next(x for x in r.json()["days"] if x["date"] == d)
+
+    r = await world.as_(marie).get("/api/phases/calendar?month=2026-10")
+    assert day(r, "2026-10-05")["has_partner_journal"] and not day(r, "2026-10-05")["has_journal"]
+    # A personal note alone: not even its existence shows.
+    assert not day(r, "2026-10-06")["has_partner_journal"]
+    assert (await world.client.get("/api/journal/2026-10-06")).json()["partner"] is None
+    assert (await world.client.get("/api/journal/shared")).json()["total"] == 1
+    r = await world.as_(tom).get("/api/phases/calendar?month=2026-10")
+    assert day(r, "2026-10-06")["has_journal"] and not day(r, "2026-10-06")["has_partner_journal"]
+
+
+async def test_echoes_include_partner_shared_notes_apart(world, session):
+    marie, tom = await _couple(world, session)
+    await _period(world.as_(marie), 30)
+    await _period(world.client, 2)
+    day = (date.today() - timedelta(days=29)).isoformat()
+    other = (date.today() - timedelta(days=28)).isoformat()
+    c = world.as_(tom)
+    await c.put(f"/api/journal/{day}", json={"pastilles": ["fatigue"], "helpful": "un thé", "private_note": "SECRET-TOM"})
+    await c.put(f"/api/journal/{other}", json={"private_note": "SECRET-SEUL"})
+
+    r = await world.as_(marie).get("/api/echoes/menstruation")
+    echo = r.json()
+    assert echo["helpful"] == [] and echo["partner"]["helpful"] == ["un thé"]
+    assert echo["partner"]["frequent"] == [{"pastille": "fatigue", "count": 1, "total": 1}]
+    assert "SECRET" not in r.text
+    # His own echo keeps his notes, and nothing of hers since she shared nothing.
+    own = (await world.as_(tom).get("/api/echoes/menstruation")).json()
+    assert own["helpful"] == ["un thé"] and own["partner"] is None

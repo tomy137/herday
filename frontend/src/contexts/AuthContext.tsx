@@ -11,6 +11,9 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+/** At most one profile refresh per return to the app (focus + visibility fire together). */
+const RETURN_REFRESH_MS = 5000;
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -26,6 +29,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
+
+  // Role and consent can change on the other side (she accepts on the web while
+  // the app stays open): re-read the profile when the app comes back to the
+  // front. Quiet: an error here never signs anyone out.
+  const signedIn = user !== null;
+  useEffect(() => {
+    if (!signedIn) return;
+    let last = 0;
+    const onReturn = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < RETURN_REFRESH_MS) return;
+      last = Date.now();
+      api.users.me()
+        .then((fresh) =>
+          setUser((prev) => (prev && JSON.stringify(prev) !== JSON.stringify(fresh) ? fresh : prev)),
+        )
+        .catch(() => {});
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    window.addEventListener('focus', onReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', onReturn);
+      window.removeEventListener('focus', onReturn);
+    };
+  }, [signedIn]);
 
   const refreshUser = async () => {
     try {

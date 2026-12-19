@@ -31,6 +31,8 @@ class CalendarDay(BaseModel):
     day_in_cycle: int | None = None
     parent_phase: str | None = None
     has_journal: bool = False
+    # The partner shared a note that day (never set for a personal note alone).
+    has_partner_journal: bool = False
 
 
 class CalendarMonth(BaseModel):

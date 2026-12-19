@@ -15,7 +15,8 @@
   "card": {
     "eyebrow": "Echo · previous cycle",
     "title": "At the same phase a month ago, you noted:",
-    "see_all": "See all echoes"
+    "see_all": "See all echoes",
+    "title_partner": "{{title}}, at the same phase a month ago:"
   },
   "carnet": {
     "title": "Journal",
@@ -26,5 +27,7 @@
     "empty_note": "Empty note",
     "edit": "Edit",
     "echoes_title": "Echoes"
-  }
+  },
+  "title_her": "What you both noted, during the {{phase}} phase, in recent cycles.",
+  "notes_title_partner": "Excerpts from these notes"
 }

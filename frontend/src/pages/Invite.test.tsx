@@ -14,7 +14,7 @@ const auth = vi.hoisted(() => ({
 }));
 vi.mock('../contexts/AuthContext', () => ({ useAuth: () => auth }));
 
-const INFO = { inviter_email: 'tom@example.com', invitee_email: 'nina@example.com', invitee_role: 'menstruating' as const };
+const INFO = { inviter_email: 'tom@example.com', invitee_email: 'nina@example.com', invitee_role: 'menstruating' as const, inviter_since: '2026-02-25' };
 const conflict = (detail: string) => new ApiError(409, JSON.stringify({ detail }));
 
 function renderInvite() {
@@ -38,6 +38,7 @@ describe('Invite page', () => {
   it('says what he sees and never sees', async () => {
     renderInvite();
     expect(await screen.findByText('tom@example.com voudrait suivre ton cycle')).toBeTruthy();
+    expect(screen.getByText("Il l'utilise depuis le 25 février 2026.")).toBeTruthy();
     expect(screen.getByText("Ce qu'il voit")).toBeTruthy();
     expect(screen.getByText("Ce qu'il ne voit jamais")).toBeTruthy();
   });
