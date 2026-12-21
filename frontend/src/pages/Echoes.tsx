@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import type { EchoAggregate, JournalEntry, SharedJournalEntry } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { usePartner } from '../lib/partner';
-import { parseDate } from '../lib/date-utils';
 import type { Phase } from '../lib/cycle-engine';
 import { PHASE_HEX } from '../constants/phases';
 import { PHASE_ORDER, PASTILLE_GLYPHS } from '../constants/phase-meta';
@@ -14,8 +13,14 @@ import type { PastilleId } from '../constants/phase-meta';
 import Header from '../components/layout/Header';
 import EchoRow from '../components/home/EchoRow';
 import FrequencyRow from '../components/echoes/FrequencyRow';
+import NoteList from '../components/echoes/NoteList';
 
 const RECENT_NOTES = 5;
+
+interface Page<T> {
+  items: T[];
+  total: number;
+}
 
 const filled = (echo: EchoAggregate | null | undefined): boolean =>
   !!echo && (echo.frequent.length > 0 || echo.helpful.length > 0 || echo.not_helpful.length > 0 || echo.history.length > 0);
@@ -85,18 +90,16 @@ function EchoBlocks({ echo, notesTitle }: { echo: EchoAggregate; notesTitle: str
 }
 
 export default function Echoes() {
-  const { t, i18n } = useTranslation('echoes');
-  const navigate = useNavigate();
+  const { t } = useTranslation('echoes');
   const { t: tPhases } = useTranslation('phases');
-  const { t: tJournal } = useTranslation('journal');
   const { t: tCommon } = useTranslation('common');
 
   const [searchParams] = useSearchParams();
   const [selected, setSelected] = useState<Phase | null>(null);
   const [echo, setEcho] = useState<EchoAggregate | null>(null);
   const [loading, setLoading] = useState(true);
-  const [notes, setNotes] = useState<JournalEntry[] | null>(null);
-  const [partnerList, setPartnerList] = useState<SharedJournalEntry[]>([]);
+  const [notes, setNotes] = useState<Page<JournalEntry> | null>(null);
+  const [partnerList, setPartnerList] = useState<Page<SharedJournalEntry> | null>(null);
   const requestId = useRef(0);
   const { t: tSpace } = useTranslation('space');
   const isHer = useAuth().user?.role === 'menstruating';
@@ -104,10 +107,10 @@ export default function Echoes() {
 
   useEffect(() => {
     api.journal.list(0, RECENT_NOTES)
-      .then((d) => setNotes(d.items))
-      .catch(() => setNotes([]));
+      .then(setNotes)
+      .catch(() => setNotes({ items: [], total: 0 }));
     api.journal.shared(0, RECENT_NOTES)
-      .then((d) => setPartnerList(d.items))
+      .then(setPartnerList)
       .catch(() => {});
   }, []);
 
@@ -151,86 +154,43 @@ export default function Echoes() {
 
   const hasContent = filled(echo) || filled(echo?.partner);
 
-  const dayLabel = (iso: string) =>
-    new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
-      .format(parseDate(iso))
-      .replace(/^\w/, (c) => c.toUpperCase());
-  const noteSummary = (n: SharedJournalEntry | JournalEntry) =>
-    [
-      ...n.pastilles.map((p) => `${PASTILLE_GLYPHS[p as PastilleId] ?? '·'} ${tJournal(`pastilles.${p}`)}`),
-      n.helpful ? `${t('helped').toLowerCase()} : ${n.helpful}` : null,
-      n.not_helpful ? `${t('not_helped').toLowerCase()} : ${n.not_helpful}` : null,
-      n.free_text ? `« ${n.free_text} »` : null,
-      // Only in the author's own list.
-      'private_note' in n && n.private_note ? `🔒 ${n.private_note}` : null,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+  /** Section title, with the way to the full list (all notes, whole texts). */
+  const listTitle = (title: string, total: number, who: 'mine' | 'partner') => (
+    <div className="flex items-center justify-between gap-3">
+      <h2 className="hd-caps text-warm-500">{title}</h2>
+      {total > 0 && (
+        <Link to={`/notes/${who}`} className="flex min-h-[36px] flex-none items-center text-[13px] font-medium text-ink underline-offset-2 hover:underline">
+          {t('carnet.see_all')}
+        </Link>
+      )}
+    </div>
+  );
 
   return (
     <div>
       <Header rightLabel={tCommon('nav.carnet').toUpperCase()} />
       <div className="flex flex-col gap-5 px-5 pb-6 pt-2">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-[30px] font-bold leading-tight tracking-tight text-ink">{t('carnet.title')}</h1>
-            <p className="mt-1 text-[13.5px] leading-snug text-warm-500">{t('carnet.intro')}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate('/journal')}
-            aria-label={t('carnet.add')}
-            className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink text-warm-50"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
+        <div>
+          <h1 className="text-[30px] font-bold leading-tight tracking-tight text-ink">{t('carnet.title')}</h1>
+          <p className="mt-1 text-[13.5px] leading-snug text-warm-500">{t('carnet.intro')}</p>
         </div>
 
         {/* Recent notes — each one opens in the note editor to complete or correct it */}
         <section className="flex flex-col gap-2">
-          <h2 className="hd-caps text-warm-500">{t('carnet.recent')}</h2>
+          {listTitle(t('carnet.recent'), notes?.total ?? 0, 'mine')}
           {notes === null ? (
             <div className="loading-shimmer h-24 rounded-[20px]" />
-          ) : notes.length === 0 ? (
+          ) : notes.items.length === 0 ? (
             <p className="rounded-[20px] bg-warm-100 px-4 py-4 text-[13.5px] leading-relaxed text-warm-500">{t('carnet.empty_notes')}</p>
           ) : (
-            <div className="overflow-hidden rounded-[20px] bg-warm-100">
-              {notes.map((n, i) => (
-                <button
-                  key={n.entry_date}
-                  type="button"
-                  onClick={() => navigate(`/journal?date=${n.entry_date}`)}
-                  className={`flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left ${i > 0 ? 'border-t border-warm-300' : ''}`}
-                >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="text-[12px] text-warm-500">{dayLabel(n.entry_date)}</span>
-                    <span className="truncate text-[14px] text-ink">{noteSummary(n) || t('carnet.empty_note')}</span>
-                  </span>
-                  <span className="text-[12px] text-ink-soft">{t('carnet.edit')}</span>
-                </button>
-              ))}
-            </div>
+            <NoteList notes={notes.items} editable />
           )}
         </section>
 
-        {partnerList.length > 0 && (
+        {partnerList && partnerList.items.length > 0 && (
           <section className="flex flex-col gap-2">
-            <h2 className="hd-caps text-warm-500">{partnerNotes}</h2>
-            <div className="overflow-hidden rounded-[20px] bg-warm-100">
-              {partnerList.map((n, i) => (
-                <button
-                  key={n.entry_date}
-                  type="button"
-                  onClick={() => navigate(`/journal?date=${n.entry_date}`)}
-                  className={`flex min-h-[60px] w-full flex-col justify-center gap-0.5 px-4 py-2.5 text-left ${i > 0 ? 'border-t border-warm-300' : ''}`}
-                >
-                  <span className="text-[12px] text-warm-500">{dayLabel(n.entry_date)}</span>
-                  <span className="w-full truncate text-[14px] text-ink">{noteSummary(n)}</span>
-                </button>
-              ))}
-            </div>
+            {listTitle(partnerNotes, partnerList.total, 'partner')}
+            <NoteList notes={partnerList.items} />
           </section>
         )}
 

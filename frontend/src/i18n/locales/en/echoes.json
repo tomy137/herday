@@ -21,12 +21,17 @@
   "carnet": {
     "title": "Journal",
     "intro": "Your notes, and what they tell you: when a moment of the cycle comes back, they return as echoes.",
-    "add": "Add a note",
     "recent": "Your latest notes",
     "empty_notes": "No note yet. The “Note” button, in the middle of the bar, takes ten seconds.",
     "empty_note": "Empty note",
     "edit": "Edit",
-    "echoes_title": "Echoes"
+    "echoes_title": "Echoes",
+    "see_all": "See all notes",
+    "all_mine": "All your notes",
+    "count_one": "{{count}} note",
+    "count_other": "{{count}} notes",
+    "none": "No notes yet.",
+    "more": "Show more"
   },
   "title_her": "What you both noted, during the {{phase}} phase, in recent cycles.",
   "notes_title_partner": "Excerpts from these notes"

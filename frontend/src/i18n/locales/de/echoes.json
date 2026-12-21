@@ -21,12 +21,17 @@
   "carnet": {
     "title": "Tagebuch",
     "intro": "Deine Notizen und was sie sagen: Kommt ein Moment des Zyklus wieder, kehren sie als Echos zurück.",
-    "add": "Notiz hinzufügen",
     "recent": "Deine letzten Notizen",
     "empty_notes": "Noch keine Notiz. Der Knopf „Notieren“ in der Mitte der Leiste dauert zehn Sekunden.",
     "empty_note": "Leere Notiz",
     "edit": "Bearbeiten",
-    "echoes_title": "Echos"
+    "echoes_title": "Echos",
+    "see_all": "Alle Notizen ansehen",
+    "all_mine": "Alle deine Notizen",
+    "count_one": "{{count}} Notiz",
+    "count_other": "{{count}} Notizen",
+    "none": "Noch keine Notizen.",
+    "more": "Weitere anzeigen"
   },
   "title_her": "Was ihr in der Phase {{phase}} während der letzten Zyklen notiert habt.",
   "notes_title_partner": "Auszüge aus diesen Notizen"

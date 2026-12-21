@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import Calendar from './pages/Calendar';
 import Cycles from './pages/Cycles';
 import Echoes from './pages/Echoes';
+import Notes from './pages/Notes';
 import Journal from './pages/Journal';
 import Settings from './pages/Settings';
 import Onboarding from './pages/Onboarding';
@@ -111,6 +112,7 @@ function AppRoutes() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/cycles" element={<Cycles />} />
           <Route path="/echoes" element={<Echoes />} />
+          <Route path="/notes/:who" element={<Notes />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/info" element={<Info />} />
           <Route path="/aide" element={<HerRoute><Help /></HerRoute>} />
