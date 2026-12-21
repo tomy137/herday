@@ -56,7 +56,11 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
             "discreet": ("🌙 Période A", ""),
         },
         "B": {
-            "explicit": ("Fenêtre fertile", "Énergie et moral au plus haut."),
+            "explicit": (
+                "Fenêtre fertile (estimée)",
+                "Énergie et moral souvent plus hauts. Estimation d'après le calendrier, qui peut se "
+                "décaler de plusieurs jours : ne pas s'y fier comme contraception.",
+            ),
             "discreet": ("☀️ Période B", ""),
         },
     },
@@ -69,7 +73,11 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
             "discreet": ("🌙 Period A", ""),
         },
         "B": {
-            "explicit": ("Fertile window", "Energy and mood at their peak."),
+            "explicit": (
+                "Fertile window (estimated)",
+                "Energy and mood often higher. Calendar-based estimate that can be off by several "
+                "days: do not rely on it as contraception.",
+            ),
             "discreet": ("☀️ Period B", ""),
         },
     },
@@ -82,7 +90,11 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
             "discreet": ("🌙 Phase A", ""),
         },
         "B": {
-            "explicit": ("Fruchtbares Fenster", "Energie und Stimmung auf dem Höhepunkt."),
+            "explicit": (
+                "Fruchtbares Fenster (geschätzt)",
+                "Energie und Stimmung oft besser. Schätzung nach Kalender, die um mehrere Tage "
+                "abweichen kann: nicht als Verhütung verwenden.",
+            ),
             "discreet": ("☀️ Phase B", ""),
         },
     },

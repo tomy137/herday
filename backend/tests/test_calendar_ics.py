@@ -138,7 +138,8 @@ def test_explicit_labels_and_alarm():
     blocks = compute_blocks(_confident_cycles(), [], TODAY)
     ics = render_ics(_user(mode="explicit"), blocks, "https://herday.test", TODAY)
     assert "SPM & Règles" in ics
-    assert "Fenêtre fertile" in ics
+    assert "Fenêtre fertile (estimée)" in ics
+    assert "contraception" in ics.replace("\r\n ", "")
     assert "BEGIN:VALARM" in ics
     assert "TRIGGER:-P1D" in ics
 

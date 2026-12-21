@@ -128,7 +128,7 @@
   "ovulation": {
     "name": "Ovulatory phase",
     "short": "Ovulation",
-    "range": "Fertile window, 5 days centered on day (L-14)",
+    "range": "Estimated fertile window, 5 days centered on day (L-14)",
     "posture": [
       "PRESENT",
       "CONNECTED",

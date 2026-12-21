@@ -127,7 +127,7 @@
   "ovulation": {
     "name": "Phase ovulatoire",
     "short": "Ovulation",
-    "range": "Fenêtre fertile, 5 jours centrés sur J(L-14)",
+    "range": "Fenêtre fertile estimée, 5 jours centrés sur J(L-14)",
     "posture": [
       "PRÉSENT",
       "COMPLICE",

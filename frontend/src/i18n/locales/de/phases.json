@@ -127,7 +127,7 @@
   "ovulation": {
     "name": "Ovulatorische Phase",
     "short": "Eisprung",
-    "range": "Fruchtbares Fenster, 5 Tage um Tag (L-14) zentriert",
+    "range": "Geschätztes fruchtbares Fenster, 5 Tage um Tag (L-14) zentriert",
     "posture": [
       "PRÄSENT",
       "VERBÜNDET",

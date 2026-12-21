@@ -83,7 +83,7 @@ L'utilisateur ne remplit pas de formulaire. Il signale des **evenements** au fil
 Pourquoi ne pas s'en servir pour predire la suite :
 
 - L'ovulation et les regles suivantes dependent surtout de la phase folliculaire, qui explique l'essentiel des ecarts de duree d'un cycle a l'autre. Correlation avec la duree du cycle : 0,83 pour la phase folliculaire, 0,26 pour la phase luteale (Fehring 2006, doi:10.1111/j.1552-6909.2006.00051.x).
-- Le lien entre duree des regles et duree du cycle existe, mais il est minuscule. Sur 612 613 cycles, les regles durent 0,5 jour de moins dans les cycles de moins de 21 jours et 0,2 jour de plus dans ceux de plus de 35 jours, pour une moyenne de 4,0 +/- 1,5 jours (Bull 2019, doi:10.1038/s41746-019-0152-7).
+- Le lien entre duree des regles et duree du cycle existe, mais il est minuscule : correlation de 0,17, soit environ 3 % des ecarts (Fehring 2006, 141 femmes, 1 060 cycles). Sur 612 613 cycles, les regles durent 0,5 jour de moins dans les cycles de moins de 21 jours et 0,2 jour de plus dans ceux de plus de 35 jours, pour une moyenne de 4,0 +/- 1,5 jours (Bull 2019, doi:10.1038/s41746-019-0152-7).
 - Chez une meme femme, la duree des regles est assez stable : l'ecart entre les plus courtes et les plus longues depasse 3 jours chez 11,6 % des femmes seulement, alors que la duree du cycle varie de plus de 7 jours chez 43 % (581 femmes, 3 324 cycles, doi:10.1111/ppe.12644). La moyenne des durees saisies est donc une bonne estimation pour la suite.
 
 Aucune etude trouvee ne montre que la duree des regles d'un cycle permet de predire la date des suivantes.
@@ -174,3 +174,4 @@ La confiance depend de :
 - **Cycle tres court (<21j) ou tres long (>35j)** : le moteur fonctionne mais la confiance est reduite car ces cycles sont plus difficiles a predire.
 - **Arret prolonge** : si l'utilisateur ne signale plus rien pendant plusieurs mois, le moteur continue a predire mais la confiance diminue progressivement.
 - **Contraception hormonale** : l'app peut quand meme etre utilisee pour suivre les saignements de retrait, mais les predictions de phase sont moins pertinentes.
+- **Ovulation et fenetre fertile** : simple estimation (longueur du cycle - 14). Chez une femme sur trois, la phase qui precede l'ovulation varie de plus de 7 jours d'un cycle a l'autre (Fehring 2006) : la vraie date peut etre a plusieurs jours de la. A ne jamais utiliser comme contraception.
