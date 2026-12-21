@@ -184,8 +184,8 @@
     "title": "Et toi, ça va ?",
     "body": "Une question, rien que pour toi. Tu réponds par oui ou par non.",
     "later": "Plus tard",
-    "private": "Ta réponse n'est gardée nulle part, et ton ou ta partenaire n'en sait rien.",
-    "thanks": "Merci. Ta réponse n'est pas gardée. Pour trouver de l'aide ou arrêter ces questions : réglages, « Mon suivi ».",
+    "private": "Ta réponse ne s'affichera nulle part dans l'app, et ton ou ta partenaire n'en sait rien.",
+    "thanks": "Merci. Ta réponse ne s'affiche nulle part dans l'app. Pour trouver de l'aide ou arrêter ces questions : réglages, « Mon suivi ».",
     "open": "Voir la question",
     "yes": "Oui",
     "no": "Non",
@@ -228,11 +228,15 @@
   },
   "followup": {
     "group": "Mon suivi",
-    "hint": "Une question par semaine sur ta relation, à laquelle tu réponds par oui ou par non. Tes réponses ne sont pas gardées : personne ne peut les relire, même avec ton téléphone.",
+    "hint": "Une question par semaine sur ta relation, à laquelle tu réponds par oui ou par non. Tes réponses ne s'affichent jamais dans l'app : elles restent chiffrées sur le serveur de HerDays. Si elles sont inquiétantes, HerDays te propose de l'aide, à toi seule.",
     "toggle": "Me poser la question de temps en temps",
     "on": "Activé",
     "off": "Désactivé",
-    "help": "Trouver de l'aide"
+    "help": "Trouver de l'aide",
+    "erase": "Effacer mes réponses",
+    "erase_confirm": "Toutes tes réponses seront effacées définitivement. Confirmer ?",
+    "erase_final": "Effacer",
+    "erased": "Réponses effacées"
   },
   "app_step": {
     "eyebrow": "Dernière étape",

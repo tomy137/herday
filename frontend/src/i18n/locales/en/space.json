@@ -184,8 +184,8 @@
     "title": "And you, how are you?",
     "body": "One question, just for you. Answer yes or no.",
     "later": "Later",
-    "private": "Your answer isn't kept anywhere, and your partner knows nothing about it.",
-    "thanks": "Thank you. Your answer isn't kept. To find help or stop these questions: settings, “My check-ins”.",
+    "private": "Your answer won't be shown anywhere in the app, and your partner knows nothing about it.",
+    "thanks": "Thank you. Your answer isn't shown anywhere in the app. To find help or stop these questions: settings, “My check-ins”.",
     "open": "See the question",
     "yes": "Yes",
     "no": "No",
@@ -228,11 +228,15 @@
   },
   "followup": {
     "group": "My check-ins",
-    "hint": "One question a week about your relationship, answered yes or no. Your answers aren't kept: nobody can read them back, even with your phone.",
+    "hint": "One question a week about your relationship, answered yes or no. Your answers are never shown in the app: they stay encrypted on the HerDays server. If they are worrying, HerDays offers help, to you alone.",
     "toggle": "Ask me now and then",
     "on": "On",
     "off": "Off",
-    "help": "Find help"
+    "help": "Find help",
+    "erase": "Erase my answers",
+    "erase_confirm": "All your answers will be permanently erased. Confirm?",
+    "erase_final": "Erase",
+    "erased": "Answers erased"
   },
   "app_step": {
     "eyebrow": "Last step",

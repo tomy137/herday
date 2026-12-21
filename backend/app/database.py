@@ -93,14 +93,11 @@ async def create_db_and_tables() -> None:
 
     # Pre-couple accounts get their space; pre-couple notes get their free
     # text moved to the personal note (both idempotent, no-op once done).
-    # Check-in answers are no longer kept: those of earlier versions are erased.
     from app.services.space import backfill_spaces, release_legacy_journal
-    from app.services.wellbeing import forget_answers
 
     async with AsyncSession(engine, expire_on_commit=False) as session:
         await backfill_spaces(session)
         await release_legacy_journal(session)
-        await forget_answers(session)
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:

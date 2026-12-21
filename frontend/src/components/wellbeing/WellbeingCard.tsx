@@ -28,13 +28,13 @@ export default function WellbeingCard() {
   const send = async (yes: boolean | null) => {
     setBusy(true);
     try {
-      await api.wellbeing.answer(item, yes);
+      const { help } = await api.wellbeing.answer(item, yes);
       if (yes === null) {
         setItem(null);
         return;
       }
       const concern = concernOf(item, yes);
-      if (concern === 'help') navigate('/aide');
+      if (help || concern === 'help') navigate('/aide');
       else setAfter(concern === 'talk' ? 'talk' : 'thanks');
     } catch {
       setItem(null);

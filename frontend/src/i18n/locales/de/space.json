@@ -184,8 +184,8 @@
     "title": "Und dir, geht es dir gut?",
     "body": "Eine Frage, nur für dich. Du antwortest mit Ja oder Nein.",
     "later": "Später",
-    "private": "Deine Antwort wird nirgends gespeichert, und dein Partner oder deine Partnerin erfährt nichts davon.",
-    "thanks": "Danke. Deine Antwort wird nicht gespeichert. Hilfe finden oder die Fragen abstellen: Einstellungen, „Meine Begleitung“.",
+    "private": "Deine Antwort wird nirgends in der App angezeigt, und dein Partner oder deine Partnerin erfährt nichts davon.",
+    "thanks": "Danke. Deine Antwort wird nirgends in der App angezeigt. Hilfe finden oder die Fragen abstellen: Einstellungen, „Meine Begleitung“.",
     "open": "Frage ansehen",
     "yes": "Ja",
     "no": "Nein",
@@ -228,11 +228,15 @@
   },
   "followup": {
     "group": "Meine Begleitung",
-    "hint": "Eine Frage pro Woche zu deiner Beziehung, die du mit Ja oder Nein beantwortest. Deine Antworten werden nicht gespeichert: Niemand kann sie nachlesen, auch nicht mit deinem Handy.",
+    "hint": "Eine Frage pro Woche zu deiner Beziehung, die du mit Ja oder Nein beantwortest. Deine Antworten werden nie in der App angezeigt: Sie bleiben verschlüsselt auf dem HerDays-Server. Sind sie besorgniserregend, bietet HerDays nur dir Hilfe an.",
     "toggle": "Frag mich ab und zu",
     "on": "An",
     "off": "Aus",
-    "help": "Hilfe finden"
+    "help": "Hilfe finden",
+    "erase": "Meine Antworten löschen",
+    "erase_confirm": "Alle deine Antworten werden endgültig gelöscht. Bestätigen?",
+    "erase_final": "Löschen",
+    "erased": "Antworten gelöscht"
   },
   "app_step": {
     "eyebrow": "Letzter Schritt",

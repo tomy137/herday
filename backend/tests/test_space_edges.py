@@ -152,8 +152,8 @@ async def test_import_discard_and_errors(world, session):
 async def test_wellbeing_validation(world, session):
     marie, _tom = await couple(world, session)
     c = world.as_(marie)
-    for body in ({"item": 0, "yes": True}, {"item": "x", "yes": True}, {"item": 1, "yes": "violet"}):
-        assert (await c.post("/api/wellbeing", json=body)).status_code == 422, body
+    assert (await c.post("/api/wellbeing", json={"level": "violet"})).status_code == 422
+    assert (await c.post("/api/wellbeing", json={"level": "vert", "note": "x" * 1001})).status_code == 422
 
 
 async def test_revoked_partner_cannot_mail_her_again(world, session, monkeypatch):

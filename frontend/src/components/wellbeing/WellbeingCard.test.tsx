@@ -23,7 +23,7 @@ const click = async (name: string) => userEvent.click(await screen.findByRole('b
 describe('WellbeingCard', () => {
   let answer: MockInstance<typeof api.wellbeing.answer>;
   beforeEach(() => {
-    answer = vi.spyOn(api.wellbeing, 'answer').mockResolvedValue(undefined);
+    answer = vi.spyOn(api.wellbeing, 'answer').mockResolvedValue({ help: false });
   });
 
   it('shows nothing when not due', async () => {
@@ -63,6 +63,14 @@ describe('WellbeingCard', () => {
     await click('Voir la question');
     await click('Oui');
     expect(answer).toHaveBeenCalledWith(18, true);
+    expect(await screen.findByText('PAGE AIDE')).toBeTruthy();
+  });
+
+  it('opens the help page when her answers add up, even in the middle zone', async () => {
+    answer.mockResolvedValue({ help: true });
+    renderCard(9);
+    await click('Voir la question');
+    await click('Oui');
     expect(await screen.findByText('PAGE AIDE')).toBeTruthy();
   });
 

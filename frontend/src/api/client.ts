@@ -195,9 +195,11 @@ export const api = {
   },
   wellbeing: {
     due: () => request<{ due: boolean; item: number | null }>('/wellbeing/due'),
-    /** `yes: null` = « plus tard »: the same question comes back in a few days. */
+    /** `yes: null` = « plus tard »: the same question comes back in a few days.
+     *  `help`: her answers so far add up to an alert (they are never sent back). */
     answer: (item: number, yes: boolean | null) =>
-      request('/wellbeing', { method: 'POST', body: JSON.stringify({ item, yes }) }),
+      request<{ help: boolean }>('/wellbeing', { method: 'POST', body: JSON.stringify({ item, yes }) }),
+    erase: () => request('/wellbeing/history', { method: 'DELETE' }),
     prefs: () => request<{ enabled: boolean }>('/wellbeing/prefs'),
     setPrefs: (enabled: boolean) =>
       request<{ enabled: boolean }>('/wellbeing/prefs', { method: 'PUT', body: JSON.stringify({ enabled }) }),
