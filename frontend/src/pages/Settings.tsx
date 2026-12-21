@@ -10,6 +10,7 @@ import Header from '../components/layout/Header';
 import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
+import LevelExample from '../components/settings/LevelExample';
 import SpaceSettings from '../components/space/SpaceSettings';
 import InlineConfirm from '../components/ui/InlineConfirm';
 import FollowUpSettings from '../components/wellbeing/FollowUpSettings';
@@ -170,20 +171,18 @@ export default function Settings() {
         {/* Shared calendar (living iCal feed) */}
         <CalendarFeedSettings />
 
-        {/* Journal */}
-        <SettingsGroup title={t('groups.journal')}>
-          <SettingsRow label={t('journal_section.history')} onClick={() => navigate('/echoes')} />
-        </SettingsGroup>
-
         {/* Display — explanation level, theme, language */}
         <SettingsGroup title={t('groups.display')}>
-          <Choice
-            label={t('display.level')}
-            options={LEVELS}
-            value={user?.expertise_level}
-            onChange={(l) => updateProfile({ expertise_level: l })}
-            labelOf={(l) => tOnb(`step_partner.level.${l}.title`)}
-          />
+          <div>
+            <Choice
+              label={t('display.level')}
+              options={LEVELS}
+              value={user?.expertise_level}
+              onChange={(l) => updateProfile({ expertise_level: l })}
+              labelOf={(l) => tOnb(`step_partner.level.${l}.title`)}
+            />
+            {user?.expertise_level && <LevelExample level={user.expertise_level} />}
+          </div>
           <Choice
             label={t('display.theme')}
             options={THEMES}

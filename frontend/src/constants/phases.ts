@@ -7,7 +7,7 @@ import type { Phase } from '../lib/cycle-engine';
  * Dans une zone à deux phases, la phase principale (règles, ovulation) prend
  * la teinte pleine et sa voisine (pré-menstruelle, pré-ovulatoire) une version
  * éclaircie. Les zones regroupent les phases comme les périodes du flux ICS :
- * Nuit = Période A, Jour = Période B.
+ * Jour = Période A, Nuit = Période B.
  */
 export type Zone = 'nuit' | 'aube' | 'jour' | 'crepuscule';
 

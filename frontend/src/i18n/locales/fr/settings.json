@@ -15,7 +15,6 @@
   },
   "groups": {
     "her_data": "Données d'elle",
-    "journal": "Carnet",
     "display": "Affichage",
     "about": "À propos",
     "partner": "Partenaire"
@@ -30,11 +29,6 @@
     },
     "history": "Historique des cycles",
     "history_hint": "Durées, et correction des dates de règles"
-  },
-  "journal_section": {
-    "history": "Ouvrir le carnet",
-    "reset": "Remettre à zéro mon carnet",
-    "reset_confirm": "Toutes tes observations seront effacées. Action irréversible."
   },
   "about": {
     "philosophy": "Comment ça marche",
@@ -74,7 +68,7 @@
       "explicit": "Explicite"
     },
     "labels_hint": {
-      "discreet": "Libellés neutres (🌙 Période A / ☀️ Période B) — rien de sensible n'apparaît dans ton agenda.",
+      "discreet": "Libellés neutres : ton agenda affiche seulement « ☀️ Période A » et « 🌙 Période B ».",
       "explicit": "Libellés clairs (SPM & Règles / Fenêtre fertile) + rappel la veille."
     },
     "url_label": "Lien d'abonnement",
@@ -88,7 +82,15 @@
     "regenerate_confirm": "L'ancien lien cessera de fonctionner immédiatement. Il faudra se réabonner avec le nouveau lien.",
     "regenerate_confirm_btn": "Régénérer",
     "cancel": "Annuler",
-    "error": "Une erreur est survenue"
+    "error": "Une erreur est survenue",
+    "legend": {
+      "title": "À quoi correspond chaque période",
+      "a_name": "☀️ Période A",
+      "a_body": "Pré-ovulatoire, puis ovulation : la fenêtre fertile estimée, en milieu de cycle.",
+      "b_name": "🌙 Période B",
+      "b_body": "Pré-menstruelle (SPM), puis les règles : la fin d'un cycle et le début du suivant.",
+      "rest": "Entre les deux, rien n'est affiché : ce sont les phases post-menstruelle (juste après les règles) et post-ovulatoire (juste après l'ovulation)."
+    }
   },
   "partner": {
     "nickname": "Surnom",
@@ -102,6 +104,12 @@
       "clair": "Clair",
       "auto": "Auto"
     },
-    "level": "Niveau d'explication"
+    "level": "Niveau d'explication",
+    "level_example": "Exemple, sur l'écran « Aujourd'hui »",
+    "level_hint": {
+      "decouverte": "Le nom courant d'abord, avec une phrase d'explication.",
+      "bases": "Le nom courant d'abord, sans phrase d'explication.",
+      "expert": "Le terme médical d'abord, sans phrase d'explication."
+    }
   }
 }

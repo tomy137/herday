@@ -4,8 +4,8 @@
 Powers the partner's living calendar subscription. Two aggregated blocks are
 projected from the cycle engine and serialised as all-day VEVENTs:
 
-- **Period A** — pre-menstrual (PMS) + menstruation. Mood down, cramps, needs support.
-- **Period B** — pre-ovulatory + ovulation (the fertile window). Energy and mood high.
+- **Period A** (sun) — pre-ovulatory + ovulation (the fertile window). Energy and mood high.
+- **Period B** (moon) — pre-menstrual (PMS) + menstruation. Mood down, cramps, needs support.
 
 The output is deliberately minimal (all-day dates only, no VTIMEZONE, no RRULE),
 so we hand-roll the serialiser rather than pull an ical dependency in on top of
@@ -32,9 +32,9 @@ from app.services.cycle_engine import (
 
 # The two aggregated periods, each a set of engine sub-phases. They are
 # calendar-contiguous: pre_menstrual (end of cycle N) flows straight into
-# menstruation (start of N+1), so Period A is a single run across the boundary.
-GROUP_A = {Phase.PRE_MENSTRUAL.value, Phase.MENSTRUATION.value}   # PMS + period
-GROUP_B = {Phase.PRE_OVULATORY.value, Phase.OVULATION.value}      # fertile window
+# menstruation (start of N+1), so Period B is a single run across the boundary.
+GROUP_A = {Phase.PRE_OVULATORY.value, Phase.OVULATION.value}      # fertile window
+GROUP_B = {Phase.PRE_MENSTRUAL.value, Phase.MENSTRUATION.value}   # PMS + period
 
 PAST_DAYS = 35      # ~1 cycle back: keeps the currently-active block whole
 HORIZON_DAYS = 190  # ~6 cycles forward
@@ -48,54 +48,54 @@ DEFAULT_LOCALE = "fr"
 # sensitive surfaces in a calendar that may be synced with a work account.
 LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
     "fr": {
-        "A": {
+        "B": {
             "explicit": (
                 "SPM & Règles",
                 "Moral possiblement en baisse, douleurs possibles — besoin de douceur et de soutien.",
             ),
-            "discreet": ("🌙 Période A", ""),
+            "discreet": ("🌙 Période B", ""),
         },
-        "B": {
+        "A": {
             "explicit": (
                 "Fenêtre fertile (estimée)",
                 "Énergie et moral souvent plus hauts. Estimation d'après le calendrier, qui peut se "
                 "décaler de plusieurs jours : ne pas s'y fier comme contraception.",
             ),
-            "discreet": ("☀️ Période B", ""),
+            "discreet": ("☀️ Période A", ""),
         },
     },
     "en": {
-        "A": {
+        "B": {
             "explicit": (
                 "PMS & Period",
                 "Mood possibly low, cramps likely — she needs gentleness and support.",
             ),
-            "discreet": ("🌙 Period A", ""),
+            "discreet": ("🌙 Period B", ""),
         },
-        "B": {
+        "A": {
             "explicit": (
                 "Fertile window (estimated)",
                 "Energy and mood often higher. Calendar-based estimate that can be off by several "
                 "days: do not rely on it as contraception.",
             ),
-            "discreet": ("☀️ Period B", ""),
+            "discreet": ("☀️ Period A", ""),
         },
     },
     "de": {
-        "A": {
+        "B": {
             "explicit": (
                 "PMS & Periode",
                 "Stimmung evtl. gedrückt, Schmerzen möglich — sie braucht Sanftheit und Unterstützung.",
             ),
-            "discreet": ("🌙 Phase A", ""),
+            "discreet": ("🌙 Phase B", ""),
         },
-        "B": {
+        "A": {
             "explicit": (
                 "Fruchtbares Fenster (geschätzt)",
                 "Energie und Stimmung oft besser. Schätzung nach Kalender, die um mehrere Tage "
                 "abweichen kann: nicht als Verhütung verwenden.",
             ),
-            "discreet": ("☀️ Phase B", ""),
+            "discreet": ("☀️ Phase A", ""),
         },
     },
 }

@@ -15,7 +15,6 @@
   },
   "groups": {
     "her_data": "Her data",
-    "journal": "Notebook",
     "display": "Display",
     "about": "About",
     "partner": "Partner"
@@ -30,11 +29,6 @@
     },
     "history": "Cycle history",
     "history_hint": "Lengths, and correcting period dates"
-  },
-  "journal_section": {
-    "history": "Open the journal",
-    "reset": "Reset my notebook",
-    "reset_confirm": "All your observations will be erased. This action is irreversible."
   },
   "about": {
     "philosophy": "How it works",
@@ -74,7 +68,7 @@
       "explicit": "Explicit"
     },
     "labels_hint": {
-      "discreet": "Neutral labels (🌙 Period A / ☀️ Period B) — nothing sensitive shows in your calendar.",
+      "discreet": "Neutral labels: your calendar only shows “☀️ Period A” and “🌙 Period B”.",
       "explicit": "Clear labels (PMS & Period / Fertile window) + a reminder the day before."
     },
     "url_label": "Subscription link",
@@ -88,7 +82,15 @@
     "regenerate_confirm": "The old link will stop working immediately. You'll need to re-subscribe with the new link.",
     "regenerate_confirm_btn": "Regenerate",
     "cancel": "Cancel",
-    "error": "Something went wrong"
+    "error": "Something went wrong",
+    "legend": {
+      "title": "What each period stands for",
+      "a_name": "☀️ Period A",
+      "a_body": "Pre-ovulatory, then ovulation: the estimated fertile window, mid-cycle.",
+      "b_name": "🌙 Period B",
+      "b_body": "Pre-menstrual (PMS), then menstruation: the end of one cycle and the start of the next.",
+      "rest": "In between, nothing is shown: these are the post-menstrual phase (right after menstruation) and the post-ovulatory phase (right after ovulation)."
+    }
   },
   "partner": {
     "nickname": "Nickname",
@@ -102,6 +104,12 @@
       "clair": "Light",
       "auto": "Auto"
     },
-    "level": "Explanation level"
+    "level": "Explanation level",
+    "level_example": "Example, on the “Today” screen",
+    "level_hint": {
+      "decouverte": "Everyday name first, with a sentence of explanation.",
+      "bases": "Everyday name first, without the sentence of explanation.",
+      "expert": "Medical term first, without the sentence of explanation."
+    }
   }
 }

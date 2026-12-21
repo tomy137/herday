@@ -15,7 +15,6 @@
   },
   "groups": {
     "her_data": "Daten zu ihr",
-    "journal": "Notizbuch",
     "display": "Anzeige",
     "about": "Über",
     "partner": "Partnerin"
@@ -30,11 +29,6 @@
     },
     "history": "Zyklusverlauf",
     "history_hint": "Dauer und Korrektur der Periodendaten"
-  },
-  "journal_section": {
-    "history": "Tagebuch öffnen",
-    "reset": "Mein Notizbuch zurücksetzen",
-    "reset_confirm": "Alle deine Beobachtungen werden gelöscht. Unwiderrufliche Aktion."
   },
   "about": {
     "philosophy": "Wie es funktioniert",
@@ -74,7 +68,7 @@
       "explicit": "Explizit"
     },
     "labels_hint": {
-      "discreet": "Neutrale Bezeichnungen (🌙 Phase A / ☀️ Phase B) — nichts Sensibles erscheint in deinem Kalender.",
+      "discreet": "Neutrale Bezeichnungen: Dein Kalender zeigt nur „☀️ Phase A“ und „🌙 Phase B“.",
       "explicit": "Klare Bezeichnungen (PMS & Periode / Fruchtbares Fenster) + Erinnerung am Vortag."
     },
     "url_label": "Abonnement-Link",
@@ -88,7 +82,15 @@
     "regenerate_confirm": "Der alte Link funktioniert sofort nicht mehr. Du musst den neuen Link neu abonnieren.",
     "regenerate_confirm_btn": "Neu erzeugen",
     "cancel": "Abbrechen",
-    "error": "Ein Fehler ist aufgetreten"
+    "error": "Ein Fehler ist aufgetreten",
+    "legend": {
+      "title": "Wofür die beiden Phasen stehen",
+      "a_name": "☀️ Phase A",
+      "a_body": "Präovulatorisch, dann Eisprung: das geschätzte fruchtbare Fenster in der Zyklusmitte.",
+      "b_name": "🌙 Phase B",
+      "b_body": "Prämenstruell (PMS), dann die Periode: das Ende eines Zyklus und der Anfang des nächsten.",
+      "rest": "Dazwischen wird nichts angezeigt: Das sind die postmenstruelle Phase (direkt nach der Periode) und die postovulatorische Phase (direkt nach dem Eisprung)."
+    }
   },
   "partner": {
     "nickname": "Spitzname",
@@ -102,6 +104,12 @@
       "clair": "Hell",
       "auto": "Auto"
     },
-    "level": "Erklärungsniveau"
+    "level": "Erklärungsniveau",
+    "level_example": "Beispiel, auf dem Bildschirm „Heute“",
+    "level_hint": {
+      "decouverte": "Der geläufige Name zuerst, mit einem erklärenden Satz.",
+      "bases": "Der geläufige Name zuerst, ohne erklärenden Satz.",
+      "expert": "Der medizinische Begriff zuerst, ohne erklärenden Satz."
+    }
   }
 }

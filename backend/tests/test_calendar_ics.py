@@ -67,15 +67,15 @@ def test_blocks_are_ordered_and_disjoint():
         assert end < nxt_start
 
 
-def test_period_a_spans_cycle_boundary():
-    """Period A merges pre_menstrual (end of cycle N) with menstruation (N+1),
+def test_period_b_spans_cycle_boundary():
+    """Period B merges pre_menstrual (end of cycle N) with menstruation (N+1),
     so its longest run is clearly longer than a menstruation-only block."""
     blocks = compute_blocks(_confident_cycles(), [], TODAY)
-    longest_a = max(
-        (end - start).days + 1 for key, start, end in blocks if key == "A"
+    longest_b = max(
+        (end - start).days + 1 for key, start, end in blocks if key == "B"
     )
     # 6 PMS days + 5 menstruation days ≈ 11; well above the 5-day period alone.
-    assert longest_a >= 8
+    assert longest_b >= 8
 
 
 def test_window_covers_past_and_future():
@@ -128,10 +128,22 @@ def test_dtstamp_is_stable_within_a_day():
 def test_discreet_labels_hide_content():
     blocks = compute_blocks(_confident_cycles(), [], TODAY)
     ics = render_ics(_user(mode="discreet"), blocks, "https://herday.test", TODAY)
-    assert "Période A" in ics
-    assert "Période B" in ics
+    assert "☀️ Période A" in ics
+    assert "🌙 Période B" in ics
     assert "SPM" not in ics  # nothing explicit leaks
     assert "BEGIN:VALARM" not in ics  # no alarm would betray a discreet event
+
+
+def test_same_block_carries_the_same_meaning_in_both_modes():
+    """A = sun = fertile window; B = moon = PMS + period."""
+    blocks = [("A", TODAY, TODAY), ("B", TODAY + timedelta(days=9), TODAY + timedelta(days=12))]
+    for mode, first, second in (
+        ("discreet", "☀️ Période A", "🌙 Période B"),
+        ("explicit", "Fenêtre fertile (estimée)", "SPM & Règles"),
+    ):
+        ics = render_ics(_user(mode=mode), blocks, "https://herday.test", TODAY)
+        titles = [x.removeprefix("SUMMARY:") for x in ics.split("\r\n") if x.startswith("SUMMARY:")]
+        assert titles == [first, second]
 
 
 def test_explicit_labels_and_alarm():

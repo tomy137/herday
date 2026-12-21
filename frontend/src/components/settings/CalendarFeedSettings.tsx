@@ -55,6 +55,21 @@ export default function CalendarFeedSettings() {
       <div className="flex flex-col gap-3 px-[18px] py-4">
         <p className="text-[13.5px] leading-relaxed text-ink-soft">{isHer ? tSpace('her_view.calendar_body') : t('calendar_feed.body')}</p>
 
+        {/* Which steps of the cycle each block covers: the calendar itself stays silent
+            about it in discreet mode. */}
+        <div className="rounded-[14px] border border-warm-300 px-3.5 py-3 text-[13px] leading-snug text-ink-soft">
+          <div className="mb-1.5 font-medium text-ink">{t('calendar_feed.legend.title')}</div>
+          <dl className="flex flex-col gap-1.5">
+            {(['a', 'b'] as const).map((k) => (
+              <div key={k}>
+                <dt className="font-medium text-ink">{t(`calendar_feed.legend.${k}_name`)}</dt>
+                <dd>{t(`calendar_feed.legend.${k}_body`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-[12.5px] text-warm-500">{t('calendar_feed.legend.rest')}</p>
+        </div>
+
         {!enoughData && (
           <p className="text-[12.5px] leading-relaxed text-warm-500">
             {isHer ? tSpace('her_view.calendar_not_enough') : t('calendar_feed.not_enough_data')}

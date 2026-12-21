@@ -23,6 +23,7 @@ import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../contexts/AuthContext';
 import { usePartner } from '../lib/partner';
 import { MAX_PERIOD_DAYS, periodEndDate } from '../lib/cycles';
+import { capitalize, firstSentence } from '../lib/text';
 import { formatDate, parseDate, today, yesterday } from '../lib/date-utils';
 import { openDatePicker } from '../lib/date-input';
 
@@ -30,12 +31,6 @@ import { openDatePicker } from '../lib/date-input';
 const PERIOD_DUE_DAYS = 2;
 /** Ask for the last day from the eve of the presumed end, until this many days after it. */
 const END_PROMPT_DAYS = 4;
-
-const capitalize = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
-const firstSentence = (text: string) => {
-  const end = text.indexOf('. ');
-  return end === -1 ? text : text.slice(0, end + 1);
-};
 
 function DropIcon({ color, size = 14 }: { color: string; size?: number }) {
   return (
