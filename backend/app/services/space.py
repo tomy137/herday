@@ -41,6 +41,13 @@ from app.services.cycle_engine import MIN_CYCLE_LENGTH, recalculate_cycles
 ROLES = ("menstruating", "observer")
 
 
+def can_use_feed(user: User, space: Space) -> bool:
+    """Calendar export: always hers, the partner's only once she has turned it on."""
+    if user.id == space.owner_user_id or user.role == "menstruating":
+        return True
+    return space.consent_status == "granted" and space.partner_feed_allowed
+
+
 def is_locked(user: User, space: Space) -> bool:
     """A non-menstruating member without consent, past the grace period."""
     if user.role == "menstruating" or space.consent_status == "granted":
@@ -488,6 +495,10 @@ async def detach_observer(observer: User, session: AsyncSession) -> Space:
         # His shared observations stay with her; his personal notes go.
         entry.private_note = None
         session.add(entry)
+    left = await session.get(Space, observer.space_id)
+    if left is not None:
+        left.partner_feed_allowed = False  # her choice was about this partner
+        session.add(left)
     observer.space_id = fresh.id
     observer.calendar_feed_enabled = False
     observer.calendar_feed_token = None

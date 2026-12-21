@@ -220,6 +220,8 @@ export const api = {
         body: JSON.stringify({ labels_mode }),
       }),
     disable: () => request<CalendarSubscription>('/calendar/subscription', { method: 'DELETE' }),
+    setPartner: (allowed: boolean) =>
+      request<CalendarSubscription>('/calendar/partner', { method: 'PUT', body: JSON.stringify({ allowed }) }),
   },
   beta: {
     config: () => request<BetaConfig>('/beta/config'),
@@ -338,6 +340,10 @@ export interface CalendarSubscription {
   labels_mode: CalendarLabelsMode;
   feed_url: string | null;
   webcal_url: string | null;
+  /** False for a partner until she turns the export on. */
+  available: boolean;
+  /** Hers only: whether it is on for her partner. */
+  partner_allowed: boolean | null;
 }
 
 export interface User {

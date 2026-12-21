@@ -100,10 +100,8 @@
   "step_tools": {
     "eyebrow": "Letzter Schritt",
     "title": "Behalte es im Blick, ganz diskret.",
-    "agenda_title": "In deinem Kalender",
-    "agenda_body": "Abonniere deinen Kalender (Google, Apple, Outlook) in den Einstellungen: zwei neutrale Marker, „☀️ Phase A“ (rund um den Eisprung) und „🌙 Phase B“ (vor und während der Periode). Richtwerte zum Vorausplanen, plus/minus einige Tage.",
     "widget_title": "Das Widget",
     "widget_body": "Das Zifferblatt auf deinem Startbildschirm: lange drücken, „+“, dann HerDays.",
-    "later": "Das alles kannst du auch später in den Einstellungen machen."
+    "later": "Das kannst du auch später machen."
   }
 }

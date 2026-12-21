@@ -7,7 +7,7 @@
     "notebook_title": "Ton carnet",
     "notebook_body": "Tu notes quand tu remarques quelque chose. Au cycle suivant, l’app te rappelle ce qui a aidé.",
     "agenda_title": "Dans ton agenda",
-    "agenda_body": "Les périodes clés dans ton agenda, et un widget sur ton écran d’accueil."
+    "agenda_body": "Un widget sur ton écran d’accueil et, si elle l’active, les périodes clés dans ton agenda."
   },
   "ios": {
     "title": "iPhone",

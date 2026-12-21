@@ -100,10 +100,8 @@
   "step_tools": {
     "eyebrow": "Dernière étape",
     "title": "Garde un œil dessus, en toute discrétion.",
-    "agenda_title": "Dans ton agenda",
-    "agenda_body": "Abonne ton agenda (Google, Apple, Outlook) depuis les réglages : deux repères neutres, « ☀️ Période A » (autour de l'ovulation) et « 🌙 Période B » (avant et pendant les règles). Des repères pour anticiper, à quelques jours près.",
     "widget_title": "Le widget",
     "widget_body": "Le cadran sur ton écran d’accueil : appui long, « + », puis HerDays.",
-    "later": "Tu peux faire tout ça plus tard, dans les réglages."
+    "later": "Tu peux aussi le faire plus tard."
   }
 }

@@ -42,6 +42,8 @@ class Space(SQLModel, table=True):
     consent_status: str = Field(default="pending")
     consented_at: datetime | None = Field(default=None)
     grace_until: datetime | None = Field(default=None)
+    # Calendar export (iCal) for the partner: hidden from them until she turns it on.
+    partner_feed_allowed: bool = Field(default=False)
 
     # Pending invitation (one at a time).
     invite_email: str | None = Field(default=None)

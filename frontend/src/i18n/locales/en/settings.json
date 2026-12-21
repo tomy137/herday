@@ -107,7 +107,12 @@
       "rest_hormonal": "With hormonal contraception, nothing else is shown.",
       "rest_no_forecast": "With this contraception, only logged periods appear: nothing is predicted."
     },
-    "body_hormonal": "Add the period to your own calendar (Google, Apple…). The link updates by itself."
+    "body_hormonal": "Add the period to your own calendar (Google, Apple…). The link updates by itself.",
+    "partner": "Export for my partner",
+    "partner_on": "On",
+    "partner_off": "Off",
+    "partner_on_hint": "Your partner can add the periods of your cycle to their own calendar app. You can stop whenever you want.",
+    "partner_off_hint": "Your partner doesn't see this feature. Turn it on to let them add the periods of your cycle to their own calendar app."
   },
   "partner": {
     "nickname": "Nickname",

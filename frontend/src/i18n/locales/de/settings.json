@@ -107,7 +107,12 @@
       "rest_hormonal": "Bei hormoneller Verhütung wird sonst nichts angezeigt.",
       "rest_no_forecast": "Bei dieser Verhütung erscheinen nur eingetragene Perioden: Nichts wird vorhergesagt."
     },
-    "body_hormonal": "Füge die Periode deinem eigenen Kalender hinzu (Google, Apple…). Der Link aktualisiert sich von selbst."
+    "body_hormonal": "Füge die Periode deinem eigenen Kalender hinzu (Google, Apple…). Der Link aktualisiert sich von selbst.",
+    "partner": "Export für meinen Partner oder meine Partnerin",
+    "partner_on": "An",
+    "partner_off": "Aus",
+    "partner_on_hint": "Dein Partner oder deine Partnerin kann die Abschnitte deines Zyklus in den eigenen Kalender übernehmen. Du kannst das jederzeit beenden.",
+    "partner_off_hint": "Dein Partner oder deine Partnerin sieht diese Funktion nicht. Schalte sie ein, damit die Abschnitte deines Zyklus in den eigenen Kalender übernommen werden können."
   },
   "partner": {
     "nickname": "Spitzname",

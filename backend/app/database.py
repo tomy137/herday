@@ -32,6 +32,7 @@ _ADDED_COLUMNS: dict[str, list[tuple[str, str]]] = {
         ("space_id", "CHAR(32)"),
         ("role", "VARCHAR"),
     ],
+    "space": [("partner_feed_allowed", "BOOLEAN NOT NULL DEFAULT 0")],
     "event": [("space_id", "CHAR(32)")],
     "cycle": [
         ("space_id", "CHAR(32)"),

@@ -107,7 +107,12 @@
       "rest_hormonal": "Avec une contraception hormonale, rien d'autre n'est affiché.",
       "rest_no_forecast": "Avec cette contraception, seules les règles notées apparaissent : rien n'est prévu."
     },
-    "body_hormonal": "Ajoute les règles à ton agenda (Google, Apple…). Le lien se met à jour tout seul."
+    "body_hormonal": "Ajoute les règles à ton agenda (Google, Apple…). Le lien se met à jour tout seul.",
+    "partner": "Export pour mon ou ma partenaire",
+    "partner_on": "Activé",
+    "partner_off": "Désactivé",
+    "partner_on_hint": "Ton ou ta partenaire peut ajouter les périodes de ton cycle à son propre agenda. Tu peux arrêter quand tu veux.",
+    "partner_off_hint": "Ton ou ta partenaire ne voit pas cette fonction. Active-la pour lui permettre d'ajouter les périodes de ton cycle à son propre agenda."
   },
   "partner": {
     "nickname": "Surnom",

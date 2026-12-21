@@ -10,16 +10,16 @@ from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.config import settings
-from app.core.deps import get_active_user
+from app.core.deps import get_active_member, get_active_user
 from app.database import get_session
 from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.space import Space
 from app.models.user import User
-from app.schemas.calendar import CalendarLabelsUpdate, CalendarSubscription
+from app.schemas.calendar import CalendarLabelsUpdate, CalendarSubscription, PartnerFeedUpdate
 from app.schemas.user import HORMONAL_CONTRACEPTION, SCHEDULED_BLEEDING
 from app.services.calendar_ics import compute_blocks, render_ics
-from app.services.space import is_locked
+from app.services.space import Member, can_use_feed, is_locked
 
 router = APIRouter(prefix="/api/calendar", tags=["calendar"])
 
@@ -31,7 +31,14 @@ def _host(request: Request) -> str:
     return str(request.base_url).rstrip("/")
 
 
-def _subscription(user: User, request: Request) -> CalendarSubscription:
+async def _subscription(
+    user: User, request: Request, session: AsyncSession,
+) -> CalendarSubscription:
+    space = await session.get(Space, user.space_id) if user.space_id else None
+    if space is None or not can_use_feed(user, space):
+        return CalendarSubscription(
+            enabled=False, labels_mode=user.calendar_labels_mode, available=False,
+        )
     feed_url: str | None = None
     webcal_url: str | None = None
     if user.calendar_feed_enabled and user.calendar_feed_token:
@@ -44,7 +51,14 @@ def _subscription(user: User, request: Request) -> CalendarSubscription:
         labels_mode=user.calendar_labels_mode,
         feed_url=feed_url,
         webcal_url=webcal_url,
+        partner_allowed=space.partner_feed_allowed if user.id == space.owner_user_id else None,
     )
+
+
+async def _require_available(user: User, session: AsyncSession) -> None:
+    space = await session.get(Space, user.space_id) if user.space_id else None
+    if space is None or not can_use_feed(user, space):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "error.calendar_not_available")
 
 
 async def _persist(user: User, session: AsyncSession) -> None:
@@ -58,9 +72,10 @@ async def _persist(user: User, session: AsyncSession) -> None:
 async def get_subscription(
     request: Request,
     user: User = Depends(get_active_user),
+    session: AsyncSession = Depends(get_session),
 ):
     """Return the current state of the user's calendar feed."""
-    return _subscription(user, request)
+    return await _subscription(user, request, session)
 
 
 @router.post("/subscription/enable", response_model=CalendarSubscription)
@@ -70,11 +85,12 @@ async def enable_subscription(
     session: AsyncSession = Depends(get_session),
 ):
     """Enable the feed, minting a secret token on first use."""
+    await _require_available(user, session)
     if not user.calendar_feed_token:
         user.calendar_feed_token = secrets.token_urlsafe(32)
     user.calendar_feed_enabled = True
     await _persist(user, session)
-    return _subscription(user, request)
+    return await _subscription(user, request, session)
 
 
 @router.post("/subscription/rotate", response_model=CalendarSubscription)
@@ -84,10 +100,11 @@ async def rotate_subscription(
     session: AsyncSession = Depends(get_session),
 ):
     """Rotate the token — the previous URL stops working immediately (revocation)."""
+    await _require_available(user, session)
     user.calendar_feed_token = secrets.token_urlsafe(32)
     user.calendar_feed_enabled = True
     await _persist(user, session)
-    return _subscription(user, request)
+    return await _subscription(user, request, session)
 
 
 @router.patch("/subscription", response_model=CalendarSubscription)
@@ -100,7 +117,7 @@ async def update_subscription(
     """Update the label style (explicit / discreet)."""
     user.calendar_labels_mode = body.labels_mode
     await _persist(user, session)
-    return _subscription(user, request)
+    return await _subscription(user, request, session)
 
 
 @router.delete("/subscription", response_model=CalendarSubscription)
@@ -112,7 +129,23 @@ async def disable_subscription(
     """Disable the feed. The token is kept so re-enabling reuses the same URL."""
     user.calendar_feed_enabled = False
     await _persist(user, session)
-    return _subscription(user, request)
+    return await _subscription(user, request, session)
+
+
+@router.put("/partner", response_model=CalendarSubscription)
+async def set_partner_feed(
+    body: PartnerFeedUpdate,
+    request: Request,
+    member: Member = Depends(get_active_member),
+    session: AsyncSession = Depends(get_session),
+):
+    """Owner's switch: her partner sees and uses the export only while it is on."""
+    if not member.is_owner:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "error.owner_only")
+    member.space.partner_feed_allowed = body.allowed
+    session.add(member.space)
+    await session.commit()
+    return await _subscription(member.user, request, session)
 
 
 @router.get("/{token}.ics")
@@ -135,7 +168,7 @@ async def get_feed(
     # A locked observer (no consent after the grace period) gets an empty
     # calendar: the subscription stays valid, it just shows nothing.
     space = await session.get(Space, user.space_id) if user.space_id else None
-    if space is None or is_locked(user, space):
+    if space is None or is_locked(user, space) or not can_use_feed(user, space):
         cycles, events = [], []
     else:
         cycles_result = await session.exec(

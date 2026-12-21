@@ -51,7 +51,7 @@ async def user(session: AsyncSession) -> User:
     u = User(email=TEST_EMAIL, role="observer")
     u.space_id = u.id
     session.add(u)
-    session.add(Space(id=u.id, consent_status="granted"))
+    session.add(Space(id=u.id, consent_status="granted", partner_feed_allowed=True))
     await session.commit()
     await session.refresh(u)
     return u

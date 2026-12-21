@@ -492,10 +492,6 @@ export default function Onboarding() {
     >
       <div className="flex flex-col gap-3">
         <div className="rounded-[20px] bg-warm-100 px-4 py-4">
-          <div className="text-[15px] font-bold text-ink">{t('step_tools.agenda_title')}</div>
-          <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('step_tools.agenda_body')}</p>
-        </div>
-        <div className="rounded-[20px] bg-warm-100 px-4 py-4">
           <div className="text-[15px] font-bold text-ink">{t('step_tools.widget_title')}</div>
           <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('step_tools.widget_body')}</p>
         </div>

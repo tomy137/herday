@@ -7,6 +7,7 @@ import type { CalendarLabelsMode, CalendarSubscription } from '../../api/client'
 import { useToast } from '../ui/Toast';
 import { canForecastPeriod, isHormonal } from '../../lib/contraception';
 import SettingsGroup from './SettingsGroup';
+import SettingsRow from './SettingsRow';
 
 const LABEL_MODES: CalendarLabelsMode[] = ['discreet', 'explicit'];
 
@@ -53,8 +54,19 @@ export default function CalendarFeedSettings() {
     }
   };
 
+  // Hers to turn on first: until then her partner doesn't even see that it exists.
+  if (!isHer && !sub?.available) return null;
+
   return (
     <SettingsGroup title={t('calendar_feed.group')}>
+      {sub?.partner_allowed != null && (
+        <SettingsRow
+          label={t('calendar_feed.partner')}
+          hint={t(sub.partner_allowed ? 'calendar_feed.partner_on_hint' : 'calendar_feed.partner_off_hint')}
+          value={t(sub.partner_allowed ? 'calendar_feed.partner_on' : 'calendar_feed.partner_off')}
+          onClick={busy ? undefined : () => run(() => api.calendar.setPartner(!sub.partner_allowed))}
+        />
+      )}
       <div className="flex flex-col gap-3 px-[18px] py-4">
         <p className="text-[13.5px] leading-relaxed text-ink-soft">{hormonal ? t('calendar_feed.body_hormonal') : isHer ? tSpace('her_view.calendar_body') : t('calendar_feed.body')}</p>
 

@@ -86,11 +86,15 @@ async def test_locked_feed_is_empty(world, session):
     await c.post("/api/space/role", json={"role": "observer"})
     await _period(c, 40)
     await _period(c, 12)
+    space = await session.get(Space, tom.space_id)
+    space.consent_status, space.partner_feed_allowed = "granted", True
+    session.add(space)
+    await session.commit()
     feed = (await c.post("/api/calendar/subscription/enable")).json()["feed_url"]
     path = "/api/calendar/" + feed.rsplit("/api/calendar/", 1)[1]
     assert "BEGIN:VEVENT" in (await world.client.get(path)).text
 
-    space = await session.get(Space, tom.space_id)
+    space.consent_status = "pending"
     space.grace_until = utcnow_naive() - timedelta(minutes=1)
     session.add(space)
     await session.commit()
