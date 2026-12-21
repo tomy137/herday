@@ -302,18 +302,18 @@ export default function Journal() {
             {isHer ? tSpace('journal.private_hint_her') : tSpace('journal.private_hint_observer')}
           </div>
         </div>
-      </div>
-
-      <div
-        className="safe-bottom fixed bottom-0 left-0 right-0 flex flex-col gap-2 px-5 pt-3"
-        style={{ background: 'linear-gradient(to top, var(--color-warm-50) 75%, transparent)' }}
-      >
-        <div className="mx-auto flex w-full max-w-md items-start gap-2 text-[12px] leading-snug text-warm-500">
+        <div className="flex items-start gap-2 text-[12px] leading-snug text-warm-500">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
             <path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
           <span>{t('note.no_ai')}</span>
         </div>
+      </div>
+
+      <div
+        className="safe-bottom fixed bottom-0 left-0 right-0 flex flex-col px-5 pt-6"
+        style={{ background: 'linear-gradient(to top, var(--color-warm-50) 75%, transparent)' }}
+      >
         <button
           type="button"
           onClick={save}
