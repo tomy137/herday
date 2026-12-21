@@ -71,7 +71,7 @@
   "my_notes": "My notes",
   "history": {
     "title": "Cycle history",
-    "hint": "A cycle runs from the first day of a period to the day before the next one. Tap a cycle to log or correct the end of the period.",
+    "hint": "A cycle runs from the first day of a period to the day before the next one. Tap a cycle to correct the start or the end of the period.",
     "days_one": "{{count}} day",
     "days_other": "{{count}} days",
     "avg_cycle": "Average cycle",
@@ -93,6 +93,14 @@
       "cycle_gap": "Recent cycles differ by more than 14 days.",
       "period_length": "The period went over 8 days several times recently.",
       "advice": "It is often nothing serious, but it is worth mentioning to a doctor or midwife."
+    },
+    "edit": {
+      "title": "Correct this period",
+      "start": "First day",
+      "end": "Last day",
+      "end_presumed": "Empty: estimated as {{date}}.",
+      "saved": "Dates saved, predictions updated",
+      "effect": "Cycle lengths and predictions are recalculated from the first day."
     }
   }
 }

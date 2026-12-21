@@ -81,6 +81,7 @@
     "before_start": "Der letzte Tag kann nicht vor dem Beginn der Periode liegen.",
     "too_late_one": "Dieses Datum liegt zu weit nach dem Beginn der Periode (höchstens {{count}} Tag) oder im nächsten Zyklus.",
     "too_late_other": "Dieses Datum liegt zu weit nach dem Beginn der Periode (höchstens {{count}} Tage) oder im nächsten Zyklus.",
-    "future": "Das Datum darf nicht in der Zukunft liegen."
+    "future": "Das Datum darf nicht in der Zukunft liegen.",
+    "too_close": "Dieses Datum liegt zu nah an einem anderen Periodenbeginn (weniger als 18 Tage). Bitte prüfen."
   }
 }

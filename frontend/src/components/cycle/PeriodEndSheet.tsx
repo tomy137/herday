@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import type { Cycle } from '../../api/client';
 import { apiErrorDetail } from '../../lib/space';
-import { MAX_PERIOD_DAYS, periodEndDate } from '../../lib/cycles';
+import { MAX_PERIOD_DAYS, periodEndDate, periodErrorKey } from '../../lib/cycles';
 import { formatDate, parseDate, today } from '../../lib/date-utils';
 import { openDatePicker } from '../../lib/date-input';
 import BottomSheet from '../ui/BottomSheet';
@@ -45,12 +45,7 @@ export default function PeriodEndSheet({ period, onClose, onSaved }: Props) {
       onClose();
       await onSaved();
     } catch (err) {
-      const known: Record<string, string> = {
-        'error.period_end_before_start': 'before_start',
-        'error.period_end_too_late': 'too_late',
-        'error.date_in_future': 'future',
-      };
-      const key = known[apiErrorDetail(err) ?? ''];
+      const key = periodErrorKey(apiErrorDetail(err));
       setError(key ? t(`period_end.${key}`, { count: MAX_PERIOD_DAYS }) : t('error'));
     } finally {
       setSaving(false);

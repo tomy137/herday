@@ -132,6 +132,9 @@ export const api = {
   },
   cycles: {
     list: () => request<Cycle[]>('/cycles'),
+    /** First and last day of a period, in one go; null end = presumed. */
+    updatePeriod: (startDate: string, data: { start_date: string; end_date: string | null }) =>
+      request<Cycle[]>(`/cycles/${startDate}`, { method: 'PUT', body: JSON.stringify(data) }),
     /** Last day (included) of the period begun on `start`; null = presumed again. */
     setPeriodEnd: (start: string, end: string | null) =>
       request<Cycle[]>(`/cycles/${start}/period-end`, { method: 'PUT', body: JSON.stringify({ end_date: end }) }),

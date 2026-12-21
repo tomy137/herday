@@ -121,3 +121,47 @@ async def test_member_since(world, session):
     marie, tom = await _couple(world, session)
     members = (await world.as_(marie).get("/api/space")).json()["members"]
     assert {m["since"] for m in members} == {tom.created_at.date().isoformat()}
+
+
+async def move(c, start_ago: int, new_ago: int, end_ago: int | None = None):
+    body = {"start_date": day(new_ago), "end_date": None if end_ago is None else day(end_ago)}
+    return await c.put(f"/api/cycles/{day(start_ago)}", json=body)
+
+
+async def test_correct_a_past_start(world, session):
+    marie, tom = await _couple(world, session)
+    c = world.as_(marie)
+    for d in (90, 60, 30):
+        await period(c, d)
+    await end(c, 60, 56)
+
+    # Either partner, both days at once: the cycles around follow.
+    r = await move(world.as_(tom), 60, 62, 57)
+    assert r.status_code == 200
+    cycles = [x for x in r.json() if x["end_date"]]
+    assert [(x["start_date"], x["cycle_length"]) for x in cycles] == [(day(62), 32), (day(90), 28)]
+    assert (cycles[0]["period_duration"], cycles[0]["period_known"]) == (6, True)
+    ends = (await session.exec(select(Event).where(Event.event_type == "period_ended"))).all()
+    assert len(ends) == 1
+
+    # No last day given: back to presumed.
+    cycles = (await move(c, 62, 61)).json()
+    assert next(x for x in cycles if x["start_date"] == day(61))["period_known"] is False
+
+
+async def test_correct_a_start_errors(world, session):
+    marie, _ = await _couple(world, session)
+    c = world.as_(marie)
+    await period(c, 60)
+    await period(c, 30)
+    for args, code, detail in (
+        ((30, 45), 409, "error.period_too_close"),
+        ((30, -3), 422, "error.date_in_future"),
+        ((30, 28, 29), 422, "error.period_end_before_start"),
+        ((30, 28, 10), 422, "error.period_end_too_late"),
+        ((29, 28), 404, "error.cycle_not_found"),
+    ):
+        r = await move(c, *args)
+        assert (r.status_code, r.json()["detail"]) == (code, detail)
+    starts = [e["event_date"] for e in (await c.get("/api/events")).json()["items"]]
+    assert sorted(starts) == [day(60), day(30)]  # nothing changed

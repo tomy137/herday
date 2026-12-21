@@ -29,3 +29,10 @@ class PeriodEndUpdate(BaseModel):
     """Last day of the period (included); null goes back to the presumed length."""
 
     end_date: date | None
+
+
+class PeriodUpdate(BaseModel):
+    """First and last day of a period; no last day = presumed."""
+
+    start_date: date
+    end_date: date | None = None

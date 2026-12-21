@@ -81,6 +81,7 @@
     "before_start": "The last day can't be before the period started.",
     "too_late_one": "This date is too far from the start of the period ({{count}} day at most), or falls in the next cycle.",
     "too_late_other": "This date is too far from the start of the period ({{count}} days at most), or falls in the next cycle.",
-    "future": "The date can't be in the future."
+    "future": "The date can't be in the future.",
+    "too_close": "This date is too close to another period start (less than 18 days). Please check it."
   }
 }

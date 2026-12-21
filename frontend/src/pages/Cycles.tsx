@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import type { Cycle } from '../api/client';
 import Header from '../components/layout/Header';
-import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
+import PeriodSheet from '../components/cycle/PeriodSheet';
 import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
 import { currentCycle, cycleStats, healthNotes, pastCycles } from '../lib/cycles';
 import type { Stat } from '../lib/cycles';
@@ -126,7 +126,7 @@ export default function Cycles() {
           </>
         )}
       </div>
-      <PeriodEndSheet period={editing} onClose={() => setEditing(null)} onSaved={load} />
+      <PeriodSheet period={editing} onClose={() => setEditing(null)} onSaved={load} />
     </div>
   );
 }

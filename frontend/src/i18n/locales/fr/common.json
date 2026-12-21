@@ -81,6 +81,7 @@
     "before_start": "Le dernier jour ne peut pas être avant le début des règles.",
     "too_late_one": "Cette date est trop loin du début des règles ({{count}} jour au maximum), ou tombe dans le cycle suivant.",
     "too_late_other": "Cette date est trop loin du début des règles ({{count}} jours au maximum), ou tombe dans le cycle suivant.",
-    "future": "La date ne peut pas être dans le futur."
+    "future": "La date ne peut pas être dans le futur.",
+    "too_close": "Cette date est trop proche d'un autre début de règles (moins de 18 jours). Vérifie la date."
   }
 }

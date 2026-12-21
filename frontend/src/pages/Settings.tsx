@@ -2,8 +2,8 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { api, ApiError } from '../api/client';
-import type { Contraception, Cycle, Event, Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
+import { api } from '../api/client';
+import type { Contraception, Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../components/ui/Toast';
 import Header from '../components/layout/Header';
@@ -13,12 +13,6 @@ import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
 import SpaceSettings from '../components/space/SpaceSettings';
 import InlineConfirm from '../components/ui/InlineConfirm';
 import FollowUpSettings from '../components/wellbeing/FollowUpSettings';
-import BottomSheet from '../components/ui/BottomSheet';
-import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
-import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
-import { currentCycle, periodEndDate } from '../lib/cycles';
-import { formatDate, parseDate, today } from '../lib/date-utils';
-import { openDatePicker } from '../lib/date-input';
 import { APP_VERSION } from '../constants/version';
 import { useThemePref } from '../lib/theme';
 import type { ThemePref } from '../lib/theme';
@@ -72,27 +66,10 @@ export default function Settings() {
   const { showToast } = useToast();
   const [themePref, setThemePref] = useThemePref();
 
-  const [events, setEvents] = useState<Event[]>([]);
-  const [cycles, setCycles] = useState<Cycle[]>([]);
-  const [editingEnd, setEditingEnd] = useState<PeriodRef | null>(null);
   const [nickname, setNickname] = useState(user?.partner_nickname ?? '');
   const [showData, setShowData] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [periodSheet, setPeriodSheet] = useState(false);
-  const [periodDate, setPeriodDate] = useState('');
-  const [periodError, setPeriodError] = useState<string | null>(null);
-  const [savingPeriod, setSavingPeriod] = useState(false);
-
-  const loadEvents = () =>
-    Promise.all([
-      api.events.list(0, 100).then((d) => setEvents(d.items)).catch(() => {}),
-      api.cycles.list().then(setCycles).catch(() => {}),
-    ]);
-
-  useEffect(() => {
-    void loadEvents();
-  }, []);
 
   // « Inviter » from the grace banner lands on /settings#space.
   useEffect(() => {
@@ -129,46 +106,6 @@ export default function Settings() {
     } catch {
       showToast(tCommon('error'), 'error');
       setDeleting(false);
-    }
-  };
-
-  const lastPeriodEvent = events
-    .filter((e) => e.event_type === 'period_started')
-    .sort((a, b) => b.event_date.localeCompare(a.event_date))[0];
-  const lastPeriod = lastPeriodEvent?.event_date;
-  const longDate = (iso: string) =>
-    parseDate(iso).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
-  const lastPeriodLabel = lastPeriod ? longDate(lastPeriod) : '—';
-  const cycle = currentCycle(cycles);
-
-  const openPeriodSheet = () => {
-    setPeriodDate(lastPeriod ?? formatDate(today()));
-    setPeriodError(null);
-    setPeriodSheet(true);
-  };
-
-  // Correct the last period start. Without any recorded start yet, declare one.
-  const savePeriod = async () => {
-    if (!periodDate) return;
-    setSavingPeriod(true);
-    setPeriodError(null);
-    try {
-      if (lastPeriodEvent) {
-        if (periodDate !== lastPeriodEvent.event_date) {
-          await api.events.update(lastPeriodEvent.id, { event_date: periodDate });
-        }
-      } else {
-        await api.events.create({ event_type: 'period_started', event_date: periodDate, confidence: 1.0 });
-      }
-      await loadEvents();
-      setPeriodSheet(false);
-      showToast(t('her_data.last_period_saved'));
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 409) setPeriodError(t('her_data.last_period_too_close'));
-      else if (err instanceof ApiError && err.status === 422) setPeriodError(t('her_data.last_period_future'));
-      else setPeriodError(tCommon('error'));
-    } finally {
-      setSavingPeriod(false);
     }
   };
 
@@ -217,20 +154,6 @@ export default function Settings() {
 
         {/* Her cycle */}
         <SettingsGroup title={isHer ? tSpace('settings_her.her_data') : t('groups.her_data')}>
-          <SettingsRow
-            label={t('her_data.last_period')}
-            value={lastPeriodLabel}
-            hint={t('her_data.last_period_hint')}
-            onClick={openPeriodSheet}
-          />
-          {cycle?.period_duration && (
-            <SettingsRow
-              label={t('her_data.period_end')}
-              value={longDate(periodEndDate(cycle.start_date, cycle.period_duration))}
-              hint={cycle.period_known ? t('her_data.last_period_hint') : t('her_data.period_end_presumed')}
-              onClick={() => setEditingEnd(cycle)}
-            />
-          )}
           <SettingsRow label={t('her_data.history')} hint={t('her_data.history_hint')} onClick={() => navigate('/cycles')} />
           <Choice
             label={t('her_data.contraception')}
@@ -301,32 +224,6 @@ export default function Settings() {
             />
           )}
         </SettingsGroup>
-
-        <PeriodEndSheet period={editingEnd} onClose={() => setEditingEnd(null)} onSaved={async () => { await loadEvents(); }} />
-
-        <BottomSheet open={periodSheet} onClose={() => setPeriodSheet(false)} title={t('her_data.last_period_edit')}>
-          <div className="flex flex-col gap-3 pb-4">
-            <p className="text-[13.5px] leading-relaxed text-ink-soft">{t('her_data.last_period_edit_body')}</p>
-            <input
-              type="date"
-              aria-label={t('her_data.last_period')}
-              value={periodDate}
-              max={formatDate(today())}
-              onChange={(e) => setPeriodDate(e.target.value)}
-              onClick={openDatePicker}
-              className="rounded-[10px] border-[0.5px] border-warm-300 bg-warm-50 px-3.5 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink"
-            />
-            {periodError && <p role="alert" className="text-[13px] text-danger">{periodError}</p>}
-            <button
-              type="button"
-              onClick={savePeriod}
-              disabled={savingPeriod || !periodDate}
-              className="rounded-[10px] bg-ink px-5 py-3 text-[14px] font-medium text-warm-50 disabled:opacity-50"
-            >
-              {tCommon('actions.confirm')}
-            </button>
-          </div>
-        </BottomSheet>
 
         <button
           type="button"

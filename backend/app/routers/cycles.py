@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Cycle routes: deduced cycles (history), and the last day of a period."""
+"""Cycle routes: deduced cycles (history), and the days of a period."""
 
 from datetime import date, timedelta
 
@@ -12,8 +12,12 @@ from app.database import get_session
 from app.models.cycle import Cycle
 from app.models.event import Event
 from app.models.user import User
-from app.schemas.cycle import CycleResponse, PeriodEndUpdate
-from app.services.cycle_engine import MAX_PERIOD_DURATION, recalculate_cycles
+from app.schemas.cycle import CycleResponse, PeriodEndUpdate, PeriodUpdate
+from app.services.cycle_engine import (
+    MAX_PERIOD_DURATION,
+    MIN_CYCLE_LENGTH,
+    recalculate_cycles,
+)
 
 router = APIRouter(prefix="/api/cycles", tags=["cycles"])
 
@@ -62,16 +66,11 @@ def _unprocessable(detail: str) -> HTTPException:
     return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=detail)
 
 
-@router.put("/{start_date}/period-end", response_model=list[CycleResponse])
-async def set_period_end(
-    start_date: date,
-    body: PeriodEndUpdate,
-    user: User = Depends(get_active_user),
-    session: AsyncSession = Depends(get_session),
-):
-    """Enter, correct or clear the last day of the period that began on ``start_date``.
-
-    Keyed by date because cycles are rebuilt (new ids) at every change.
+async def _save_period(
+    current_start: date, new_start: date, end: date | None, user: User, session: AsyncSession
+) -> list[CycleResponse]:
+    """Set the first and last day (None = presumed) of the period that began on
+    ``current_start``. Keyed by date because cycles are rebuilt (new ids) at every change.
     """
     events = (
         await session.exec(
@@ -79,29 +78,42 @@ async def set_period_end(
             .where(
                 Event.space_id == user.space_id,
                 Event.event_type.in_(("period_started", "period_ended")),  # type: ignore[attr-defined]
-                Event.event_date >= start_date,
             )
             .order_by(Event.event_date),  # type: ignore[arg-type]
         )
     ).all()
-    starts = [e.event_date for e in events if e.event_type == "period_started"]
-    if start_date not in starts:
+    starts = [e for e in events if e.event_type == "period_started"]
+    moved = [e for e in starts if e.event_date == current_start]
+    if not moved:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="error.cycle_not_found")
-    next_start = next((d for d in starts if d > start_date), None)
+    others = [e.event_date for e in starts if e.event_date != current_start]
 
-    end = body.end_date
+    # One day of slack for time zones (the client sends its local date).
+    limit = date.today() + timedelta(days=1)
+    if new_start > limit or (end is not None and end > limit):
+        raise _unprocessable("error.date_in_future")
+    if new_start != current_start and any(
+        abs((d - new_start).days) < MIN_CYCLE_LENGTH for d in others
+    ):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="error.period_too_close")
     if end is not None:
-        # One day of slack for time zones (the client sends its local date).
-        if end > date.today() + timedelta(days=1):
-            raise _unprocessable("error.date_in_future")
-        if end < start_date:
+        next_start = next((d for d in others if d > new_start), None)
+        if end < new_start:
             raise _unprocessable("error.period_end_before_start")
-        if (end - start_date).days + 1 > MAX_PERIOD_DURATION or (next_start and end >= next_start):
+        if (end - new_start).days + 1 > MAX_PERIOD_DURATION or (next_start and end >= next_start):
             raise _unprocessable("error.period_end_too_late")
 
+    old_next = next((d for d in others if d > current_start), None)
     for event in events:
-        if event.event_type == "period_ended" and (next_start is None or event.event_date < next_start):
+        if (
+            event.event_type == "period_ended"
+            and event.event_date >= current_start
+            and (old_next is None or event.event_date < old_next)
+        ):
             await session.delete(event)
+    for event in moved:
+        event.event_date = new_start
+        session.add(event)
     if end is not None:
         session.add(Event(
             user_id=user.id, space_id=user.space_id, event_type="period_ended", event_date=end,
@@ -110,3 +122,25 @@ async def set_period_end(
     cycles = await recalculate_cycles(user.space_id, session, user.id)
     await session.commit()
     return _to_responses(cycles)
+
+
+@router.put("/{start_date}", response_model=list[CycleResponse])
+async def update_period(
+    start_date: date,
+    body: PeriodUpdate,
+    user: User = Depends(get_active_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Correct the first and last day of a past or current period, in one go."""
+    return await _save_period(start_date, body.start_date, body.end_date, user, session)
+
+
+@router.put("/{start_date}/period-end", response_model=list[CycleResponse])
+async def set_period_end(
+    start_date: date,
+    body: PeriodEndUpdate,
+    user: User = Depends(get_active_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Enter, correct or clear the last day of the period that began on ``start_date``."""
+    return await _save_period(start_date, start_date, body.end_date, user, session)

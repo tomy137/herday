@@ -67,3 +67,14 @@ export function healthNotes(cycles: Cycle[]): HealthNote[] {
   if (periods.filter((n) => n > 8).length >= 2) notes.push('period_length');
   return notes;
 }
+
+/** Key under common:period_end for the server's refusal of a period's dates. */
+export function periodErrorKey(detail: string | null): string | null {
+  const known: Record<string, string> = {
+    'error.period_end_before_start': 'before_start',
+    'error.period_end_too_late': 'too_late',
+    'error.date_in_future': 'future',
+    'error.period_too_close': 'too_close',
+  };
+  return known[detail ?? ''] ?? null;
+}

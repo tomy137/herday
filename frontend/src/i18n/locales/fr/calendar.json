@@ -71,7 +71,7 @@
   "my_notes": "Mes notes",
   "history": {
     "title": "Historique des cycles",
-    "hint": "La durée d'un cycle va du premier jour des règles à la veille des suivantes. Touche un cycle pour noter ou corriger la fin des règles.",
+    "hint": "La durée d'un cycle va du premier jour des règles à la veille des suivantes. Touche un cycle pour corriger le début ou la fin des règles.",
     "days_one": "{{count}} jour",
     "days_other": "{{count}} jours",
     "avg_cycle": "Cycle moyen",
@@ -93,6 +93,14 @@
       "cycle_gap": "Les cycles récents ont plus de 14 jours d'écart entre eux.",
       "period_length": "Les règles ont dépassé 8 jours plusieurs fois récemment.",
       "advice": "C'est souvent sans gravité, mais ça vaut la peine d'en parler à un ou une médecin ou à une sage-femme."
+    },
+    "edit": {
+      "title": "Corriger ces règles",
+      "start": "Premier jour",
+      "end": "Dernier jour",
+      "end_presumed": "Vide : estimé au {{date}}.",
+      "saved": "Dates enregistrées, prévisions recalculées",
+      "effect": "La durée des cycles et les prévisions sont recalculées à partir du premier jour."
     }
   }
 }
