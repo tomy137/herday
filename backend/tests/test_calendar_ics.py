@@ -67,6 +67,13 @@ def test_blocks_are_ordered_and_disjoint():
         assert end < nxt_start
 
 
+def test_hormonal_contraception_shows_bleeding_days_only():
+    """Neither ovulation nor PMS days can be read off a calendar then."""
+    blocks = compute_blocks(_confident_cycles(), [], TODAY, hormonal=True)
+    assert {key for key, _, _ in blocks} == {"B"}
+    assert all((end - start).days + 1 <= 5 for _, start, end in blocks)
+
+
 def test_period_b_spans_cycle_boundary():
     """Period B merges pre_menstrual (end of cycle N) with menstruation (N+1),
     so its longest run is clearly longer than a menstruation-only block."""
@@ -135,11 +142,11 @@ def test_discreet_labels_hide_content():
 
 
 def test_same_block_carries_the_same_meaning_in_both_modes():
-    """A = sun = fertile window; B = moon = PMS + period."""
+    """A = sun = around ovulation; B = moon = PMS + period."""
     blocks = [("A", TODAY, TODAY), ("B", TODAY + timedelta(days=9), TODAY + timedelta(days=12))]
     for mode, first, second in (
         ("discreet", "☀️ Période A", "🌙 Période B"),
-        ("explicit", "Fenêtre fertile (estimée)", "SPM & Règles"),
+        ("explicit", "Autour de l'ovulation (estimée)", "SPM & Règles"),
     ):
         ics = render_ics(_user(mode=mode), blocks, "https://herday.test", TODAY)
         titles = [x.removeprefix("SUMMARY:") for x in ics.split("\r\n") if x.startswith("SUMMARY:")]
@@ -150,7 +157,7 @@ def test_explicit_labels_and_alarm():
     blocks = compute_blocks(_confident_cycles(), [], TODAY)
     ics = render_ics(_user(mode="explicit"), blocks, "https://herday.test", TODAY)
     assert "SPM & Règles" in ics
-    assert "Fenêtre fertile (estimée)" in ics
+    assert "Autour de l'ovulation (estimée)" in ics
     assert "contraception" in ics.replace("\r\n ", "")
     assert "BEGIN:VALARM" in ics
     assert "TRIGGER:-P1D" in ics

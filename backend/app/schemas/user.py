@@ -9,7 +9,12 @@ from pydantic import BaseModel, field_validator
 TRANSPARENCY_STATUSES = {"not_yet", "told_soon", "told_already"}
 PRONOUNS = {"elle", "il", "iel"}
 EXPERTISE_LEVELS = {"decouverte", "bases", "expert"}
-CONTRACEPTION_VALUES = {"non", "oui", "inconnu"}
+# Hormonal methods: phases and ovulation can't be estimated from the calendar.
+# "oui" is the former answer, without the method.
+HORMONAL_CONTRACEPTION = {
+    "oui", "pilule_combinee", "pilule_progestative", "sterilet_hormonal", "implant",
+}
+CONTRACEPTION_VALUES = HORMONAL_CONTRACEPTION | {"non", "inconnu"}
 NICKNAME_MAX_LENGTH = 40
 
 

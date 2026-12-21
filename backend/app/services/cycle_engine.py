@@ -5,10 +5,11 @@ Cycle inference engine -- the core of HerDay.
 This module deduces menstrual cycles from user-reported events, calculates
 the current phase, and provides calendar projections.
 
-The algorithm uses the **Ogino method** (calendar-based) as its foundation:
-- The luteal phase is assumed to be a fixed 14 days.
-- Ovulation is estimated at cycle_length - 14.
-- Phase boundaries are derived from that anchor.
+Phases are landmarks counted back from the next period (calendar method):
+- The central landmark is cycle_length - 14, a convention: studies put the
+  luteal phase at 12 to 14 days on average, and it varies for a same woman.
+- So ovulation itself is never given as a day, only as a range of possible days
+  (see ``_ovulation_range``), and the next period as a range too.
 
 See also: docs/CYCLE_ENGINE.md
 """
@@ -18,6 +19,7 @@ import json
 import uuid
 from datetime import date, timedelta
 from enum import Enum
+from math import sqrt
 
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
@@ -33,11 +35,22 @@ from app.services.journal import shared_by_partner
 
 DEFAULT_CYCLE_LENGTH = 28
 DEFAULT_PERIOD_DURATION = 5
-LUTEAL_PHASE_LENGTH = 14  # Ogino method constant
+LUTEAL_PHASE_LENGTH = 14  # Landmark (convention): 12 to 14 days on average in studies
 MIN_CYCLE_LENGTH = 18     # Biological minimum for cycle length
 MAX_PERIOD_DURATION = 14  # Beyond, a "period" is almost certainly a wrong date
 MAX_CYCLE_LENGTH = 45     # Above this, a "cycle" is almost certainly a missed log
 RECENT_CYCLES = 6         # Predictions average these last cycles, not the whole history
+
+# Ovulation is possible from 16 to 9 days before the last day of the cycle: 8 days,
+# the width needed to be right 9 times out of 10 (Johnson 2018).
+_OVULATION_EARLIEST = 16
+_OVULATION_LATEST = 9
+
+# Cycle lengths of a same woman typically spread by about 4 days (Li 2023). That
+# value weighs as much as 3 cycles, then her own spread takes over.
+_TYPICAL_SPREAD = 4
+_TYPICAL_SPREAD_WEIGHT = 3
+IRREGULAR_SPREAD = 5      # From this spread on, confidence is lowered
 
 
 # ---------------------------------------------------------------------------
@@ -61,7 +74,7 @@ class Phase(str, Enum):
     MENSTRUATION = "menstruation"
     POST_MENSTRUAL = "post_menstrual"      # flat low energy, recovery
     PRE_OVULATORY = "pre_ovulatory"        # estrogen rising, energy ascending
-    OVULATION = "ovulation"                # fertile window
+    OVULATION = "ovulation"                # around the ovulation landmark
     POST_OVULATORY = "post_ovulatory"      # stable high, productive
     PRE_MENSTRUAL = "pre_menstrual"        # PMS window
 
@@ -179,7 +192,7 @@ async def recalculate_cycles(
                     # Create an inferred "user_provided" cycle
                     inferred = Cycle(
                         user_id=author_id,
-                space_id=space_id,
+                        space_id=space_id,
                         start_date=event.event_date,
                         cycle_length=length,
                         source="inferred",
@@ -279,6 +292,20 @@ def _average_period_duration(cycles: list[Cycle]) -> int:
     return round(sum(recent) / len(recent))
 
 
+def _plausible(c: Cycle) -> bool:
+    return c.cycle_length is not None and MIN_CYCLE_LENGTH <= c.cycle_length <= MAX_CYCLE_LENGTH
+
+
+def _measured_lengths(cycles: list[Cycle]) -> list[int]:
+    """Plausible lengths of the cycles whose two starts were logged, oldest first."""
+    return [
+        c.cycle_length
+        for c, following in zip(cycles, cycles[1:])
+        if _plausible(c) and c.end_date is not None
+        and c.source == "confirmed" and following.source == "confirmed"
+    ]
+
+
 def _average_cycle_length(cycles: list[Cycle]) -> int:
     """Average of the last ``RECENT_CYCLES`` measured cycle lengths.
 
@@ -293,20 +320,30 @@ def _average_cycle_length(cycles: list[Cycle]) -> int:
     Only lengths within [MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH] count: a span far
     above almost always means a missed log, not a real long cycle.
     """
-    def plausible(c: Cycle) -> bool:
-        return c.cycle_length is not None and MIN_CYCLE_LENGTH <= c.cycle_length <= MAX_CYCLE_LENGTH
-
-    measured = [
-        c.cycle_length
-        for c, following in zip(cycles, cycles[1:])
-        if plausible(c) and c.end_date is not None
-        and c.source == "confirmed" and following.source == "confirmed"
-    ]
-    declared = [c.cycle_length for c in cycles if plausible(c) and c.end_date is None]
-    lengths = (declared + measured)[-RECENT_CYCLES:] or [c.cycle_length for c in cycles if plausible(c)]
+    declared = [c.cycle_length for c in cycles if _plausible(c) and c.end_date is None]
+    lengths = (
+        (declared + _measured_lengths(cycles))[-RECENT_CYCLES:]
+        or [c.cycle_length for c in cycles if _plausible(c)]
+    )
     if not lengths:
         return DEFAULT_CYCLE_LENGTH
     return round(sum(lengths) / len(lengths))
+
+
+def _cycle_spread(cycles: list[Cycle]) -> int:
+    """Usual gap, in days, between a predicted period and the real one.
+
+    Standard deviation of her last measured cycles, blended with the typical
+    spread so that two similar cycles don't pass for perfect regularity.
+    """
+    lengths = _measured_lengths(cycles)[-RECENT_CYCLES:]
+    total = _TYPICAL_SPREAD_WEIGHT * _TYPICAL_SPREAD**2
+    weight = _TYPICAL_SPREAD_WEIGHT
+    if len(lengths) >= 2:
+        mean = sum(lengths) / len(lengths)
+        total += sum((length - mean) ** 2 for length in lengths)
+        weight += len(lengths) - 1
+    return round(sqrt(total / weight))
 
 
 # ---------------------------------------------------------------------------
@@ -347,14 +384,31 @@ def get_system_state(cycles: list[Cycle]) -> SystemState:
 # Phase calculation
 # ---------------------------------------------------------------------------
 
-# Confidence scores per system state
+# Confidence in the next period date, per system state. Never full: a calendar
+# estimate can always be off by several days.
 _STATE_CONFIDENCE: dict[SystemState, float] = {
     SystemState.UNKNOWN: 0.0,
     SystemState.ESTIMATING: 0.2,
-    SystemState.PARTIAL: 0.4,
-    SystemState.LEARNING: 0.7,
-    SystemState.CONFIDENT: 0.9,
+    SystemState.PARTIAL: 0.3,
+    SystemState.LEARNING: 0.5,
+    SystemState.CONFIDENT: 0.75,
 }
+_IRREGULAR_CONFIDENCE = 0.5  # Ceiling when her cycles vary a lot
+
+
+def _confidence(state: SystemState, spread: int) -> float:
+    confidence = _STATE_CONFIDENCE[state]
+    return min(confidence, _IRREGULAR_CONFIDENCE) if spread >= IRREGULAR_SPREAD else confidence
+
+
+def _ovulation_range(cycle_length: int, period_duration: int, spread: int = 0) -> tuple[int, int]:
+    """First and last day-in-cycle where ovulation is possible (J12 to J19 for 28 days).
+
+    ``spread`` widens the range while the end of the cycle is only predicted.
+    """
+    extra = max(0, spread - _TYPICAL_SPREAD + 1)
+    start = max(period_duration + 1, cycle_length - _OVULATION_EARLIEST - extra)
+    return start, max(start, cycle_length - _OVULATION_LATEST + extra)
 
 
 def calculate_phase(
@@ -386,6 +440,11 @@ def calculate_phase(
             "period_known": False,
             "next_period_duration": DEFAULT_PERIOD_DURATION,
             "cycle_start": None,
+            "ovulation_possible": False,
+            "ovulation_from": None,
+            "ovulation_to": None,
+            "next_period_from": None,
+            "next_period_to": None,
             "tips": get_tips_for_phase(phase),
             "parent_phase": PARENT_OF_SUBPHASE[phase],
         }
@@ -432,7 +491,17 @@ def calculate_phase(
     ovulation_day = cycle_length - LUTEAL_PHASE_LENGTH
 
     phase = _day_to_phase(day_in_cycle, period_dur, ovulation_day, cycle_length)
-    confidence = _STATE_CONFIDENCE[state]
+    spread = _cycle_spread(cycles)
+    confidence = _confidence(state, spread)
+
+    ovulation_first, ovulation_last = _ovulation_range(
+        cycle_length, period_dur, 0 if closed else spread,
+    )
+
+    # Dates of the cycle in progress. None for a finished or an overdue cycle:
+    # its next period isn't a prediction any more.
+    def day(offset: int) -> date | None:
+        return cycle_start + timedelta(days=offset) if cycle_start and not closed else None
 
     # Next period
     days_until_next = cycle_length - day_in_cycle + 1
@@ -457,6 +526,11 @@ def calculate_phase(
         "period_known": period_known,
         "next_period_duration": avg_period_duration,
         "cycle_start": cycle_start,
+        "ovulation_possible": ovulation_first <= day_in_cycle <= ovulation_last,
+        "ovulation_from": day(ovulation_first - 1),
+        "ovulation_to": day(ovulation_last - 1),
+        "next_period_from": day(cycle_length - spread),
+        "next_period_to": day(cycle_length + spread),
         "tips": get_tips_for_phase(phase),
         "parent_phase": PARENT_OF_SUBPHASE[phase],
     }
@@ -487,7 +561,7 @@ def _phase_end_day(
     return cycle_length
 
 
-_PRE_OVULATORY_DAYS = 2   # days just before the fertile window
+_PRE_OVULATORY_DAYS = 2   # days just before the ovulation phase
 _PRE_MENSTRUAL_DAYS = 6   # PMS window before next period
 
 
@@ -502,8 +576,8 @@ def _day_to_phase(
     Boundaries (28-day cycle, 5-day period, ovulation at day 14):
     - 1..5    MENSTRUATION
     - 6..9    POST_MENSTRUAL  (flat, recovery — 2/3 of the pre-ovu window)
-    - 10..11  PRE_OVULATORY   (estrogen rising — 2 days before fertile window)
-    - 12..16  OVULATION       (5-day fertile window)
+    - 10..11  PRE_OVULATORY   (estrogen rising — the 2 days before)
+    - 12..16  OVULATION       (5 days around the ovulation landmark)
     - 17..22  POST_OVULATORY  (stable luteal — first ~6 days)
     - 23..28  PRE_MENSTRUAL   (PMS — last 6 days)
 
@@ -597,6 +671,7 @@ async def calculate_calendar_month(
         day_in_cycle: int | None = None
         period_duration: int | None = None
         cycle_length: int | None = None
+        ovulation_possible = False
         if cycles:
             info = calculate_phase(current, cycles, events)
             phase = info["phase"]
@@ -605,6 +680,7 @@ async def calculate_calendar_month(
             day_in_cycle = info["day_in_cycle"]
             period_duration = info["period_duration"]
             cycle_length = info["cycle_length"]
+            ovulation_possible = info["ovulation_possible"]
         else:
             phase = None
             confidence = 0.0
@@ -618,6 +694,7 @@ async def calculate_calendar_month(
             "day_in_cycle": day_in_cycle,
             "period_duration": period_duration,
             "cycle_length": cycle_length,
+            "ovulation_possible": ovulation_possible,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
             "has_partner_journal": current in partner_dates,

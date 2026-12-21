@@ -4,8 +4,10 @@
 Powers the partner's living calendar subscription. Two aggregated blocks are
 projected from the cycle engine and serialised as all-day VEVENTs:
 
-- **Period A** (sun) — pre-ovulatory + ovulation (the fertile window). Energy and mood high.
-- **Period B** (moon) — pre-menstrual (PMS) + menstruation. Mood down, cramps, needs support.
+- **Period A** (sun) — pre-ovulatory + ovulation: the days around the estimated ovulation.
+- **Period B** (moon) — pre-menstrual + menstruation.
+
+Under hormonal contraception, only the bleeding days are shown.
 
 The output is deliberately minimal (all-day dates only, no VTIMEZONE, no RRULE),
 so we hand-roll the serialiser rather than pull an ical dependency in on top of
@@ -33,7 +35,7 @@ from app.services.cycle_engine import (
 # The two aggregated periods, each a set of engine sub-phases. They are
 # calendar-contiguous: pre_menstrual (end of cycle N) flows straight into
 # menstruation (start of N+1), so Period B is a single run across the boundary.
-GROUP_A = {Phase.PRE_OVULATORY.value, Phase.OVULATION.value}      # fertile window
+GROUP_A = {Phase.PRE_OVULATORY.value, Phase.OVULATION.value}      # around ovulation
 GROUP_B = {Phase.PRE_MENSTRUAL.value, Phase.MENSTRUATION.value}   # PMS + period
 
 PAST_DAYS = 35      # ~1 cycle back: keeps the currently-active block whole
@@ -51,15 +53,17 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
         "B": {
             "explicit": (
                 "SPM & Règles",
-                "Moral possiblement en baisse, douleurs possibles — besoin de douceur et de soutien.",
+                "Pour une partie des femmes, moral plus bas ou douleurs. Le mieux : lui demander "
+                "comment elle va et ce qui l'aiderait.",
             ),
             "discreet": ("🌙 Période B", ""),
         },
         "A": {
             "explicit": (
-                "Fenêtre fertile (estimée)",
-                "Énergie et moral souvent plus hauts. Estimation d'après le calendrier, qui peut se "
-                "décaler de plusieurs jours : ne pas s'y fier comme contraception.",
+                "Autour de l'ovulation (estimée)",
+                "Estimation d'après le calendrier, qui peut se décaler de plusieurs jours : "
+                "ne pas s'y fier comme contraception. Certaines femmes se sentent plus en forme, "
+                "d'autres ne voient pas de différence.",
             ),
             "discreet": ("☀️ Période A", ""),
         },
@@ -68,15 +72,16 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
         "B": {
             "explicit": (
                 "PMS & Period",
-                "Mood possibly low, cramps likely — she needs gentleness and support.",
+                "For some women, lower mood or pain. Best thing to do: ask her how she feels "
+                "and what would help.",
             ),
             "discreet": ("🌙 Period B", ""),
         },
         "A": {
             "explicit": (
-                "Fertile window (estimated)",
-                "Energy and mood often higher. Calendar-based estimate that can be off by several "
-                "days: do not rely on it as contraception.",
+                "Around ovulation (estimated)",
+                "Calendar-based estimate that can be off by several days: do not rely on it as "
+                "contraception. Some women feel more energetic, others notice no difference.",
             ),
             "discreet": ("☀️ Period A", ""),
         },
@@ -85,15 +90,16 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
         "B": {
             "explicit": (
                 "PMS & Periode",
-                "Stimmung evtl. gedrückt, Schmerzen möglich — sie braucht Sanftheit und Unterstützung.",
+                "Bei einem Teil der Frauen gedrückte Stimmung oder Schmerzen. Am besten: sie "
+                "fragen, wie es ihr geht und was ihr helfen würde.",
             ),
             "discreet": ("🌙 Phase B", ""),
         },
         "A": {
             "explicit": (
-                "Fruchtbares Fenster (geschätzt)",
-                "Energie und Stimmung oft besser. Schätzung nach Kalender, die um mehrere Tage "
-                "abweichen kann: nicht als Verhütung verwenden.",
+                "Rund um den Eisprung (geschätzt)",
+                "Schätzung nach Kalender, die um mehrere Tage abweichen kann: nicht als Verhütung "
+                "verwenden. Manche Frauen fühlen sich fitter, andere merken keinen Unterschied.",
             ),
             "discreet": ("☀️ Phase A", ""),
         },
@@ -117,6 +123,7 @@ def compute_blocks(
     cycles: list[Cycle],
     events: list[Event],
     today: date,
+    hormonal: bool = False,
 ) -> list[tuple[str, date, date]]:
     """Return contiguous ``(group_key, start, end_inclusive)`` runs over the window.
 
@@ -125,7 +132,11 @@ def compute_blocks(
     same target group. Returns an empty list when the system has no signal yet
     (``SystemState.UNKNOWN``), so an un-primed account yields an empty feed
     rather than bogus events.
+
+    ``hormonal``: ovulation is mostly blocked, so only bleeding days are shown.
     """
+    group_a = set() if hormonal else GROUP_A
+    group_b = {Phase.MENSTRUATION.value} if hormonal else GROUP_B
     if get_system_state(cycles) == SystemState.UNKNOWN:
         return []
 
@@ -140,7 +151,7 @@ def compute_blocks(
     d = start
     while d <= end:
         phase = calculate_phase(d, cycles, events)["phase"]
-        key = "A" if phase in GROUP_A else "B" if phase in GROUP_B else None
+        key = "A" if phase in group_a else "B" if phase in group_b else None
         if key != run_key:
             if run_key is not None and run_start is not None and prev is not None:
                 blocks.append((run_key, run_start, prev))

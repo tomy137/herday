@@ -36,7 +36,7 @@ class User(SQLModel, table=True):
     partner_pronouns: str = Field(default="elle")
     # How much the user already knows: decouverte | bases | expert.
     expertise_level: str | None = Field(default=None)
-    # Hormonal contraception: non | oui | inconnu (phases don't apply the same).
+    # Contraception, see schemas/user.py. Each member's own answer: never shown to the other.
     contraception: str | None = Field(default=None)
     # Couple space this user belongs to, and their role in it:
     # menstruating (owner) | observer. None until chosen at onboarding.

@@ -23,7 +23,7 @@ async def test_profile_update_and_clear_nickname(client):
             "partner_nickname": "  Lou  ",
             "partner_pronouns": "iel",
             "expertise_level": "decouverte",
-            "contraception": "oui",
+            "contraception": "sterilet_hormonal",
         },
     )
     assert res.status_code == 200
@@ -31,7 +31,7 @@ async def test_profile_update_and_clear_nickname(client):
     assert body["partner_nickname"] == "Lou"
     assert body["partner_pronouns"] == "iel"
     assert body["expertise_level"] == "decouverte"
-    assert body["contraception"] == "oui"
+    assert body["contraception"] == "sterilet_hormonal"
 
     res = await client.patch("/api/users/me", json={"partner_nickname": ""})
     assert res.json()["partner_nickname"] is None

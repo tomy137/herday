@@ -17,6 +17,7 @@ from app.models.event import Event
 from app.models.space import Space
 from app.models.user import User
 from app.schemas.calendar import CalendarLabelsUpdate, CalendarSubscription
+from app.schemas.user import HORMONAL_CONTRACEPTION
 from app.services.calendar_ics import compute_blocks, render_ics
 from app.services.space import is_locked
 
@@ -151,7 +152,9 @@ async def get_feed(
         events = list(events_result.all())
 
     today = date.today()
-    blocks = compute_blocks(cycles, events, today)
+    blocks = compute_blocks(
+        cycles, events, today, hormonal=user.contraception in HORMONAL_CONTRACEPTION,
+    )
     body = render_ics(user, blocks, host=_host(request), today=today)
     body_bytes = body.encode("utf-8")
 

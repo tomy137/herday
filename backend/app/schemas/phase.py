@@ -23,6 +23,13 @@ class PhaseInfo(BaseModel):
     next_period_duration: int = 5
     # Start of the cycle in progress; null once it is overdue (projected days).
     cycle_start: date | None = None
+    # Ovulation is a range of possible days, never a day; so is the next period,
+    # from her own variability. Null once the cycle is overdue.
+    ovulation_possible: bool = False
+    ovulation_from: date | None = None
+    ovulation_to: date | None = None
+    next_period_from: date | None = None
+    next_period_to: date | None = None
     tips: list[str]
     # 4-phase grouping used by the échos
     parent_phase: str | None = None
@@ -40,6 +47,7 @@ class CalendarDay(BaseModel):
     period_duration: int | None = None
     # Real length of a finished cycle, predicted one otherwise.
     cycle_length: int | None = None
+    ovulation_possible: bool = False
     parent_phase: str | None = None
     has_journal: bool = False
     # The partner shared a note that day (never set for a personal note alone).

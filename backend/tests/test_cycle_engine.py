@@ -6,7 +6,7 @@ Uses an in-memory SQLite database so tests are fast and self-contained.
 
 import json
 import uuid
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -400,3 +400,72 @@ async def test_period_predicted_adjusts_next_cycle(
     assert cycles[0].source == "inferred"
     assert cycles[0].confidence == pytest.approx(0.3)  # 0.6 * 0.5
     assert get_system_state(cycles) == SystemState.ESTIMATING
+
+
+# ---------------------------------------------------------------------------
+# Tests: ranges and confidence
+# ---------------------------------------------------------------------------
+
+
+def _history(*lengths: int) -> list[Cycle]:
+    """Measured cycles of these lengths, then the one in progress."""
+    uid = uuid.uuid4()
+    start = date(2026, 1, 1)
+    cycles = []
+    for length in lengths:
+        end = start + timedelta(days=length)
+        cycles.append(Cycle(
+            user_id=uid, start_date=start, end_date=end - timedelta(days=1),
+            cycle_length=length, period_duration=5, source="confirmed", confidence=1.0,
+        ))
+        start = end
+    cycles.append(Cycle(user_id=uid, start_date=start, period_duration=5, source="confirmed", confidence=1.0))
+    return cycles
+
+
+def test_ovulation_is_a_range_of_eight_days_for_regular_cycles():
+    cycles = _history(28, 28, 28, 28, 28, 28)
+    start = cycles[-1].start_date
+    info = calculate_phase(start, cycles)
+    assert info["ovulation_from"] == start + timedelta(days=11)  # day 12
+    assert info["ovulation_to"] == start + timedelta(days=18)    # day 19
+    possible = [
+        d for d in range(1, 29)
+        if calculate_phase(start + timedelta(days=d - 1), cycles)["ovulation_possible"]
+    ]
+    assert possible == list(range(12, 20))
+
+
+def test_next_period_range_follows_her_own_variability():
+    def width(*lengths: int) -> int:
+        cycles = _history(*lengths)
+        info = calculate_phase(cycles[-1].start_date, cycles)
+        return (info["next_period_to"] - info["next_period_from"]).days
+
+    regular = width(28, 28, 28, 28, 28, 28)
+    irregular = width(22, 36, 25, 38, 24, 35)
+    assert regular < width() < irregular  # width(): nothing measured yet, typical spread
+
+
+def test_confidence_is_never_full_and_drops_when_irregular():
+    regular = _history(28, 29, 28, 27, 28, 28)
+    irregular = _history(22, 36, 25, 38, 24, 35)
+    assert calculate_phase(regular[-1].start_date, regular)["confidence"] == 0.75
+    assert calculate_phase(irregular[-1].start_date, irregular)["confidence"] == 0.5
+
+
+def test_overdue_cycle_has_no_ranges():
+    cycles = _history(28, 28)
+    info = calculate_phase(cycles[-1].start_date + timedelta(days=30), cycles)
+    assert info["next_period_from"] is None
+    assert info["ovulation_from"] is None
+
+
+def test_ovulation_range_never_starts_during_the_period():
+    cycles = _history(20, 20, 20)
+    for cycle in cycles:
+        cycle.period_duration = 8
+        cycle.period_known = True
+    info = calculate_phase(cycles[-1].start_date, cycles)
+    assert info["ovulation_from"] >= cycles[-1].start_date + timedelta(days=8)
+    assert info["ovulation_to"] >= info["ovulation_from"]
