@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { JournalDraft, SharedJournalEntry } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
@@ -9,6 +9,7 @@ import { usePartner } from '../lib/partner';
 import { formatDate, parseDate, today, isToday } from '../lib/date-utils';
 import { PASTILLE_IDS, PASTILLE_GLYPHS } from '../constants/phase-meta';
 import type { PastilleId } from '../constants/phase-meta';
+import NoteContent from '../components/journal/NoteContent';
 import Pastille from '../components/ui/Pastille';
 import { useToast } from '../components/ui/Toast';
 import { openDatePicker } from '../lib/date-input';
@@ -47,6 +48,8 @@ export default function Journal() {
   const aboutPartner = (key: 'shared_title' | 'partner_title') => partner.about(tSpace, `journal.${key}`);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  // Opened from the calendar or the notebook: go back there, where it was left.
+  const from = (useLocation().state as { from?: 'calendar' | 'carnet' } | null)?.from;
   const { showToast } = useToast();
 
   const [selectedDate, setSelectedDate] = useState<Date>(() => initialDate(searchParams.get('date')));
@@ -120,10 +123,10 @@ export default function Journal() {
         <div className="flex flex-col gap-2">
           <button
             type="button"
-            onClick={() => navigate('/')}
+            onClick={() => (from ? close() : navigate('/'))}
             className="min-h-[54px] rounded-[14px] bg-ink text-[16px] font-bold text-warm-50"
           >
-            {t('note.back_home')}
+            {t(from ? `note.back_${from}` : 'note.back_home')}
           </button>
           <button
             type="button"
@@ -178,24 +181,7 @@ export default function Journal() {
         {partnerEntry && (
           <section className="rounded-[18px] border border-warm-300 bg-warm-100 px-4 py-3.5" aria-label={aboutPartner('partner_title')}>
             <div className="hd-caps mb-2 text-warm-500">{aboutPartner('partner_title')}</div>
-            {partnerEntry.pastilles.length > 0 && (
-              <div className="mb-2 flex flex-wrap gap-1.5">
-                {partnerEntry.pastilles.map((id) => (
-                  <span key={id} className="rounded-full border border-warm-300 px-2.5 py-1 text-[12.5px] text-ink">
-                    {PASTILLE_GLYPHS[id as PastilleId] ?? ''} {t(`pastilles.${id}`)}
-                  </span>
-                ))}
-              </div>
-            )}
-            {partnerEntry.helpful && (
-              <p className="text-[13.5px] leading-snug text-ink"><span style={{ color: 'var(--color-success)' }}>{t('note.helped_label')} :</span> {partnerEntry.helpful}</p>
-            )}
-            {partnerEntry.not_helpful && (
-              <p className="mt-1 text-[13.5px] leading-snug text-ink"><span style={{ color: 'var(--color-danger)' }}>{t('note.not_helped_label')} :</span> {partnerEntry.not_helpful}</p>
-            )}
-            {partnerEntry.free_text && (
-              <p className="mt-1 text-[13.5px] leading-snug text-ink-soft"><span className="text-warm-500">{tSpace('journal.partner_free')} :</span> {partnerEntry.free_text}</p>
-            )}
+            <NoteContent note={partnerEntry} />
           </section>
         )}
 

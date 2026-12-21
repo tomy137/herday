@@ -45,7 +45,7 @@ export default function NoteList({ notes, editable = false, full = false }: Prop
         <button
           key={n.entry_date}
           type="button"
-          onClick={() => navigate(`/journal?date=${n.entry_date}`)}
+          onClick={() => navigate(`/journal?date=${n.entry_date}`, { state: { from: 'carnet' } })}
           className={`flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left ${i > 0 ? 'border-t border-warm-300' : ''}`}
         >
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">

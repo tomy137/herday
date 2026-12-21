@@ -3,15 +3,16 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
-import type { CalendarDay, PhaseInfo } from '../api/client';
+import type { CalendarDay, JournalEntry, PhaseInfo } from '../api/client';
 import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today, monthKey, parseDate } from '../lib/date-utils';
 import { PHASE_HEX, PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
 import { PHASE_ORDER } from '../constants/phase-meta';
 import { usePartner } from '../lib/partner';
-import { inSamePhaseStretch } from '../lib/calendar';
+import { calendarView, inSamePhaseStretch } from '../lib/calendar';
 import Header from '../components/layout/Header';
 import CycleGraph from '../components/CycleGraph';
+import NoteContent from '../components/journal/NoteContent';
 import PhaseCard from '../components/home/PhaseCard';
 import PhaseDetail from '../components/phase/PhaseDetail';
 
@@ -57,20 +58,19 @@ export default function Calendar() {
   const { t: tSpace } = useTranslation('space');
   const partnerNotes = usePartner().about(tSpace, 'journal.partner_notes');
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const paramPhase = searchParams.get('phase');
-  const initialPhase =
+  const selectedPhase =
     paramPhase && (PHASE_ORDER as readonly string[]).includes(paramPhase) ? (paramPhase as Phase) : null;
 
   const now = today();
-  const [year, setYear] = useState(now.getFullYear());
-  const [month, setMonth] = useState(now.getMonth());
+  const todayStr = formatDate(now);
+  const { year, month, day: selectedDay } = calendarView(searchParams, todayStr);
   const [days, setDays] = useState<CalendarDay[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasData, setHasData] = useState(true);
   const [info, setInfo] = useState<PhaseInfo | null>(null);
-  const [selectedPhase, setSelectedPhase] = useState<Phase | null>(initialPhase);
-  const [selectedDay, setSelectedDay] = useState<string>(formatDate(now));
+  const [dayNote, setDayNote] = useState<{ date: string; entry: JournalEntry | null } | null>(null);
   const touchX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -88,8 +88,18 @@ export default function Calendar() {
     api.phases.today().then(setInfo).catch(() => {});
   }, []);
 
-  const goPrev = () => (month === 0 ? (setMonth(11), setYear(year - 1)) : setMonth(month - 1));
-  const goNext = () => (month === 11 ? (setMonth(0), setYear(year + 1)) : setMonth(month + 1));
+  const show = (view: { month?: string; day?: string; phase?: Phase | null }) =>
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      for (const [key, value] of Object.entries(view)) {
+        if (value) next.set(key, value);
+        else next.delete(key);
+      }
+      return next;
+    }, { replace: true });
+  const setSelectedPhase = (phase: Phase | null) => show({ phase });
+  const goPrev = () => show({ month: monthKey(new Date(year, month - 1, 1)) });
+  const goNext = () => show({ month: monthKey(new Date(year, month + 1, 1)) });
 
   const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -102,7 +112,6 @@ export default function Calendar() {
 
   const firstDay = new Date(year, month, 1).getDay();
   const offset = firstDay === 0 ? 6 : firstDay - 1;
-  const todayStr = formatDate(now);
   const ovulationDay = (info?.cycle_length ?? 28) - 14;
 
   const symbolFor = (day: CalendarDay): SymbolKey | null => {
@@ -113,6 +122,18 @@ export default function Calendar() {
   };
 
   const selected = days.find((d) => d.date === selectedDay) ?? null;
+  const hasNotes = !!selected && (selected.has_journal || selected.has_partner_journal);
+  // The notes of the tapped day, both sides at once: read here, no extra tap.
+  useEffect(() => {
+    if (!hasNotes) return;
+    let active = true;
+    api.journal.get(selectedDay)
+      .then((entry) => { if (active) setDayNote({ date: selectedDay, entry }); })
+      .catch(() => { if (active) setDayNote({ date: selectedDay, entry: null }); });
+    return () => { active = false; };
+  }, [hasNotes, selectedDay]);
+  const loadedNote = hasNotes && dayNote?.date === selectedDay ? dayNote : null;
+  const openNote = () => navigate(`/journal?date=${selectedDay}`, { state: { from: 'calendar' } });
   const selectedPhaseOfDay = (selected?.phase as Phase | null) ?? null;
   // Legend filter first, else the tapped day's phase, else today's.
   const effectivePhase = selectedPhase ?? selectedPhaseOfDay ?? (info?.phase as Phase | undefined);
@@ -207,8 +228,7 @@ export default function Calendar() {
                       type="button"
                       onClick={() => {
                         // Below the day card, show the phase of the tapped day.
-                        setSelectedDay(day.date);
-                        setSelectedPhase(null);
+                        show({ month: day.date.slice(0, 7), day: day.date, phase: null });
                       }}
                       aria-pressed={isSelected}
                       aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}${day.has_partner_journal ? ` · ${partnerNotes}` : ''}`}
@@ -290,21 +310,29 @@ export default function Calendar() {
               {selectedPhaseOfDay && (
                 <div className="text-[13px] text-ink-soft">{tPhases(`${selectedPhaseOfDay}.short`)}</div>
               )}
-              {selected?.has_partner_journal && (
-                <button
-                  type="button"
-                  onClick={() => navigate(`/journal?date=${selectedDay}`)}
-                  className="flex min-h-[44px] items-center justify-between rounded-[12px] border border-warm-300 px-3.5 text-left text-[14px] text-ink"
-                >
-                  <span>{partnerNotes}</span>
-                  <span className="text-warm-500" aria-hidden="true">›</span>
-                </button>
+              {hasNotes && !loadedNote && <div className="loading-shimmer h-16 rounded-[12px]" />}
+              {loadedNote?.entry && selected?.has_journal && (
+                <section className="border-t border-warm-300 pt-2.5">
+                  <h2 className="hd-caps mb-2 text-warm-500">{t('my_notes')}</h2>
+                  <NoteContent note={loadedNote.entry} />
+                </section>
+              )}
+              {loadedNote?.entry?.partner && (
+                <section className="border-t border-warm-300 pt-2.5">
+                  <h2 className="hd-caps mb-2 text-warm-500">{partnerNotes}</h2>
+                  <NoteContent note={loadedNote.entry.partner} />
+                </section>
+              )}
+              {loadedNote && !loadedNote.entry && (
+                <p role="alert" className="text-[13px] font-medium text-danger">{tCommon('error')}</p>
               )}
               {selectedDay <= todayStr && (
                 <button
                   type="button"
-                  onClick={() => navigate(`/journal?date=${selectedDay}`)}
-                  className="min-h-[44px] rounded-[12px] bg-ink text-[14px] font-bold text-warm-50"
+                  onClick={openNote}
+                  className={`min-h-[44px] rounded-[12px] text-[14px] ${
+                    selected?.has_journal ? 'border border-warm-300 font-medium text-ink' : 'bg-ink font-bold text-warm-50'
+                  }`}
                 >
                   {selected?.has_journal ? t('edit_note_day') : t('note_day')}
                 </button>

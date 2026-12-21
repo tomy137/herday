@@ -81,6 +81,8 @@
     "saved_title": "Note saved",
     "saved_body": "You’ll find it in your journal, and it will come back as an echo at the same moment of the next cycle.",
     "back_home": "Back to today",
-    "edit_again": "Edit this note"
+    "edit_again": "Edit this note",
+    "back_calendar": "Back to the calendar",
+    "back_carnet": "Back to the journal"
   }
 }

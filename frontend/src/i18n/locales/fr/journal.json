@@ -81,6 +81,8 @@
     "saved_title": "Note enregistrée",
     "saved_body": "Tu la retrouveras dans ton carnet, et elle reviendra en écho au même moment du prochain cycle.",
     "back_home": "Retour à l’accueil",
-    "edit_again": "Modifier cette note"
+    "edit_again": "Modifier cette note",
+    "back_calendar": "Retour au calendrier",
+    "back_carnet": "Retour au carnet"
   }
 }

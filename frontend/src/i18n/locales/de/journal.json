@@ -81,6 +81,8 @@
     "saved_title": "Notiz gespeichert",
     "saved_body": "Du findest sie in deinem Tagebuch, und sie kommt im gleichen Moment des nächsten Zyklus als Echo zurück.",
     "back_home": "Zurück zu Heute",
-    "edit_again": "Diese Notiz bearbeiten"
+    "edit_again": "Diese Notiz bearbeiten",
+    "back_calendar": "Zurück zum Kalender",
+    "back_carnet": "Zurück zum Tagebuch"
   }
 }
