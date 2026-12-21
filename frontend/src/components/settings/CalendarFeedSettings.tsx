@@ -5,6 +5,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { api } from '../../api/client';
 import type { CalendarLabelsMode, CalendarSubscription } from '../../api/client';
 import { useToast } from '../ui/Toast';
+import { canForecastPeriod, isHormonal } from '../../lib/contraception';
 import SettingsGroup from './SettingsGroup';
 
 const LABEL_MODES: CalendarLabelsMode[] = ['discreet', 'explicit'];
@@ -13,7 +14,9 @@ const LABEL_MODES: CalendarLabelsMode[] = ['discreet', 'explicit'];
 export default function CalendarFeedSettings() {
   const { t } = useTranslation('settings');
   const { t: tSpace } = useTranslation('space');
-  const isHer = useAuth().user?.role === 'menstruating';
+  const { user } = useAuth();
+  const isHer = user?.role === 'menstruating';
+  const hormonal = isHormonal(user?.contraception);
   const { showToast } = useToast();
   const [sub, setSub] = useState<CalendarSubscription | null>(null);
   const [enoughData, setEnoughData] = useState(true);
@@ -53,21 +56,21 @@ export default function CalendarFeedSettings() {
   return (
     <SettingsGroup title={t('calendar_feed.group')}>
       <div className="flex flex-col gap-3 px-[18px] py-4">
-        <p className="text-[13.5px] leading-relaxed text-ink-soft">{isHer ? tSpace('her_view.calendar_body') : t('calendar_feed.body')}</p>
+        <p className="text-[13.5px] leading-relaxed text-ink-soft">{hormonal ? t('calendar_feed.body_hormonal') : isHer ? tSpace('her_view.calendar_body') : t('calendar_feed.body')}</p>
 
         {/* Which steps of the cycle each block covers: the calendar itself stays silent
             about it in discreet mode. */}
         <div className="rounded-[14px] border border-warm-300 px-3.5 py-3 text-[13px] leading-snug text-ink-soft">
           <div className="mb-1.5 font-medium text-ink">{t('calendar_feed.legend.title')}</div>
           <dl className="flex flex-col gap-1.5">
-            {(['a', 'b'] as const).map((k) => (
+            {(hormonal ? ['p'] as const : ['a', 'b'] as const).map((k) => (
               <div key={k}>
                 <dt className="font-medium text-ink">{t(`calendar_feed.legend.${k}_name`)}</dt>
                 <dd>{t(`calendar_feed.legend.${k}_body`)}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-[12.5px] text-warm-500">{t('calendar_feed.legend.rest')}</p>
+          <p className="mt-2 text-[12.5px] text-warm-500">{t(!hormonal ? 'calendar_feed.legend.rest' : canForecastPeriod(user?.contraception) ? 'calendar_feed.legend.rest_hormonal' : 'calendar_feed.legend.rest_no_forecast')}</p>
         </div>
 
         {!enoughData && (

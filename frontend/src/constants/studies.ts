@@ -63,6 +63,8 @@ export interface AppChoice {
   key: string;
   level: Level;
   studies: StudyId[];
+  /** The text details what the app does in a list. */
+  points?: boolean;
   /** About her private check-in: never shown on the partner's side. */
   herOnly?: boolean;
 }
@@ -71,12 +73,12 @@ export const CHOICE_GROUPS: { key: string; choices: AppChoice[] }[] = [
   {
     key: 'compute',
     choices: [
-      { key: 'ranges', level: 'solid', studies: ['johnson', 'shimoda', 'thigpen', 'wilcox'] },
+      { key: 'ranges', level: 'solid', studies: ['johnson', 'shimoda', 'thigpen', 'wilcox'], points: true },
       { key: 'own_cycles', level: 'solid', studies: ['najmabadi', 'bull', 'li'] },
       { key: 'moments', level: 'choice', studies: ['romans', 'jang'] },
       { key: 'landmark', level: 'probable', studies: ['lenton', 'bull', 'najmabadi', 'henry'] },
       { key: 'period_length', level: 'solid', studies: ['fehring', 'najmabadi'] },
-      { key: 'contraception', level: 'probable', studies: ['milsom', 'apter', 'arslan'] },
+      { key: 'contraception', level: 'probable', studies: ['milsom', 'apter', 'arslan'], points: true },
       { key: 'not_birth_control', level: 'solid', studies: ['urrutia', 'wilcox'] },
     ],
   },

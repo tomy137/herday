@@ -65,14 +65,15 @@
     "day": "Tag {{day}} von {{length}}",
     "understand": "Diesen Moment verstehen",
     "hormonal_title": "Keine Phasen anzuzeigen",
-    "hormonal_body": "Die App behält Periode, Vorhersage und Notizbuch bei, ohne den Rest zu erraten. Am besten ist es immer noch, zu fragen, wie es geht.",
+    "hormonal_body": "Die App behält Periode, Vorhersage und Tagebuch bei, ohne den Rest zu erraten. Am besten ist es immer noch, zu fragen, wie es geht.",
     "hormonal": {
       "pilule_combinee": "Bei Kombinationspille, Pflaster oder Ring ist der Eisprung fast immer unterdrückt.",
       "pilule_progestative": "Bei einer östrogenfreien Pille ist der Eisprung mit Desogestrel fast immer unterdrückt, mit anderen seltener.",
       "sterilet_hormonal": "Mit einer Hormonspirale haben viele Frauen weiterhin einen Eisprung, aber der Kalender kann nicht sagen, wann.",
       "implant": "Bei Implantat oder Spritze haben wir keine ausreichend solide Studie, um Phasen zu schätzen.",
       "oui": "Unter hormoneller Verhütung lassen sich die Phasen nicht am Kalender schätzen."
-    }
+    },
+    "hormonal_body_no_forecast": "Mit dieser Methode sind Blutungen oft unregelmäßig oder bleiben aus: Die App behält, was eingetragen ist, und sagt nichts voraus. Sie dient dir vor allem als Tagebuch. Am besten ist es immer noch, zu fragen, wie es geht."
   },
   "period_end": {
     "enter": "Ende der Periode eintragen",

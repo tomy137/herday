@@ -65,14 +65,15 @@
     "day": "J{{day}} sur {{length}}",
     "understand": "Comprendre ce moment",
     "hormonal_title": "Pas de phases à afficher",
-    "hormonal_body": "L'app garde les règles, les prévisions et le carnet, sans deviner le reste. Le mieux reste de demander comment ça va.",
+    "hormonal_body": "L'app garde les règles, leur prévision et le carnet, sans deviner le reste. Le mieux reste de demander comment ça va.",
     "hormonal": {
       "pilule_combinee": "Sous pilule classique, patch ou anneau, l'ovulation est presque toujours bloquée.",
       "pilule_progestative": "Sous pilule sans œstrogène, l'ovulation est presque toujours bloquée avec le désogestrel, moins souvent avec les autres.",
       "sterilet_hormonal": "Avec un stérilet hormonal, beaucoup de femmes ovulent encore, mais le calendrier ne permet pas de dire quand.",
       "implant": "Avec un implant ou une injection, nous n'avons pas d'étude assez solide pour estimer les phases.",
       "oui": "Sous contraception hormonale, le calendrier ne permet pas d'estimer les phases."
-    }
+    },
+    "hormonal_body_no_forecast": "Les saignements sont souvent irréguliers ou absents avec cette méthode : l'app garde ceux qui sont notés, sans rien prévoir. Elle te servira surtout de carnet. Le mieux reste de demander comment ça va."
   },
   "period_end": {
     "enter": "Noter la fin des règles",

@@ -609,6 +609,11 @@ def _day_to_phase(
 # ---------------------------------------------------------------------------
 
 
+def is_logged_period(info: dict) -> bool:
+    """Bleeding day of a period someone entered (``calculate_phase`` result), not a projection."""
+    return info["phase"] == Phase.MENSTRUATION.value and info["cycle_start"] is not None
+
+
 async def calculate_calendar_month(
     year: int,
     month: int,
@@ -672,6 +677,7 @@ async def calculate_calendar_month(
         period_duration: int | None = None
         cycle_length: int | None = None
         ovulation_possible = False
+        period_logged = False
         if cycles:
             info = calculate_phase(current, cycles, events)
             phase = info["phase"]
@@ -681,6 +687,7 @@ async def calculate_calendar_month(
             period_duration = info["period_duration"]
             cycle_length = info["cycle_length"]
             ovulation_possible = info["ovulation_possible"]
+            period_logged = is_logged_period(info)
         else:
             phase = None
             confidence = 0.0
@@ -695,6 +702,7 @@ async def calculate_calendar_month(
             "period_duration": period_duration,
             "cycle_length": cycle_length,
             "ovulation_possible": ovulation_possible,
+            "period_logged": period_logged,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
             "has_partner_journal": current in partner_dates,

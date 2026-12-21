@@ -7,7 +7,8 @@ projected from the cycle engine and serialised as all-day VEVENTs:
 - **Period A** (sun) — pre-ovulatory + ovulation: the days around the estimated ovulation.
 - **Period B** (moon) — pre-menstrual + menstruation.
 
-Under hormonal contraception, only the bleeding days are shown.
+Under hormonal contraception, only the bleeding days are shown (**Period P**), and
+only the logged ones when the method makes bleeding unpredictable.
 
 The output is deliberately minimal (all-day dates only, no VTIMEZONE, no RRULE),
 so we hand-roll the serialiser rather than pull an ical dependency in on top of
@@ -26,6 +27,7 @@ from app.services.cycle_engine import (
     SystemState,
     calculate_phase,
     get_system_state,
+    is_logged_period,
 )
 
 # ---------------------------------------------------------------------------
@@ -58,6 +60,13 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
             ),
             "discreet": ("🌙 Période B", ""),
         },
+        "P": {
+            "explicit": (
+                "Règles",
+                "Parfois des douleurs. Le mieux : lui demander comment elle va et ce qui l'aiderait.",
+            ),
+            "discreet": ("🌙 Période B", ""),
+        },
         "A": {
             "explicit": (
                 "Autour de l'ovulation (estimée)",
@@ -77,6 +86,13 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
             ),
             "discreet": ("🌙 Period B", ""),
         },
+        "P": {
+            "explicit": (
+                "Period",
+                "Sometimes painful. Best thing to do: ask her how she feels and what would help.",
+            ),
+            "discreet": ("🌙 Period B", ""),
+        },
         "A": {
             "explicit": (
                 "Around ovulation (estimated)",
@@ -92,6 +108,13 @@ LABELS: dict[str, dict[str, dict[str, tuple[str, str]]]] = {
                 "PMS & Periode",
                 "Bei einem Teil der Frauen gedrückte Stimmung oder Schmerzen. Am besten: sie "
                 "fragen, wie es ihr geht und was ihr helfen würde.",
+            ),
+            "discreet": ("🌙 Phase B", ""),
+        },
+        "P": {
+            "explicit": (
+                "Periode",
+                "Manchmal schmerzhaft. Am besten: sie fragen, wie es ihr geht und was ihr helfen würde.",
             ),
             "discreet": ("🌙 Phase B", ""),
         },
@@ -124,6 +147,7 @@ def compute_blocks(
     events: list[Event],
     today: date,
     hormonal: bool = False,
+    forecast: bool = True,
 ) -> list[tuple[str, date, date]]:
     """Return contiguous ``(group_key, start, end_inclusive)`` runs over the window.
 
@@ -134,9 +158,14 @@ def compute_blocks(
     rather than bogus events.
 
     ``hormonal``: ovulation is mostly blocked, so only bleeding days are shown.
+    ``forecast``: False keeps the logged periods only.
     """
-    group_a = set() if hormonal else GROUP_A
-    group_b = {Phase.MENSTRUATION.value} if hormonal else GROUP_B
+    def group_of(info: dict) -> str | None:
+        if hormonal:
+            shown = info["phase"] == Phase.MENSTRUATION.value and (forecast or is_logged_period(info))
+            return "P" if shown else None
+        return "A" if info["phase"] in GROUP_A else "B" if info["phase"] in GROUP_B else None
+
     if get_system_state(cycles) == SystemState.UNKNOWN:
         return []
 
@@ -150,8 +179,7 @@ def compute_blocks(
 
     d = start
     while d <= end:
-        phase = calculate_phase(d, cycles, events)["phase"]
-        key = "A" if phase in group_a else "B" if phase in group_b else None
+        key = group_of(calculate_phase(d, cycles, events))
         if key != run_key:
             if run_key is not None and run_start is not None and prev is not None:
                 blocks.append((run_key, run_start, prev))

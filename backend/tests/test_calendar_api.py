@@ -113,3 +113,30 @@ async def test_labels_mode_validation(client: AsyncClient):
 
     bad = await client.patch("/api/calendar/subscription", json={"labels_mode": "nope"})
     assert bad.status_code == 422
+
+
+async def test_feed_predicts_bleeding_only_when_the_method_schedules_it(
+    client: AsyncClient, session: AsyncSession, user: User
+):
+    await _seed_confident(session, user)
+    enable = (await client.post("/api/calendar/subscription/enable")).json()
+    url = f"/api/calendar/{_token_from_url(enable['feed_url'])}.ics"
+    counts = {}
+    for method in ("pilule_combinee", "sterilet_hormonal"):
+        assert (await client.patch("/api/users/me", json={"contraception": method})).status_code == 200
+        counts[method] = (await client.get(url)).text.count("BEGIN:VEVENT")
+    assert counts["pilule_combinee"] > 4
+    assert counts["sterilet_hormonal"] == 2  # the two periods logged in the last 35 days
+
+
+async def test_calendar_month_tells_logged_periods_from_projected_ones(
+    client: AsyncClient, session: AsyncSession, user: User
+):
+    await _seed_confident(session, user)
+    today = date.today()
+    later = today + timedelta(days=60)
+    now = (await client.get(f"/api/phases/calendar?month={today:%Y-%m}")).json()["days"]
+    then = (await client.get(f"/api/phases/calendar?month={later:%Y-%m}")).json()["days"]
+    assert next(d for d in now if d["date"] == str(today))["period_logged"] is True
+    assert any(d["phase"] == "menstruation" for d in then)
+    assert not any(d["period_logged"] for d in then)

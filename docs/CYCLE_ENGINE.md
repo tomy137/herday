@@ -185,7 +185,7 @@ La confiance porte sur la date des **prochaines regles**, jamais sur l'ovulation
 ### Cas particuliers
 
 - **Cycle tres long (> 45 j)** : presque toujours un debut oublie. Il est decoupe en plusieurs cycles estimes.
-- **Contraception hormonale** (pilules, patch, anneau, sterilet hormonal, implant, injection) : ni phases ni ovulation ne sont affichees, seulement les regles et leur prevision. Chacun regle son propre affichage : sa reponse a elle n'est jamais transmise a l'autre. L'ancienne reponse « oui » reste acceptee.
+- **Contraception hormonale** (pilules, patch, anneau, sterilet hormonal, implant, injection) : ni phases ni ovulation ne sont affichees, seulement les regles. Leur prevision n'est gardee que pour la pilule combinee, le patch et l'anneau (`SCHEDULED_BLEEDING`) : avec les autres methodes, seules les regles notees s'affichent (`period_logged`). Les echos, classes par phase, sont masques. Chacun regle son propre affichage : sa reponse a elle n'est jamais transmise a l'autre. L'ancienne reponse « oui » reste acceptee.
 - **Ovulation et fertilite** : simple estimation, a ne jamais utiliser comme contraception.
 
 Les choix et leurs sources sont presentes dans l'app : Reglages > « Nos choix, etudes a l'appui » (`frontend/src/constants/studies.ts`, `evidence.json`).

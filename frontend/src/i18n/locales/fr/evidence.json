@@ -16,7 +16,6 @@
     "choice": "Une décision de conception. Les études l'éclairent, elles ne la prouvent pas."
   },
   "read": {
-    "full": "lue en entier",
     "partial": "lue en partie",
     "abstract": "résumé seulement"
   },
@@ -38,9 +37,14 @@
   "choices": {
     "ranges": {
       "title": "Des plages, jamais un jour",
-      "what": "L'ovulation et les prochaines règles s'affichent comme une période de plusieurs jours.",
+      "what": "L'ovulation et les prochaines règles s'affichent comme une période de plusieurs jours, plus ou moins longue selon la régularité de ses cycles.",
       "why": "Pour un cycle de 28 jours, le meilleur jour annoncé pour l'ovulation n'est juste qu'environ une fois sur cinq. Il faut une fenêtre de 8 jours pour avoir raison 9 fois sur 10. Même chez des femmes aux cycles réguliers, la période fertile est difficile à prévoir.",
-      "limit": "La plage de 8 jours vient de tests urinaires chez des volontaires. L'ovulation peut aussi tomber en dehors, ou ne pas avoir lieu."
+      "limit": "La plage de 8 jours vient de tests urinaires chez des volontaires. L'ovulation peut aussi tomber en dehors, ou ne pas avoir lieu. La plage des règles est notre calcul : elles peuvent aussi arriver en dehors.",
+      "points": [
+        "Ovulation possible : 8 jours avec des cycles réguliers, 10 au tout début, avant d'avoir assez de cycles notés.",
+        "Prochaines règles : de 5 jours avec des cycles très réguliers à 9 jours au tout début.",
+        "Si ses cycles varient beaucoup, les plages s'élargissent : 11 ou 12 jours, parfois plus de deux semaines."
+      ]
     },
     "own_cycles": {
       "title": "Ses cycles à elle, pas la moyenne",
@@ -67,10 +71,17 @@
       "limit": "Nous n'avons trouvé aucune étude qui teste directement cette question."
     },
     "contraception": {
-      "title": "Demander quelle contraception",
-      "what": "Avec une méthode hormonale, l'app n'affiche plus ni phases ni ovulation.",
+      "title": "Contraception : ce que l'app affiche encore",
+      "what": "La réponse change l'affichage, jamais le calcul des cycles. Chaque personne règle son propre affichage, et la réponse n'est pas montrée à l'autre.",
       "why": "Sous pilule combinée ou au désogestrel, très peu de femmes ovulent, 1 à 5 % selon la pilule. Avec d'autres pilules sans œstrogène, c'est plus de 4 sur 10, et avec un stérilet hormonal, la majorité. La petite hausse de désir du milieu de cycle ne s'observe pas sous contraception hormonale.",
-      "limit": "Nous n'avons pas retenu d'étude sur l'implant ni l'injection : dans le doute, l'app n'affirme rien."
+      "limit": "Nous n'avons pas retenu d'étude sur l'implant ni l'injection. Ce que nous disons des saignements vient de connaissances médicales générales, pas des études citées ici. Avec un stérilet hormonal, un cycle peut continuer sans saignement : l'app ne peut pas le voir.",
+      "points": [
+        "Sans hormones (rien, préservatif, stérilet au cuivre) : le cycle naturel continue, l'app est complète.",
+        "Pilule classique, patch ou anneau : le cycle naturel est presque toujours bloqué. Les saignements viennent de la pause : l'app les estime, sans phases ni ovulation.",
+        "Pilule sans œstrogène, stérilet hormonal, implant ou injection : les saignements sont souvent irréguliers ou absents. L'app garde ceux qui sont notés et ne prévoit rien.",
+        "Sous hormones, HerDays sert donc surtout de carnet : pas de moments, de conseils du jour ni d'échos.",
+        "« Je ne sais pas » : l'app reste complète. Mieux vaut poser la question, car ses estimations peuvent être fausses."
+      ]
     },
     "not_birth_control": {
       "title": "Jamais une contraception",

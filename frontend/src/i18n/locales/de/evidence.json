@@ -16,7 +16,6 @@
     "choice": "Eine Gestaltungsentscheidung. Studien stützen sie, beweisen sie aber nicht."
   },
   "read": {
-    "full": "vollständig gelesen",
     "partial": "teilweise gelesen",
     "abstract": "nur Zusammenfassung"
   },
@@ -38,9 +37,14 @@
   "choices": {
     "ranges": {
       "title": "Spannen, nie ein einzelner Tag",
-      "what": "Eisprung und nächste Periode werden als Zeitraum von mehreren Tagen angezeigt.",
+      "what": "Eisprung und nächste Periode werden als Zeitraum von mehreren Tagen angezeigt, je nach Regelmäßigkeit ihrer Zyklen länger oder kürzer.",
       "why": "Bei einem 28-Tage-Zyklus stimmt der beste geschätzte Tag für den Eisprung nur etwa in einem von fünf Fällen. Um in 9 von 10 Fällen richtigzuliegen, braucht es ein Fenster von 8 Tagen. Selbst bei regelmäßigen Zyklen ist die fruchtbare Zeit schwer vorherzusagen.",
-      "limit": "Die 8 Tage stammen aus Urintests bei Freiwilligen. Der Eisprung kann auch außerhalb liegen oder ausbleiben."
+      "limit": "Die 8 Tage stammen aus Urintests bei Freiwilligen. Der Eisprung kann auch außerhalb liegen oder ausbleiben. Die Spanne der Periode ist unsere eigene Berechnung: Sie kann auch außerhalb kommen.",
+      "points": [
+        "Möglicher Eisprung: 8 Tage bei regelmäßigen Zyklen, 10 ganz am Anfang, bevor genug Zyklen eingetragen sind.",
+        "Nächste Periode: von 5 Tagen bei sehr regelmäßigen Zyklen bis 9 Tage ganz am Anfang.",
+        "Schwanken ihre Zyklen stark, werden die Spannen breiter: 11 oder 12 Tage, manchmal mehr als zwei Wochen."
+      ]
     },
     "own_cycles": {
       "title": "Ihre Zyklen, nicht der Durchschnitt",
@@ -67,10 +71,17 @@
       "limit": "Wir haben keine Studie gefunden, die diese Frage direkt prüft."
     },
     "contraception": {
-      "title": "Nach der Verhütungsmethode fragen",
-      "what": "Bei einer hormonellen Methode zeigt die App weder Phasen noch Eisprung.",
+      "title": "Verhütung: was die App noch anzeigt",
+      "what": "Die Antwort ändert die Anzeige, nie die Berechnung der Zyklen. Jede Person stellt ihre eigene Anzeige ein, und die Antwort wird der anderen nicht gezeigt.",
       "why": "Mit der Kombinationspille oder Desogestrel haben sehr wenige Frauen einen Eisprung, je nach Pille 1 bis 5 %. Mit anderen östrogenfreien Pillen sind es mehr als 4 von 10, mit einer Hormonspirale die Mehrheit. Der kleine Anstieg des Verlangens in der Zyklusmitte zeigt sich unter hormoneller Verhütung nicht.",
-      "limit": "Zu Implantat und Spritze haben wir keine Studie herangezogen: Im Zweifel behauptet die App nichts."
+      "limit": "Zu Implantat und Spritze haben wir keine Studie herangezogen. Was wir über Blutungen sagen, ist allgemeines medizinisches Wissen und stammt nicht aus den hier genannten Studien. Mit einer Hormonspirale kann ein Zyklus ohne Blutung weiterlaufen: Das kann die App nicht sehen.",
+      "points": [
+        "Ohne Hormone (nichts, Kondom, Kupferspirale): Der natürliche Zyklus läuft weiter, die App ist vollständig.",
+        "Kombinationspille, Pflaster oder Ring: Der natürliche Zyklus ist fast immer blockiert. Die Blutung kommt durch die Pause: Die App schätzt sie, ohne Phasen oder Eisprung.",
+        "Östrogenfreie Pille, Hormonspirale, Implantat oder Spritze: Blutungen sind oft unregelmäßig oder bleiben aus. Die App behält, was eingetragen ist, und sagt nichts voraus.",
+        "Unter Hormonen dient HerDays also vor allem als Tagebuch: keine Momente, keine Tagestipps, keine Echos.",
+        "„Ich weiß es nicht“: Die App bleibt vollständig. Besser nachfragen, denn ihre Schätzungen können falsch sein."
+      ]
     },
     "not_birth_control": {
       "title": "Niemals Verhütung",

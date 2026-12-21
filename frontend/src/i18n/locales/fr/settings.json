@@ -34,9 +34,11 @@
     },
     "history": "Historique des cycles",
     "history_hint": "Durées, et correction des dates de règles",
-    "contraception_hormonal": "Avec cette contraception, le calendrier ne dit rien de l'ovulation : l'app n'affichera ni phases ni ovulation, seulement les règles.",
+    "contraception_hormonal": "Sous contraception hormonale, HerDays te servira surtout de carnet : ni phases, ni ovulation, ni échos par phase.",
     "contraception_private": "Ta réponse ne règle que ton affichage.",
-    "contraception_private_her": "Ta réponse ne règle que ton affichage : ton ou ta partenaire ne la voit pas."
+    "contraception_private_her": "Ta réponse ne règle que ton affichage : ton ou ta partenaire ne la voit pas.",
+    "contraception_forecast": "Les prochaines règles restent estimées.",
+    "contraception_no_forecast": "Les prochaines règles ne sont pas prévues : avec cette méthode, elles sont souvent irrégulières ou absentes."
   },
   "about": {
     "philosophy": "Comment ça marche",
@@ -99,8 +101,13 @@
       "a_body": "Pré-ovulatoire, puis ovulation estimée : le milieu de cycle, à quelques jours près. À ne pas utiliser comme contraception.",
       "b_name": "🌙 Période B",
       "b_body": "Pré-menstruelle (SPM), puis les règles : la fin d'un cycle et le début du suivant.",
-      "rest": "Entre les deux, rien n'est affiché : ce sont les phases post-menstruelle (juste après les règles) et post-ovulatoire (juste après l'ovulation)."
-    }
+      "rest": "Entre les deux, rien n'est affiché : ce sont les phases post-menstruelle (juste après les règles) et post-ovulatoire (juste après l'ovulation).",
+      "p_name": "🌙 Période B",
+      "p_body": "Les règles.",
+      "rest_hormonal": "Avec une contraception hormonale, rien d'autre n'est affiché.",
+      "rest_no_forecast": "Avec cette contraception, seules les règles notées apparaissent : rien n'est prévu."
+    },
+    "body_hormonal": "Ajoute les règles à ton agenda (Google, Apple…). Le lien se met à jour tout seul."
   },
   "partner": {
     "nickname": "Surnom",

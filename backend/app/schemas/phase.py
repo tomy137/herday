@@ -48,6 +48,8 @@ class CalendarDay(BaseModel):
     # Real length of a finished cycle, predicted one otherwise.
     cycle_length: int | None = None
     ovulation_possible: bool = False
+    # Bleeding day of a logged period, as opposed to a projected one.
+    period_logged: bool = False
     parent_phase: str | None = None
     has_journal: bool = False
     # The partner shared a note that day (never set for a personal note alone).

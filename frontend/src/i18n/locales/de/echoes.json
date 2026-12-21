@@ -31,7 +31,8 @@
     "count_one": "{{count}} Notiz",
     "count_other": "{{count}} Notizen",
     "none": "Noch keine Notizen.",
-    "more": "Weitere anzeigen"
+    "more": "Weitere anzeigen",
+    "intro_no_echoes": "Deine Notizen und die, die mit dir geteilt werden."
   },
   "title_her": "Was ihr in der Phase {{phase}} während der letzten Zyklen notiert habt.",
   "notes_title_partner": "Auszüge aus diesen Notizen"

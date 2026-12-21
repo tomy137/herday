@@ -98,6 +98,10 @@ struct PhaseSnapshot {
         )
     }
 
+    var isUnknown: Bool { systemState == "unknown" }
+    /// Set up, but there is no phase to show (hormonal contraception): stay neutral.
+    var hasNoPhase: Bool { phase == "none" }
+
     var daysLeftLabel: String {
         guard let n = phaseEndsIn, n > 0 else { return "bascule aujourd'hui" }
         return n == 1 ? "1 j restant" : "\(n) j restants"
@@ -450,10 +454,12 @@ struct FlatCycleChart: View {
 // MARK: - Home-screen widgets
 
 private struct OpenAppHint: View {
+    let s: PhaseSnapshot
     var body: some View {
         VStack(spacing: 2) {
-            Text("Ouvre HerDays").font(.headline)
-            Text("pour activer le suivi").font(.caption2).foregroundColor(.secondary)
+            Text(s.hasNoPhase ? "HerDays" : "Ouvre HerDays").font(.headline)
+            Text(s.hasNoPhase ? "Touche pour ouvrir ton carnet" : "pour activer le suivi")
+                .font(.caption2).foregroundColor(.secondary).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -462,8 +468,8 @@ private struct OpenAppHint: View {
 struct SmallDialView: View {
     let s: PhaseSnapshot
     var body: some View {
-        if s.systemState == "unknown" {
-            OpenAppHint()
+        if s.isUnknown {
+            OpenAppHint(s: s)
         } else {
             CycleDial(s: s)
         }
@@ -473,8 +479,8 @@ struct SmallDialView: View {
 struct MediumDialView: View {
     let s: PhaseSnapshot
     var body: some View {
-        if s.systemState == "unknown" {
-            OpenAppHint()
+        if s.isUnknown {
+            OpenAppHint(s: s)
         } else {
             let ink = s.cycleZone.ink
             HStack(spacing: 14) {
@@ -592,7 +598,7 @@ struct LargeView: View {
 struct AccessoryInlineView: View {
     let s: PhaseSnapshot
     var body: some View {
-        Text(s.posture.prefix(2).joined(separator: " · "))
+        Text(s.isUnknown ? "HerDays" : s.posture.prefix(2).joined(separator: " · "))
     }
 }
 
@@ -601,7 +607,7 @@ struct AccessoryCircularView: View {
     var body: some View {
         ZStack {
             AccessoryWidgetBackground()
-            if s.systemState == "unknown" {
+            if s.isUnknown {
                 Image(systemName: "moon").font(.system(size: 18))
             } else {
                 CycleDial(s: s, mono: true).padding(2)
@@ -631,16 +637,22 @@ struct HerDayWidgetEntryView: View {
 
     var body: some View {
         let s = entry.snapshot
-        let zoneBackground = s.systemState == "unknown" ? Color.gray.opacity(0.12) : s.cycleZone.background
+        let zoneBackground = s.isUnknown ? Color.gray.opacity(0.12) : s.cycleZone.background
         switch family {
         case .accessoryInline:
             AccessoryInlineView(s: s)
         case .accessoryCircular:
             AccessoryCircularView(s: s).containerBackground(.clear, for: .widget)
         case .accessoryRectangular:
-            AccessoryRectangularView(s: s).containerBackground(.clear, for: .widget)
+            Group {
+                if s.isUnknown { Text("HerDays").font(.headline) } else { AccessoryRectangularView(s: s) }
+            }
+            .containerBackground(.clear, for: .widget)
         case .systemLarge:
-            LargeView(s: s).containerBackground(Color(red: 0.992, green: 0.984, blue: 0.969), for: .widget)
+            Group {
+                if s.isUnknown { OpenAppHint(s: s) } else { LargeView(s: s) }
+            }
+            .containerBackground(Color(red: 0.992, green: 0.984, blue: 0.969), for: .widget)
         case .systemMedium:
             MediumDialView(s: s).containerBackground(zoneBackground, for: .widget)
         default:

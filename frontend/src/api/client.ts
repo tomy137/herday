@@ -317,6 +317,8 @@ export interface CalendarDay {
   /** Real length of a finished cycle, predicted one otherwise. */
   cycle_length: number | null;
   ovulation_possible: boolean;
+  /** Bleeding day of a logged period, as opposed to a projected one. */
+  period_logged: boolean;
   parent_phase: string | null;
   has_journal: boolean;
   /** The partner shared a note that day. */

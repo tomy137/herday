@@ -33,6 +33,14 @@ export interface WidgetPhasePayload {
   medicalLabel: string;
 }
 
+/** Hormonal contraception: no phase to show. « none » gives the widgets a neutral text. */
+export const NO_PHASE_PAYLOAD: WidgetPhasePayload = {
+  phase: 'none', phaseLabel: '', dayInCycle: 0, cycleLength: 0, nextPeriodIn: null, phaseEndsIn: null,
+  periodDuration: 0, tipTitle: '', tipBody: '', systemState: 'unknown', posture: [], range: '',
+  phaseSpan: 1, phaseDayIdx: 1, echoHelpful: null, zone: '', zoneLabel: '', zoneEndsIn: null,
+  postureLabel: '', medicalLabel: '',
+};
+
 const WidgetBridge = registerPlugin<WidgetBridgePlugin>('WidgetBridge');
 
 /** Home-screen widgets exist on iOS (WidgetKit) and Android (app.herdays.widget). */

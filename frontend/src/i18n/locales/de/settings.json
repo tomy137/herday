@@ -34,9 +34,11 @@
     },
     "history": "Zyklusverlauf",
     "history_hint": "Dauer und Korrektur der Periodendaten",
-    "contraception_hormonal": "Mit dieser Verhütung sagt der Kalender nichts über den Eisprung: Die App zeigt weder Phasen noch Eisprung, nur die Periode.",
+    "contraception_hormonal": "Bei hormoneller Verhütung dient HerDays vor allem als Tagebuch: keine Phasen, kein Eisprung, keine Echos nach Phase.",
     "contraception_private": "Deine Antwort ändert nur deine eigene Anzeige.",
-    "contraception_private_her": "Deine Antwort ändert nur deine eigene Anzeige: Dein Partner oder deine Partnerin sieht sie nicht."
+    "contraception_private_her": "Deine Antwort ändert nur deine eigene Anzeige: Dein Partner oder deine Partnerin sieht sie nicht.",
+    "contraception_forecast": "Die nächste Periode wird weiterhin geschätzt.",
+    "contraception_no_forecast": "Die nächste Periode wird nicht vorhergesagt: Mit dieser Methode sind Blutungen oft unregelmäßig oder bleiben aus."
   },
   "about": {
     "philosophy": "Wie es funktioniert",
@@ -99,8 +101,13 @@
       "a_body": "Präovulatorisch, dann geschätzter Eisprung: die Zyklusmitte, plus/minus einige Tage. Nicht als Verhütung verwenden.",
       "b_name": "🌙 Phase B",
       "b_body": "Prämenstruell (PMS), dann die Periode: das Ende eines Zyklus und der Anfang des nächsten.",
-      "rest": "Dazwischen wird nichts angezeigt: Das sind die postmenstruelle Phase (direkt nach der Periode) und die postovulatorische Phase (direkt nach dem Eisprung)."
-    }
+      "rest": "Dazwischen wird nichts angezeigt: Das sind die postmenstruelle Phase (direkt nach der Periode) und die postovulatorische Phase (direkt nach dem Eisprung).",
+      "p_name": "🌙 Phase B",
+      "p_body": "Die Periode.",
+      "rest_hormonal": "Bei hormoneller Verhütung wird sonst nichts angezeigt.",
+      "rest_no_forecast": "Bei dieser Verhütung erscheinen nur eingetragene Perioden: Nichts wird vorhergesagt."
+    },
+    "body_hormonal": "Füge die Periode deinem eigenen Kalender hinzu (Google, Apple…). Der Link aktualisiert sich von selbst."
   },
   "partner": {
     "nickname": "Spitzname",

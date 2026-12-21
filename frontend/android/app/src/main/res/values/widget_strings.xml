@@ -4,6 +4,8 @@
     <string name="widget_description">Où on en est dans le cycle : Nuit, Aube, Jour ou Crépuscule.</string>
     <string name="widget_open_app">Ouvre HerDays</string>
     <string name="widget_open_app_hint">pour activer le suivi</string>
+    <string name="widget_no_phase">HerDays</string>
+    <string name="widget_no_phase_hint">Touche pour ouvrir ton carnet</string>
     <string name="widget_last_day">dernier jour</string>
     <plurals name="widget_days_left">
         <item quantity="one">encore %d jour</item>

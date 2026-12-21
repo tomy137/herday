@@ -10,6 +10,7 @@ import type { Phase } from '../lib/cycle-engine';
 import { PHASE_HEX } from '../constants/phases';
 import { PHASE_ORDER, PASTILLE_GLYPHS } from '../constants/phase-meta';
 import type { PastilleId } from '../constants/phase-meta';
+import { isHormonal } from '../lib/contraception';
 import Header from '../components/layout/Header';
 import EchoRow from '../components/home/EchoRow';
 import FrequencyRow from '../components/echoes/FrequencyRow';
@@ -102,7 +103,10 @@ export default function Echoes() {
   const [partnerList, setPartnerList] = useState<Page<SharedJournalEntry> | null>(null);
   const requestId = useRef(0);
   const { t: tSpace } = useTranslation('space');
-  const isHer = useAuth().user?.role === 'menstruating';
+  const { user } = useAuth();
+  const isHer = user?.role === 'menstruating';
+  // Echoes are sorted by phase: without phases, only the notes remain.
+  const phasesHidden = isHormonal(user?.contraception);
   const partnerNotes = usePartner().about(tSpace, 'journal.partner_notes');
 
   useEffect(() => {
@@ -115,6 +119,7 @@ export default function Echoes() {
   }, []);
 
   useEffect(() => {
+    if (phasesHidden) return;
     (async () => {
       const request = ++requestId.current;
       try {
@@ -172,7 +177,7 @@ export default function Echoes() {
       <div className="flex flex-col gap-5 px-5 pb-6 pt-2">
         <div>
           <h1 className="text-[30px] font-bold leading-tight tracking-tight text-ink">{t('carnet.title')}</h1>
-          <p className="mt-1 text-[13.5px] leading-snug text-warm-500">{t('carnet.intro')}</p>
+          <p className="mt-1 text-[13.5px] leading-snug text-warm-500">{t(phasesHidden ? 'carnet.intro_no_echoes' : 'carnet.intro')}</p>
         </div>
 
         {/* Recent notes — each one opens in the note editor to complete or correct it */}
@@ -194,6 +199,7 @@ export default function Echoes() {
           </section>
         )}
 
+        {!phasesHidden && <>
         <div>
           <h2 className="text-[20px] font-bold leading-tight tracking-tight text-ink">{t('carnet.echoes_title')}</h2>
           <p className="mt-1 text-[13.5px] leading-snug text-warm-500">
@@ -236,6 +242,7 @@ export default function Echoes() {
             )}
           </>
         )}
+        </>}
       </div>
     </div>
   );

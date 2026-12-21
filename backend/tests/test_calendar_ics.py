@@ -70,8 +70,19 @@ def test_blocks_are_ordered_and_disjoint():
 def test_hormonal_contraception_shows_bleeding_days_only():
     """Neither ovulation nor PMS days can be read off a calendar then."""
     blocks = compute_blocks(_confident_cycles(), [], TODAY, hormonal=True)
-    assert {key for key, _, _ in blocks} == {"B"}
+    assert {key for key, _, _ in blocks} == {"P"}
     assert all((end - start).days + 1 <= 5 for _, start, end in blocks)
+    assert max(start for _, start, _ in blocks) > TODAY
+    explicit = render_ics(_user(mode="explicit"), blocks, "herdays.app", TODAY)
+    assert "SUMMARY:Règles\r\n" in explicit and "SPM" not in explicit
+
+
+def test_unpredictable_bleeding_shows_logged_periods_only():
+    """Hormonal IUD, implant…: the last logged period, no projection."""
+    blocks = compute_blocks(_confident_cycles(), [], TODAY, hormonal=True, forecast=False)
+    assert blocks == [("P", date(2026, 3, 26), date(2026, 3, 30))]
+    overdue = compute_blocks(_confident_cycles(), [], date(2026, 6, 20), hormonal=True, forecast=False)
+    assert overdue == []
 
 
 def test_period_b_spans_cycle_boundary():

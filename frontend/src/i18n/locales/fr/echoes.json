@@ -31,7 +31,8 @@
     "count_one": "{{count}} note",
     "count_other": "{{count}} notes",
     "none": "Aucune note pour l'instant.",
-    "more": "Voir les suivantes"
+    "more": "Voir les suivantes",
+    "intro_no_echoes": "Tes notes, et celles que l'autre partage avec toi."
   },
   "title_her": "Ce que vous avez noté, à la phase {{phase}}, lors des derniers cycles.",
   "notes_title_partner": "Extraits de ses notes"

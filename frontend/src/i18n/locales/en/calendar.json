@@ -75,5 +75,6 @@
     "add": "Add a past period"
   },
   "ovulation_possible": "Ovulation possible: one of these days, but no one can say which.",
-  "hormonal": "With hormonal contraception, only the period is shown."
+  "hormonal": "With hormonal contraception, only the period is shown.",
+  "hormonal_no_forecast": "With this contraception, only logged periods are shown: nothing is predicted."
 }

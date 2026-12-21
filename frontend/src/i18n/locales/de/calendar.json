@@ -75,5 +75,6 @@
     "add": "Frühere Periode hinzufügen"
   },
   "ovulation_possible": "Eisprung möglich: an einem dieser Tage, an welchem, kann niemand sagen.",
-  "hormonal": "Bei hormoneller Verhütung wird nur die Periode angezeigt."
+  "hormonal": "Bei hormoneller Verhütung wird nur die Periode angezeigt.",
+  "hormonal_no_forecast": "Bei dieser Verhütung werden nur eingetragene Perioden angezeigt: Nichts wird vorhergesagt."
 }

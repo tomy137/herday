@@ -14,6 +14,9 @@ EXPERTISE_LEVELS = {"decouverte", "bases", "expert"}
 HORMONAL_CONTRACEPTION = {
     "oui", "pilule_combinee", "pilule_progestative", "sterilet_hormonal", "implant",
 }
+# Only the pill, patch or ring with a break brings bleeding on a schedule. With the
+# other methods it is often irregular or absent: nothing is predicted.
+SCHEDULED_BLEEDING = {"pilule_combinee"}
 CONTRACEPTION_VALUES = HORMONAL_CONTRACEPTION | {"non", "inconnu"}
 NICKNAME_MAX_LENGTH = 40
 

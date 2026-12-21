@@ -144,6 +144,11 @@ public class PhaseSnapshot {
         return "unknown".equals(systemState);
     }
 
+    /** Set up, but there is no phase to show (hormonal contraception): stay neutral. */
+    boolean hasNoPhase() {
+        return "none".equals(phase);
+    }
+
     /** Zone from the app payload, else derived from the phase (older payloads). */
     Zone cycleZone() {
         Zone z = Zone.fromId(zone);

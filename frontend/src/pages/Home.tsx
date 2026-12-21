@@ -8,7 +8,7 @@ import type { Phase } from '../lib/cycle-engine';
 import { MIN_CYCLE_LENGTH } from '../lib/cycle-engine';
 import { PHASE_PARENT, PHASE_RANGES_28 } from '../constants/phase-meta';
 import { PHASE_ZONE, ZONE_INK_HEX, zoneEndsIn } from '../constants/phases';
-import { syncPhaseToWidget } from '../native/widgetBridge';
+import { NO_PHASE_PAYLOAD, syncPhaseToWidget } from '../native/widgetBridge';
 import Header from '../components/layout/Header';
 import EchoCard from '../components/home/EchoCard';
 import CycleDial from '../components/home/CycleDial';
@@ -23,7 +23,7 @@ import BottomSheet from '../components/ui/BottomSheet';
 import ConfidenceBadge from '../components/ui/ConfidenceBadge';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../contexts/AuthContext';
-import { isHormonal } from '../lib/contraception';
+import { canForecastPeriod, isHormonal } from '../lib/contraception';
 import { usePartner } from '../lib/partner';
 import { MAX_PERIOD_DAYS, periodEndDate } from '../lib/cycles';
 import { capitalize, firstSentence } from '../lib/text';
@@ -54,6 +54,7 @@ export default function Home() {
   const partner = usePartner();
   // Hormonal contraception: the calendar says nothing about phases, so neither do we.
   const phasesHidden = isHormonal(user?.contraception);
+  const forecast = canForecastPeriod(user?.contraception);
   const { who: partnerWho, context: partnerContext } = partner.vars;
   const phaseContent = (p: Phase) => ({
     short: tPhases(`${p}.short`),
@@ -81,13 +82,18 @@ export default function Home() {
   } | null>(null);
 
   const syncWidget = useCallback((phaseInfo: PhaseInfo, echoes: EchoAggregate | null) => {
+    // Nothing to show, and the lock screen must not hint at why.
+    if (phasesHidden) {
+      void syncPhaseToWidget(NO_PHASE_PAYLOAD);
+      return;
+    }
     const phase = phaseInfo.phase as Phase;
     const posture = tPhases(`${phase}.posture`, { returnObjects: true }) as string[];
     const band = PHASE_RANGES_28[phase];
     const span = phase === 'menstruation' ? phaseInfo.period_duration : Math.max(1, band.to - band.from + 1);
     const idx = Math.min(span, Math.max(1, span - (phaseInfo.phase_ends_in ?? 1) + 1));
     void syncPhaseToWidget({
-      phase: phasesHidden || phaseInfo.system_state === 'unknown' ? 'unknown' : phaseInfo.phase,
+      phase: phaseInfo.system_state === 'unknown' ? 'unknown' : phaseInfo.phase,
       phaseLabel: tPhases(`${phase}.short`),
       dayInCycle: phaseInfo.day_in_cycle,
       cycleLength: phaseInfo.cycle_length,
@@ -96,7 +102,7 @@ export default function Home() {
       periodDuration: phaseInfo.period_duration,
       tipTitle: posture.slice(0, 3).join(' · '),
       tipBody: tPhases(`${phase}.bio`),
-      systemState: phasesHidden ? 'unknown' : phaseInfo.system_state,
+      systemState: phaseInfo.system_state,
       posture,
       range: tPhases(`${phase}.range`),
       phaseSpan: span,
@@ -269,7 +275,7 @@ export default function Home() {
   // pre-menstrual phase, or when it's expected within 2 days (or late).
   // Otherwise a quiet action at the bottom covers early periods / corrections.
   const periodSpotlight =
-    phase === 'pre_menstrual' || (info.next_period_in != null && info.next_period_in <= PERIOD_DUE_DAYS);
+    forecast && (phase === 'pre_menstrual' || (info.next_period_in != null && info.next_period_in <= PERIOD_DUE_DAYS));
   // The last day of the current period: presumed until someone enters it. Asked
   // around the presumed end, then left to a quiet action (also to correct it).
   const currentPeriod: PeriodRef | null = info.cycle_start && info.day_in_cycle <= MAX_PERIOD_DAYS
@@ -279,8 +285,9 @@ export default function Home() {
     !!currentPeriod && !periodSpotlight && !info.period_known
     && info.day_in_cycle >= info.period_duration - 1
     && info.day_in_cycle <= info.period_duration + END_PROMPT_DAYS;
-  const quietPeriodLabel =
-    phase === 'menstruation' ? tCommon('period.correct_start') : tCommon('period.early');
+  const quietPeriodLabel = !forecast
+    ? (isHer ? tSpace('her_view.period_declare') : tCommon('period.declare'))
+    : phase === 'menstruation' ? tCommon('period.correct_start') : tCommon('period.early');
   const dateLabel = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
     .format(new Date())
     .replace(/^\w/, (c) => c.toUpperCase());
@@ -311,11 +318,11 @@ export default function Home() {
           <div>
             <h1 className="text-[30px] font-bold leading-tight tracking-tight text-ink">{tCommon('home.title')}</h1>
             <div className="text-[13px] text-warm-500">
-              {dateLabel} · {tCommon('home.day', { day: info.day_in_cycle, length: info.cycle_length })}
+              {dateLabel}{forecast && ` · ${tCommon('home.day', { day: info.day_in_cycle, length: info.cycle_length })}`}
             </div>
           </div>
           <div className="pt-2">
-            <ConfidenceBadge confidence={info.confidence} systemState={info.system_state} compact />
+            {forecast && <ConfidenceBadge confidence={info.confidence} systemState={info.system_state} compact />}
           </div>
         </div>
 
@@ -323,9 +330,9 @@ export default function Home() {
           <div className="flex flex-col gap-3 rounded-[20px] bg-warm-100 px-4 py-4">
             <div className="text-[18px] font-bold leading-tight text-ink">{tCommon('home.hormonal_title')}</div>
             <p className="text-[13.5px] leading-relaxed text-ink-soft">
-              {tCommon(`home.hormonal.${user?.contraception ?? 'oui'}`)} {tCommon('home.hormonal_body')}
+              {tCommon(`home.hormonal.${user?.contraception ?? 'oui'}`)} {tCommon(forecast ? 'home.hormonal_body' : 'home.hormonal_body_no_forecast')}
             </p>
-            <Forecast info={info} ovulation={false} />
+            {forecast && <Forecast info={info} ovulation={false} />}
           </div>
         ) : (
           <>
@@ -414,7 +421,7 @@ export default function Home() {
           />
         )}
 
-        {echo && <EchoCard echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
+        {echo && !phasesHidden && <EchoCard echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
 
         {currentPeriod && !endSpotlight && !periodSpotlight && (
           <button

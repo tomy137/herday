@@ -25,6 +25,7 @@ function LevelTag({ level }: { level: Level }) {
 
 function Choice({ choice }: { choice: AppChoice }) {
   const { t } = useTranslation('evidence');
+  const points = choice.points ? t(`choices.${choice.key}.points`, { returnObjects: true }) as string[] : [];
   return (
     <details className="group rounded-[16px] bg-warm-100">
       <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
@@ -39,6 +40,11 @@ function Choice({ choice }: { choice: AppChoice }) {
           <section key={part}>
             <h3 className="mb-1 text-[13px] font-bold text-ink">{t(part)}</h3>
             <p className="text-[14px] leading-relaxed text-ink-soft">{t(`choices.${choice.key}.${part}`)}</p>
+            {part === 'what' && points.length > 0 && (
+              <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-4 text-[14px] leading-relaxed text-ink-soft">
+                {points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            )}
           </section>
         ))}
         <section>
@@ -46,15 +52,15 @@ function Choice({ choice }: { choice: AppChoice }) {
           <ul className="flex flex-col">
             {choice.studies.map((id) => {
               const study = STUDIES[id];
-              const funding = 'funding' in study ? study.funding : undefined;
+              const notes = [
+                study.read !== 'full' && t(`read.${study.read}`),
+                'funding' in study && study.funding && t(`funding.${study.funding}`),
+              ].filter(Boolean);
               return (
                 <li key={id}>
                   <a href={study.href} target="_blank" rel="noreferrer" className="flex min-h-[40px] flex-wrap items-center gap-x-2 text-[13px] leading-snug text-warm-500">
                     <span className="font-medium text-ink underline underline-offset-4">{study.label}</span>
-                    <span>
-                      {t(`read.${study.read}`)}
-                      {funding && ` · ${t(`funding.${funding}`)}`}
-                    </span>
+                    {notes.length > 0 && <span>{notes.join(' · ')}</span>}
                   </a>
                 </li>
               );

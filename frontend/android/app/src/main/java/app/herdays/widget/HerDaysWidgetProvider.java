@@ -51,6 +51,10 @@ public class HerDaysWidgetProvider extends AppWidgetProvider {
         RemoteViews views;
         if (s.isUnknown()) {
             views = new RemoteViews(context.getPackageName(), R.layout.widget_unknown);
+            if (s.hasNoPhase()) {
+                views.setTextViewText(R.id.hint_title, context.getString(R.string.widget_no_phase));
+                views.setTextViewText(R.id.hint_body, context.getString(R.string.widget_no_phase_hint));
+            }
             setOpenApp(context, views);
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Android 12+: the launcher picks the largest layout that fits, also while resizing.

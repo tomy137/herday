@@ -31,7 +31,8 @@
     "count_one": "{{count}} note",
     "count_other": "{{count}} notes",
     "none": "No notes yet.",
-    "more": "Show more"
+    "more": "Show more",
+    "intro_no_echoes": "Your notes, and the ones shared with you."
   },
   "title_her": "What you both noted, during the {{phase}} phase, in recent cycles.",
   "notes_title_partner": "Excerpts from these notes"

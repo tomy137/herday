@@ -9,7 +9,7 @@ import { formatDate, today, monthKey, parseDate } from '../lib/date-utils';
 import { PHASE_HEX, PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
 import { PHASE_ORDER } from '../constants/phase-meta';
 import { useAuth } from '../contexts/AuthContext';
-import { isHormonal } from '../lib/contraception';
+import { canForecastPeriod, isHormonal } from '../lib/contraception';
 import { usePartner } from '../lib/partner';
 import { calendarView, inSamePhaseStretch } from '../lib/calendar';
 import Header from '../components/layout/Header';
@@ -70,9 +70,11 @@ export default function Calendar() {
   const { year, month, day: selectedDay } = calendarView(searchParams, todayStr);
   const [monthDays, setDays] = useState<CalendarDay[]>([]);
   // Hormonal contraception: only the period can be shown.
-  const phasesHidden = isHormonal(useAuth().user?.contraception);
+  const contraception = useAuth().user?.contraception;
+  const phasesHidden = isHormonal(contraception);
+  const forecast = canForecastPeriod(contraception);
   const days = phasesHidden
-    ? monthDays.map((d) => (d.phase === 'menstruation' ? d : { ...d, phase: null, ovulation_possible: false }))
+    ? monthDays.map((d) => (d.phase === 'menstruation' && (forecast || d.period_logged) ? d : { ...d, phase: null, ovulation_possible: false }))
     : monthDays;
   const [loading, setLoading] = useState(true);
   const [hasData, setHasData] = useState(true);
@@ -293,7 +295,7 @@ export default function Calendar() {
             </div>
 
             {phasesHidden ? (
-              <p className="text-[12.5px] leading-snug text-ink-soft">{t('hormonal')}</p>
+              <p className="text-[12.5px] leading-snug text-ink-soft">{t(forecast ? 'hormonal' : 'hormonal_no_forecast')}</p>
             ) : (
               <p className="flex items-center gap-2 text-[12px] leading-snug text-ink-soft">
                 <DaySymbol name="sun" color="var(--color-ink-soft)" size={14} />

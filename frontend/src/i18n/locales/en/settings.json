@@ -34,9 +34,11 @@
     },
     "history": "Cycle history",
     "history_hint": "Lengths, and correcting period dates",
-    "contraception_hormonal": "With this contraception, a calendar says nothing about ovulation: the app will show neither phases nor ovulation, only the period.",
+    "contraception_hormonal": "On hormonal contraception, HerDays will mostly serve as a journal: no phases, no ovulation, no echoes by phase.",
     "contraception_private": "Your answer only changes your own display.",
-    "contraception_private_her": "Your answer only changes your own display: your partner doesn't see it."
+    "contraception_private_her": "Your answer only changes your own display: your partner doesn't see it.",
+    "contraception_forecast": "The next period is still estimated.",
+    "contraception_no_forecast": "The next period isn't predicted: with this method, bleeding is often irregular or absent."
   },
   "about": {
     "philosophy": "How it works",
@@ -99,8 +101,13 @@
       "a_body": "Pre-ovulatory, then estimated ovulation: mid-cycle, give or take a few days. Not to be used as contraception.",
       "b_name": "🌙 Period B",
       "b_body": "Pre-menstrual (PMS), then menstruation: the end of one cycle and the start of the next.",
-      "rest": "In between, nothing is shown: these are the post-menstrual phase (right after menstruation) and the post-ovulatory phase (right after ovulation)."
-    }
+      "rest": "In between, nothing is shown: these are the post-menstrual phase (right after menstruation) and the post-ovulatory phase (right after ovulation).",
+      "p_name": "🌙 Period B",
+      "p_body": "The period.",
+      "rest_hormonal": "With hormonal contraception, nothing else is shown.",
+      "rest_no_forecast": "With this contraception, only logged periods appear: nothing is predicted."
+    },
+    "body_hormonal": "Add the period to your own calendar (Google, Apple…). The link updates by itself."
   },
   "partner": {
     "nickname": "Nickname",

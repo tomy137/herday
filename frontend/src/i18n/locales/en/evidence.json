@@ -16,7 +16,6 @@
     "choice": "A design decision. Studies inform it, they don't prove it."
   },
   "read": {
-    "full": "read in full",
     "partial": "read in part",
     "abstract": "abstract only"
   },
@@ -38,9 +37,14 @@
   "choices": {
     "ranges": {
       "title": "Ranges, never a single day",
-      "what": "Ovulation and the next period are shown as a span of several days.",
+      "what": "Ovulation and the next period are shown as a span of several days, longer or shorter depending on how regular her cycles are.",
       "why": "For a 28-day cycle, the best guess for ovulation day is right only about one time in five. It takes an 8-day window to be right 9 times out of 10. Even with regular cycles, the fertile period is hard to predict.",
-      "limit": "The 8-day range comes from urine tests in volunteers. Ovulation can also fall outside it, or not happen."
+      "limit": "The 8-day range comes from urine tests in volunteers. Ovulation can also fall outside it, or not happen. The period range is our own calculation: the period can also come outside it.",
+      "points": [
+        "Possible ovulation: 8 days with regular cycles, 10 at the very start, before enough cycles are logged.",
+        "Next period: from 5 days with very regular cycles to 9 days at the very start.",
+        "If her cycles vary a lot, the ranges widen: 11 or 12 days, sometimes more than two weeks."
+      ]
     },
     "own_cycles": {
       "title": "Her cycles, not the average",
@@ -67,10 +71,17 @@
       "limit": "We found no study that tests this question directly."
     },
     "contraception": {
-      "title": "Asking which contraception",
-      "what": "With a hormonal method, the app no longer shows phases or ovulation.",
+      "title": "Contraception: what the app still shows",
+      "what": "The answer changes the display, never the cycle calculation. Each person sets their own display, and the answer isn't shown to the other.",
       "why": "On the combined pill or desogestrel, very few women ovulate, 1 to 5% depending on the pill. With other estrogen-free pills it's more than 4 in 10, and with a hormonal IUD, the majority. The small mid-cycle rise in desire isn't seen on hormonal contraception.",
-      "limit": "We kept no study on implants or injections: when in doubt, the app claims nothing."
+      "limit": "We kept no study on implants or injections. What we say about bleeding comes from general medical knowledge, not from the studies cited here. With a hormonal IUD, a cycle can go on without bleeding: the app can't see it.",
+      "points": [
+        "No hormones (nothing, condom, copper IUD): the natural cycle goes on, the app is complete.",
+        "Combined pill, patch or ring: the natural cycle is almost always blocked. Bleeding comes from the break: the app estimates it, without phases or ovulation.",
+        "Estrogen-free pill, hormonal IUD, implant or injection: bleeding is often irregular or absent. The app keeps what is logged and predicts nothing.",
+        "On hormones, HerDays therefore mostly serves as a journal: no moments, no daily advice, no echoes.",
+        "“I don't know”: the app stays complete. Better to ask, as its estimates may be wrong."
+      ]
     },
     "not_birth_control": {
       "title": "Never contraception",
