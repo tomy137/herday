@@ -184,8 +184,8 @@
     "title": "And you, how are you?",
     "body": "One question, just for you. Answer yes or no.",
     "later": "Later",
-    "private": "Your answer stays yours alone: your partner knows nothing about it.",
-    "thanks": "Thank you. You'll find this in your settings, under « My check-ins ».",
+    "private": "Your answer isn't kept anywhere, and your partner knows nothing about it.",
+    "thanks": "Thank you. Your answer isn't kept. To find help or stop these questions: settings, “My check-ins”.",
     "open": "See the question",
     "yes": "Yes",
     "no": "No",
@@ -228,19 +228,10 @@
   },
   "followup": {
     "group": "My check-ins",
-    "hint": "One question a week about your relationship, answered yes or no. Visible to you only; your answers are encrypted on the HerDays server.",
+    "hint": "One question a week about your relationship, answered yes or no. Your answers aren't kept: nobody can read them back, even with your phone.",
     "toggle": "Ask me now and then",
     "on": "On",
     "off": "Off",
-    "history": "My answers",
-    "empty": "No answers yet.",
-    "level_vert": "Good",
-    "level_orange": "Uneasy",
-    "level_rouge": "Afraid",
-    "erase": "Erase my answers",
-    "erase_confirm": "All your answers will be permanently erased. Confirm?",
-    "erase_final": "Erase",
-    "erased": "Answers erased",
     "help": "Find help"
   },
   "app_step": {
@@ -261,5 +252,11 @@
     "months_one": "{{count}} month",
     "months_other": "{{count}} months"
   },
-  "joined_since": "{{inviter}} has been using HerDays since {{date}}."
+  "joined_since": "{{inviter}} has been using HerDays since {{date}}.",
+  "sharing_reminder": {
+    "title": "Still happy to share?",
+    "body": "{{email}} can see your cycle and what you share in your journal. You can stop whenever you like, no explanation needed.",
+    "review": "Review sharing",
+    "ok": "It's fine as it is"
+  }
 }

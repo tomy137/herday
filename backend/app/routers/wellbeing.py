@@ -2,10 +2,8 @@
 """Check-in routes. Exist only for the menstruating person: anyone else gets a
 plain 404, so the feature can't even be detected from the partner's account."""
 
-from datetime import datetime
-
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.deps import get_member
@@ -28,35 +26,13 @@ class Due(BaseModel):
 
 
 class Answer(BaseModel):
-    """``item`` + ``yes``; without an answer it means « plus tard »."""
+    """``item`` + ``yes``; without an answer it means « plus tard ».
+
+    The answer itself is not kept (see ``services.wellbeing``).
+    """
 
     item: int | None = Field(default=None, ge=1, le=svc.ITEMS)
     yes: bool | None = None
-    level: str | None = None  # app builds that predate the one-by-one questions
-    note: str | None = None
-
-    @field_validator("level")
-    @classmethod
-    def _level(cls, v: str | None) -> str | None:
-        if v is not None and v not in svc.LEVELS:
-            raise ValueError("error.invalid_level")
-        return v
-
-    @field_validator("note")
-    @classmethod
-    def _note(cls, v: str | None) -> str | None:
-        v = (v or "").strip() or None
-        if v is not None and len(v) > svc.NOTE_MAX:
-            raise ValueError("error.text_too_long")
-        return v
-
-
-class HistoryItem(BaseModel):
-    date: datetime
-    item: int | None
-    yes: bool | None
-    level: str | None
-    note: str | None
 
 
 class Prefs(BaseModel):
@@ -72,24 +48,7 @@ async def due(member: Member = Depends(_her), session: AsyncSession = Depends(ge
 
 @router.post("", status_code=status.HTTP_204_NO_CONTENT)
 async def post_answer(body: Answer, member: Member = Depends(_her), session: AsyncSession = Depends(get_session)):
-    payload = None
-    if body.item is not None and body.yes is not None:
-        payload = {"item": body.item, "yes": body.yes, "note": body.note}
-    elif body.level is not None:
-        payload = {"level": body.level, "note": body.note}
-    await svc.answer(member.user, payload, session)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
-
-
-@router.get("/history", response_model=list[HistoryItem])
-async def get_history(member: Member = Depends(_her), session: AsyncSession = Depends(get_session)):
-    return await svc.history(member.user, session)
-
-
-@router.delete("/history", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_history(member: Member = Depends(_her), session: AsyncSession = Depends(get_session)):
-    await svc.erase(member.user, session)
-    await session.commit()
+    await svc.answer(member.user, body.item if body.yes is not None else None, session)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

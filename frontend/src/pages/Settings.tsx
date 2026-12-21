@@ -165,7 +165,7 @@ export default function Settings() {
           />
         </SettingsGroup>
 
-        {/* Her private check-in history (never shown on the partner's side) */}
+        {/* Her private check-in (never shown on the partner's side) */}
         {isHer && <FollowUpSettings />}
 
         {/* Shared calendar (living iCal feed) */}

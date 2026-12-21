@@ -198,8 +198,6 @@ export const api = {
     /** `yes: null` = « plus tard »: the same question comes back in a few days. */
     answer: (item: number, yes: boolean | null) =>
       request('/wellbeing', { method: 'POST', body: JSON.stringify({ item, yes }) }),
-    history: () => request<WellbeingAnswer[]>('/wellbeing/history'),
-    erase: () => request('/wellbeing/history', { method: 'DELETE' }),
     prefs: () => request<{ enabled: boolean }>('/wellbeing/prefs'),
     setPrefs: (enabled: boolean) =>
       request<{ enabled: boolean }>('/wellbeing/prefs', { method: 'PUT', body: JSON.stringify({ enabled }) }),
@@ -366,15 +364,6 @@ export interface InviteHistories {
 }
 
 export type SpaceRole = 'menstruating' | 'observer';
-
-export interface WellbeingAnswer {
-  date: string;
-  item: number | null;
-  yes: boolean | null;
-  /** Answers given before the one-by-one questions. */
-  level: 'vert' | 'orange' | 'rouge' | null;
-  note: string | null;
-}
 
 export interface SpaceMember {
   id: string;

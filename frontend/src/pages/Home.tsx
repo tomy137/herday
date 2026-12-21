@@ -16,6 +16,7 @@ import FlatCycleChart from '../components/home/FlatCycleChart';
 import PeriodPrompt from '../components/home/PeriodPrompt';
 import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
 import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
+import SharingReminder from '../components/space/SharingReminder';
 import WellbeingCard from '../components/wellbeing/WellbeingCard';
 import BottomSheet from '../components/ui/BottomSheet';
 import ConfidenceBadge from '../components/ui/ConfidenceBadge';
@@ -352,6 +353,7 @@ export default function Home() {
 
         {/* Her private check-in (never rendered, never fetched on the partner's side). */}
         {isHer && <WellbeingCard />}
+        {isHer && user && <SharingReminder userId={user.id} />}
 
         <div className="rounded-[20px] bg-warm-100 px-4 py-4">
           {isHer && (

@@ -184,8 +184,8 @@
     "title": "Et toi, ça va ?",
     "body": "Une question, rien que pour toi. Tu réponds par oui ou par non.",
     "later": "Plus tard",
-    "private": "Ta réponse reste à toi seule : ton ou ta partenaire n'en sait rien.",
-    "thanks": "Merci. Tu retrouves ce suivi dans tes réglages, rubrique « Mon suivi ».",
+    "private": "Ta réponse n'est gardée nulle part, et ton ou ta partenaire n'en sait rien.",
+    "thanks": "Merci. Ta réponse n'est pas gardée. Pour trouver de l'aide ou arrêter ces questions : réglages, « Mon suivi ».",
     "open": "Voir la question",
     "yes": "Oui",
     "no": "Non",
@@ -228,19 +228,10 @@
   },
   "followup": {
     "group": "Mon suivi",
-    "hint": "Une question par semaine sur ta relation, à laquelle tu réponds par oui ou par non. Visible de toi seule ; tes réponses sont chiffrées sur le serveur de HerDays.",
+    "hint": "Une question par semaine sur ta relation, à laquelle tu réponds par oui ou par non. Tes réponses ne sont pas gardées : personne ne peut les relire, même avec ton téléphone.",
     "toggle": "Me poser la question de temps en temps",
     "on": "Activé",
     "off": "Désactivé",
-    "history": "Mes réponses",
-    "empty": "Aucune réponse pour l'instant.",
-    "level_vert": "Bien",
-    "level_orange": "Mal à l'aise",
-    "level_rouge": "Peur",
-    "erase": "Effacer mes réponses",
-    "erase_confirm": "Toutes tes réponses seront effacées définitivement. Confirmer ?",
-    "erase_final": "Effacer",
-    "erased": "Réponses effacées",
     "help": "Trouver de l'aide"
   },
   "app_step": {
@@ -261,5 +252,11 @@
     "months_one": "{{count}} mois",
     "months_other": "{{count}} mois"
   },
-  "joined_since": "{{inviter}} utilise HerDays depuis le {{date}}."
+  "joined_since": "{{inviter}} utilise HerDays depuis le {{date}}.",
+  "sharing_reminder": {
+    "title": "Ton partage, toujours d'accord ?",
+    "body": "{{email}} voit ton cycle et ce que tu partages dans ton carnet. Tu peux arrêter quand tu veux, sans te justifier.",
+    "review": "Revoir le partage",
+    "ok": "Je continue"
+  }
 }

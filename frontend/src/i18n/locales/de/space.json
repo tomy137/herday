@@ -184,8 +184,8 @@
     "title": "Und dir, geht es dir gut?",
     "body": "Eine Frage, nur für dich. Du antwortest mit Ja oder Nein.",
     "later": "Später",
-    "private": "Deine Antwort bleibt nur bei dir: Dein Partner oder deine Partnerin erfährt nichts davon.",
-    "thanks": "Danke. Du findest das in deinen Einstellungen unter „Meine Begleitung“.",
+    "private": "Deine Antwort wird nirgends gespeichert, und dein Partner oder deine Partnerin erfährt nichts davon.",
+    "thanks": "Danke. Deine Antwort wird nicht gespeichert. Hilfe finden oder die Fragen abstellen: Einstellungen, „Meine Begleitung“.",
     "open": "Frage ansehen",
     "yes": "Ja",
     "no": "Nein",
@@ -228,19 +228,10 @@
   },
   "followup": {
     "group": "Meine Begleitung",
-    "hint": "Eine Frage pro Woche zu deiner Beziehung, die du mit Ja oder Nein beantwortest. Nur für dich sichtbar; deine Antworten werden auf dem HerDays-Server verschlüsselt.",
+    "hint": "Eine Frage pro Woche zu deiner Beziehung, die du mit Ja oder Nein beantwortest. Deine Antworten werden nicht gespeichert: Niemand kann sie nachlesen, auch nicht mit deinem Handy.",
     "toggle": "Frag mich ab und zu",
     "on": "An",
     "off": "Aus",
-    "history": "Meine Antworten",
-    "empty": "Noch keine Antworten.",
-    "level_vert": "Gut",
-    "level_orange": "Unwohl",
-    "level_rouge": "Angst",
-    "erase": "Meine Antworten löschen",
-    "erase_confirm": "Alle deine Antworten werden endgültig gelöscht. Bestätigen?",
-    "erase_final": "Löschen",
-    "erased": "Antworten gelöscht",
     "help": "Hilfe finden"
   },
   "app_step": {
@@ -261,5 +252,11 @@
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate"
   },
-  "joined_since": "{{inviter}} nutzt HerDays seit dem {{date}}."
+  "joined_since": "{{inviter}} nutzt HerDays seit dem {{date}}.",
+  "sharing_reminder": {
+    "title": "Möchtest du weiter teilen?",
+    "body": "{{email}} sieht deinen Zyklus und was du in deinem Tagebuch teilst. Du kannst jederzeit aufhören, ohne dich zu rechtfertigen.",
+    "review": "Teilen überprüfen",
+    "ok": "Passt so"
+  }
 }
