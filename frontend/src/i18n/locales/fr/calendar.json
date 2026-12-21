@@ -71,7 +71,7 @@
   "my_notes": "Mes notes",
   "history": {
     "title": "Historique des cycles",
-    "hint": "La durée d'un cycle va du premier jour des règles à la veille des suivantes. Touche un cycle pour corriger le début ou la fin des règles.",
+    "hint": "La durée d'un cycle va du premier jour des règles à la veille des suivantes. Touche un cycle pour noter ou corriger le début et la fin des règles. Les prévisions s'appuient sur les 6 derniers cycles notés.",
     "days_one": "{{count}} jour",
     "days_other": "{{count}} jours",
     "avg_cycle": "Cycle moyen",
@@ -100,7 +100,11 @@
       "end": "Dernier jour",
       "end_presumed": "Vide : estimé au {{date}}.",
       "saved": "Dates enregistrées, prévisions recalculées",
-      "effect": "La durée des cycles et les prévisions sont recalculées à partir du premier jour."
-    }
+      "effect": "La durée des cycles et les prévisions sont recalculées à partir du premier jour.",
+      "title_new": "Noter ces règles",
+      "start_estimated": "Date estimée : remplace-la par la vraie."
+    },
+    "log_dates": "Noter les dates",
+    "add": "Ajouter des règles passées"
   }
 }

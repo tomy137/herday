@@ -74,6 +74,7 @@ export function periodErrorKey(detail: string | null): string | null {
     'error.period_end_before_start': 'before_start',
     'error.period_end_too_late': 'too_late',
     'error.date_in_future': 'future',
+    'error.date_too_old': 'too_old',
     'error.period_too_close': 'too_close',
   };
   return known[detail ?? ''] ?? null;

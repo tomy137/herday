@@ -10,9 +10,12 @@ import BottomSheet from '../ui/BottomSheet';
 import { useToast } from '../ui/Toast';
 import type { PeriodRef } from './PeriodEndSheet';
 
+/** `isNew`: never logged; its start is then a suggestion (the estimate) or empty. */
+export type PeriodTarget = PeriodRef & { isNew?: boolean };
+
 interface Props {
-  /** The period to correct; null = closed. */
-  period: PeriodRef | null;
+  /** The period to correct or add; null = closed. */
+  period: PeriodTarget | null;
   onClose: () => void;
   onSaved: () => void | Promise<void>;
 }
@@ -21,7 +24,7 @@ const earliest = (a: string, b: string) => (a < b ? a : b);
 const fieldClass =
   'rounded-[10px] border-[0.5px] border-warm-300 bg-warm-50 px-3.5 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink';
 
-/** Correct the first and last day of any logged period (either partner). */
+/** First and last day of any period, logged or not (either partner). */
 export default function PeriodSheet({ period, onClose, onSaved }: Props) {
   const { t, i18n } = useTranslation('calendar');
   const { t: tCommon } = useTranslation('common');
@@ -43,7 +46,8 @@ export default function PeriodSheet({ period, onClose, onSaved }: Props) {
     setSaving(true);
     setError(null);
     try {
-      await api.cycles.updatePeriod(period.start_date, { start_date: start, end_date: end || null });
+      const dates = { start_date: start, end_date: end || null };
+      await (period.isNew ? api.cycles.addPeriod(dates) : api.cycles.updatePeriod(period.start_date, dates));
       showToast(t('history.edit.saved'));
       onClose();
       await onSaved();
@@ -61,7 +65,7 @@ export default function PeriodSheet({ period, onClose, onSaved }: Props) {
     : '';
 
   return (
-    <BottomSheet open={period !== null} onClose={onClose} title={t('history.edit.title')}>
+    <BottomSheet open={period !== null} onClose={onClose} title={t(period?.isNew ? 'history.edit.title_new' : 'history.edit.title')}>
       {period && (
         <div className="flex flex-col gap-3 pb-4">
           <label htmlFor="period-start" className="text-[14px] font-medium text-ink">{t('history.edit.start')}</label>
@@ -74,6 +78,9 @@ export default function PeriodSheet({ period, onClose, onSaved }: Props) {
             onClick={openDatePicker}
             className={fieldClass}
           />
+          {period.isNew && period.start_date && (
+            <p className="text-[12.5px] leading-snug text-warm-500">{t('history.edit.start_estimated')}</p>
+          )}
           <label htmlFor="period-end" className="mt-1 text-[14px] font-medium text-ink">{t('history.edit.end')}</label>
           <input
             id="period-end"
@@ -87,7 +94,7 @@ export default function PeriodSheet({ period, onClose, onSaved }: Props) {
             className={fieldClass}
           />
           <div id="period-end-hint" className="flex items-center justify-between gap-3 text-[12.5px] leading-snug text-warm-500">
-            <span>{end ? '' : t('history.edit.end_presumed', { date: presumedEnd })}</span>
+            <span>{end || !start ? '' : t('history.edit.end_presumed', { date: presumedEnd })}</span>
             {end && (
               <button type="button" onClick={() => setEnd('')} className="min-h-[36px] flex-none text-[13px] text-ink-soft underline">
                 {tCommon('period_end.clear')}

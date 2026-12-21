@@ -21,6 +21,8 @@ from app.services.cycle_engine import (
 
 router = APIRouter(prefix="/api/cycles", tags=["cycles"])
 
+MAX_HISTORY = timedelta(days=365 * 15)
+
 
 def _to_responses(cycles: list[Cycle]) -> list[CycleResponse]:
     """Most recent first. ``cycles`` must be sorted by start date."""
@@ -67,10 +69,11 @@ def _unprocessable(detail: str) -> HTTPException:
 
 
 async def _save_period(
-    current_start: date, new_start: date, end: date | None, user: User, session: AsyncSession
+    current_start: date | None, new_start: date, end: date | None, user: User, session: AsyncSession
 ) -> list[CycleResponse]:
     """Set the first and last day (None = presumed) of the period that began on
-    ``current_start``. Keyed by date because cycles are rebuilt (new ids) at every change.
+    ``current_start``; None logs a period that was never entered. Keyed by date
+    because cycles are rebuilt (new ids) at every change.
     """
     events = (
         await session.exec(
@@ -84,7 +87,7 @@ async def _save_period(
     ).all()
     starts = [e for e in events if e.event_type == "period_started"]
     moved = [e for e in starts if e.event_date == current_start]
-    if not moved:
+    if current_start is not None and not moved:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="error.cycle_not_found")
     others = [e.event_date for e in starts if e.event_date != current_start]
 
@@ -92,6 +95,9 @@ async def _save_period(
     limit = date.today() + timedelta(days=1)
     if new_start > limit or (end is not None and end > limit):
         raise _unprocessable("error.date_in_future")
+    # A mistyped year would fill decades with estimated cycles.
+    if new_start < date.today() - MAX_HISTORY:
+        raise _unprocessable("error.date_too_old")
     if new_start != current_start and any(
         abs((d - new_start).days) < MIN_CYCLE_LENGTH for d in others
     ):
@@ -103,14 +109,19 @@ async def _save_period(
         if (end - new_start).days + 1 > MAX_PERIOD_DURATION or (next_start and end >= next_start):
             raise _unprocessable("error.period_end_too_late")
 
-    old_next = next((d for d in others if d > current_start), None)
+    old_start = current_start or new_start
+    old_next = next((d for d in others if d > old_start), None)
     for event in events:
         if (
             event.event_type == "period_ended"
-            and event.event_date >= current_start
+            and event.event_date >= old_start
             and (old_next is None or event.event_date < old_next)
         ):
             await session.delete(event)
+    if current_start is None:
+        moved = [Event(
+            user_id=user.id, space_id=user.space_id, event_type="period_started", event_date=new_start,
+        )]
     for event in moved:
         event.event_date = new_start
         session.add(event)
@@ -122,6 +133,16 @@ async def _save_period(
     cycles = await recalculate_cycles(user.space_id, session, user.id)
     await session.commit()
     return _to_responses(cycles)
+
+
+@router.post("", response_model=list[CycleResponse], status_code=status.HTTP_201_CREATED)
+async def add_period(
+    body: PeriodUpdate,
+    user: User = Depends(get_active_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Log a period that was missed at the time (first day, last day if known)."""
+    return await _save_period(None, body.start_date, body.end_date, user, session)
 
 
 @router.put("/{start_date}", response_model=list[CycleResponse])

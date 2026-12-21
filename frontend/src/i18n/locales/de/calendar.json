@@ -71,7 +71,7 @@
   "my_notes": "Meine Notizen",
   "history": {
     "title": "Zyklusverlauf",
-    "hint": "Ein Zyklus reicht vom ersten Tag der Periode bis zum Tag vor der nächsten. Tippe auf einen Zyklus, um Beginn oder Ende der Periode zu korrigieren.",
+    "hint": "Ein Zyklus reicht vom ersten Tag der Periode bis zum Tag vor der nächsten. Tippe auf einen Zyklus, um Beginn und Ende der Periode einzutragen oder zu korrigieren. Die Vorhersagen stützen sich auf die letzten 6 eingetragenen Zyklen.",
     "days_one": "{{count}} Tag",
     "days_other": "{{count}} Tage",
     "avg_cycle": "Zyklus im Schnitt",
@@ -100,7 +100,11 @@
       "end": "Letzter Tag",
       "end_presumed": "Leer: geschätzt auf den {{date}}.",
       "saved": "Daten gespeichert, Vorhersagen aktualisiert",
-      "effect": "Zyklusdauer und Vorhersagen werden ab dem ersten Tag neu berechnet."
-    }
+      "effect": "Zyklusdauer und Vorhersagen werden ab dem ersten Tag neu berechnet.",
+      "title_new": "Diese Periode eintragen",
+      "start_estimated": "Geschätztes Datum: Ersetze es durch das richtige."
+    },
+    "log_dates": "Daten eintragen",
+    "add": "Frühere Periode hinzufügen"
   }
 }

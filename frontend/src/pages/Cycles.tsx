@@ -5,7 +5,7 @@ import { api } from '../api/client';
 import type { Cycle } from '../api/client';
 import Header from '../components/layout/Header';
 import PeriodSheet from '../components/cycle/PeriodSheet';
-import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
+import type { PeriodTarget } from '../components/cycle/PeriodSheet';
 import { currentCycle, cycleStats, healthNotes, pastCycles } from '../lib/cycles';
 import type { Stat } from '../lib/cycles';
 import { parseDate, today } from '../lib/date-utils';
@@ -17,7 +17,7 @@ export default function Cycles() {
   const { t: tCommon } = useTranslation('common');
   const [cycles, setCycles] = useState<Cycle[] | null>(null);
   const [error, setError] = useState(false);
-  const [editing, setEditing] = useState<PeriodRef | null>(null);
+  const [editing, setEditing] = useState<PeriodTarget | null>(null);
 
   const load = useCallback(
     () => api.cycles.list().then((c) => { setCycles(c); setError(false); }).catch(() => setError(true)),
@@ -47,6 +47,10 @@ export default function Cycles() {
       </div>
     </div>
   );
+
+  /** A period nobody logged: starts from the estimated day, if there is one. */
+  const addPeriod = (start_date = '') =>
+    setEditing({ start_date, period_known: false, period_duration: stats?.period?.average ?? 5, isNew: true });
 
   const row = (c: Cycle, length: number, isCurrent: boolean) => {
     const entered = c.source === 'confirmed';
@@ -81,7 +85,9 @@ export default function Cycles() {
               ? t('history.not_logged')
               : `${t('history.period', { days: days(period) })}${c.period_known ? '' : ` (${t('history.presumed')})`}`}
           </span>
-          {entered && <span className="text-warm-500" aria-hidden="true">›</span>}
+          {entered
+            ? <span className="text-warm-500" aria-hidden="true">›</span>
+            : <span className="flex-none font-medium text-ink underline underline-offset-2">{t('history.log_dates')}</span>}
         </div>
       </>
     );
@@ -92,7 +98,9 @@ export default function Cycles() {
             {content}
           </button>
         ) : (
-          <div className="rounded-[20px] border border-dashed border-warm-300 px-4 py-3.5">{content}</div>
+          <button type="button" onClick={() => addPeriod(c.start_date)} className="w-full rounded-[20px] border border-dashed border-warm-300 px-4 py-3.5 text-left transition-colors hover:bg-warm-100">
+            {content}
+          </button>
         )}
       </li>
     );
@@ -116,6 +124,13 @@ export default function Cycles() {
               {current && row(current, dayOfCurrent, true)}
               {past.map((c) => row(c, c.cycle_length!, false))}
             </ul>
+            <button
+              type="button"
+              onClick={() => addPeriod()}
+              className="min-h-[48px] rounded-[14px] border border-warm-300 text-[14px] font-medium text-ink"
+            >
+              {t('history.add')}
+            </button>
             {notes.length > 0 && (
               <div className="rounded-[20px] border border-warm-300 px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft">
                 {notes.map((n) => <p key={n}>{t(`history.note.${n}`)}</p>)}

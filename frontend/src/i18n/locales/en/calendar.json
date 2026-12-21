@@ -71,7 +71,7 @@
   "my_notes": "My notes",
   "history": {
     "title": "Cycle history",
-    "hint": "A cycle runs from the first day of a period to the day before the next one. Tap a cycle to correct the start or the end of the period.",
+    "hint": "A cycle runs from the first day of a period to the day before the next one. Tap a cycle to log or correct the start and end of the period. Predictions rely on the last 6 logged cycles.",
     "days_one": "{{count}} day",
     "days_other": "{{count}} days",
     "avg_cycle": "Average cycle",
@@ -100,7 +100,11 @@
       "end": "Last day",
       "end_presumed": "Empty: estimated as {{date}}.",
       "saved": "Dates saved, predictions updated",
-      "effect": "Cycle lengths and predictions are recalculated from the first day."
-    }
+      "effect": "Cycle lengths and predictions are recalculated from the first day.",
+      "title_new": "Log this period",
+      "start_estimated": "Estimated date: replace it with the real one."
+    },
+    "log_dates": "Log the dates",
+    "add": "Add a past period"
   }
 }
