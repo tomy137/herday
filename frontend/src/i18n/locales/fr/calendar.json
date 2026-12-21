@@ -87,6 +87,12 @@
     "period": "Règles : {{days}}",
     "presumed": "estimé",
     "not_logged": "Début non noté, cycle estimé",
-    "empty": "Le premier cycle complet apparaîtra ici dès que les prochaines règles seront notées."
+    "empty": "Le premier cycle complet apparaîtra ici dès que les prochaines règles seront notées.",
+    "note": {
+      "cycle_length": "Plusieurs cycles récents durent moins de 21 jours ou plus de 35.",
+      "cycle_gap": "Les cycles récents ont plus de 14 jours d'écart entre eux.",
+      "period_length": "Les règles ont dépassé 8 jours plusieurs fois récemment.",
+      "advice": "C'est souvent sans gravité, mais ça vaut la peine d'en parler à un ou une médecin ou à une sage-femme."
+    }
   }
 }

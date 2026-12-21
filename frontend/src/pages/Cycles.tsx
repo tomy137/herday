@@ -6,7 +6,7 @@ import type { Cycle } from '../api/client';
 import Header from '../components/layout/Header';
 import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
 import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
-import { currentCycle, cycleStats, pastCycles } from '../lib/cycles';
+import { currentCycle, cycleStats, healthNotes, pastCycles } from '../lib/cycles';
 import type { Stat } from '../lib/cycles';
 import { parseDate, today } from '../lib/date-utils';
 import { withAlpha, ZONE_HEX } from '../constants/phases';
@@ -32,6 +32,7 @@ export default function Cycles() {
   const current = cycles && currentCycle(cycles);
   const past = cycles ? pastCycles(cycles) : [];
   const stats = cycles && cycleStats(cycles);
+  const notes = cycles ? healthNotes(cycles) : [];
   const dayOfCurrent = current
     ? Math.round((today().getTime() - parseDate(current.start_date).getTime()) / 86_400_000) + 1
     : 0;
@@ -115,6 +116,12 @@ export default function Cycles() {
               {current && row(current, dayOfCurrent, true)}
               {past.map((c) => row(c, c.cycle_length!, false))}
             </ul>
+            {notes.length > 0 && (
+              <div className="rounded-[20px] border border-warm-300 px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft">
+                {notes.map((n) => <p key={n}>{t(`history.note.${n}`)}</p>)}
+                <p className="mt-1.5">{t('history.note.advice')}</p>
+              </div>
+            )}
             {past.length === 0 && <p className="text-[13.5px] text-warm-500">{t('history.empty')}</p>}
           </>
         )}

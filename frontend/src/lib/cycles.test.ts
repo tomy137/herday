@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 import type { Cycle } from '../api/client';
-import { currentCycle, cycleStats, pastCycles, periodEndDate } from './cycles';
+import { currentCycle, cycleStats, healthNotes, pastCycles, periodEndDate } from './cycles';
 import { curvePeriod, zoneBounds } from './zones';
 import { zoneEndsIn } from '../constants/phases';
 
@@ -35,6 +35,30 @@ describe('cycles', () => {
     expect(c).toEqual({ average: 28, min: 26, max: 30, count: 2 });
     expect(period).toEqual({ average: 6, min: 4, max: 7, count: 2 });
     expect(cycleStats([])).toEqual({ cycle: null, period: null });
+  });
+});
+
+describe('healthNotes', () => {
+  const of = (lengths: number[], periods: number[] = []) =>
+    healthNotes(lengths.map((n, i) => cycle(`c${i}`, {
+      cycle_length: n, period_known: i < periods.length, period_duration: periods[i] ?? 5,
+    })));
+
+  it('says nothing for usual values or a single odd cycle', () => {
+    expect(of([])).toEqual([]);
+    expect(of([28, 30, 21, 35], [8, 8, 5])).toEqual([]);
+    expect(of([28, 37, 29], [9, 5])).toEqual([]);
+  });
+
+  it('notes repeated values outside the marks', () => {
+    expect(of([37, 28, 38])).toEqual(['cycle_length']);
+    expect(of([22, 28, 37])).toEqual(['cycle_gap']);
+    expect(of([28, 28], [9, 10])).toEqual(['period_length']);
+  });
+
+  it('ignores old and estimated cycles', () => {
+    expect(of([28, 28, 28, 28, 28, 28, 40, 40])).toEqual([]);
+    expect(healthNotes([cycle('a', { cycle_length: 40, length_known: false }), cycle('b', { cycle_length: 40, length_known: false })])).toEqual([]);
   });
 });
 

@@ -87,6 +87,12 @@
     "period": "Period: {{days}}",
     "presumed": "estimated",
     "not_logged": "Start not logged, estimated cycle",
-    "empty": "The first full cycle will show up here once the next period is logged."
+    "empty": "The first full cycle will show up here once the next period is logged.",
+    "note": {
+      "cycle_length": "Several recent cycles lasted under 21 days or over 35.",
+      "cycle_gap": "Recent cycles differ by more than 14 days.",
+      "period_length": "The period went over 8 days several times recently.",
+      "advice": "It is often nothing serious, but it is worth mentioning to a doctor or midwife."
+    }
   }
 }

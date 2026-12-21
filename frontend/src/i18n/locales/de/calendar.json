@@ -87,6 +87,12 @@
     "period": "Periode: {{days}}",
     "presumed": "geschätzt",
     "not_logged": "Beginn nicht eingetragen, geschätzter Zyklus",
-    "empty": "Der erste vollständige Zyklus erscheint hier, sobald die nächste Periode eingetragen ist."
+    "empty": "Der erste vollständige Zyklus erscheint hier, sobald die nächste Periode eingetragen ist.",
+    "note": {
+      "cycle_length": "Mehrere Zyklen dauerten zuletzt weniger als 21 oder mehr als 35 Tage.",
+      "cycle_gap": "Die letzten Zyklen unterscheiden sich um mehr als 14 Tage.",
+      "period_length": "Die Periode dauerte zuletzt mehrmals länger als 8 Tage.",
+      "advice": "Das ist oft harmlos, aber es lohnt sich, es in der Arztpraxis oder bei einer Hebamme anzusprechen."
+    }
   }
 }

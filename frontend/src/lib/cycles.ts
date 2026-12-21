@@ -47,3 +47,23 @@ export function cycleStats(cycles: Cycle[]): { cycle: Stat | null; period: Stat 
     period: stat(cycles.filter((c) => c.period_known).map((c) => c.period_duration!)),
   };
 }
+
+/** Recent cycles looked at for the health note. */
+const NOTE_CYCLES = 6;
+
+export type HealthNote = 'cycle_length' | 'cycle_gap' | 'period_length';
+
+/**
+ * Reference marks given to clinicians by Fehring 2006 (doi:10.1111/j.1552-6909.2006.00051.x):
+ * cycles under 21 or over 35 days, more than 14 days between cycles, periods
+ * over 8 days. Only entered values count, and a single odd cycle is ignored.
+ */
+export function healthNotes(cycles: Cycle[]): HealthNote[] {
+  const lengths = cycles.filter((c) => c.length_known).map((c) => c.cycle_length!).slice(0, NOTE_CYCLES);
+  const periods = cycles.filter((c) => c.period_known).map((c) => c.period_duration!).slice(0, NOTE_CYCLES);
+  const notes: HealthNote[] = [];
+  if (lengths.filter((n) => n < 21 || n > 35).length >= 2) notes.push('cycle_length');
+  if (lengths.length >= 3 && Math.max(...lengths) - Math.min(...lengths) > 14) notes.push('cycle_gap');
+  if (periods.filter((n) => n > 8).length >= 2) notes.push('period_length');
+  return notes;
+}
