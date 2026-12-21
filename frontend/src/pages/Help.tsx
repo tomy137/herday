@@ -45,11 +45,20 @@ export default function Help() {
           </li>
         ))}
       </ul>
+      <section aria-labelledby="learn-title" className="rounded-[20px] border border-warm-300 px-4 py-4">
+        <h2 id="learn-title" className="text-[15px] font-bold text-ink">{t('help.learn_title')}</h2>
+        <p className="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('help.learn_body')}</p>
+        <a
+          href={VIOLENTOMETRE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-flex min-h-[42px] items-center rounded-[12px] border border-warm-300 px-4 text-[13.5px] font-medium text-ink"
+        >
+          {t('help.violentometre')}
+        </a>
+      </section>
       <p className="text-[13px] leading-relaxed text-ink-soft">{t('help.privacy')}</p>
-      <p className="text-[12px] leading-relaxed text-warm-500">
-        {t('help.source')}{' '}
-        <a href={VIOLENTOMETRE_URL} target="_blank" rel="noreferrer" className="underline">{t('help.violentometre')}</a>
-      </p>
+      <p className="text-[12px] leading-relaxed text-warm-500">{t('help.source')}</p>
     </div>
   );
 }

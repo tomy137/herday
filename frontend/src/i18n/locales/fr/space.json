@@ -223,8 +223,10 @@
     "body": "Ce que tu vis n'est pas normal et ce n'est pas de ta faute. Des personnes formées peuvent t'écouter, gratuitement et anonymement, sans rien décider à ta place.",
     "quick_exit": "Sortie rapide",
     "source": "Questions adaptées du violentomètre de la Ville de Paris, du Département de la Seine-Saint-Denis et d'En avant toute(s), un outil né du travail de l'Observatoire des violences envers les femmes de Seine-Saint-Denis, de l'Observatoire parisien et du Centre Hubertine Auclert.",
-    "violentometre": "Découvrir le violentomètre",
-    "privacy": "HerDays ne contacte personne à ta place et n'avertit jamais ton ou ta partenaire."
+    "violentometre": "Lire la page officielle",
+    "privacy": "HerDays ne contacte personne à ta place et n'avertit jamais ton ou ta partenaire.",
+    "learn_title": "Comprendre ces signes",
+    "learn_body": "Le violentomètre : 23 situations pour faire la différence entre une relation saine et une relation violente. Site officiel de la Ville de Paris."
   },
   "followup": {
     "group": "Mon suivi",
