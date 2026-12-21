@@ -113,6 +113,11 @@ export default function Evidence() {
         <h2 className="mb-2 text-[18px] font-bold text-ink">{t('method_title')}</h2>
         <p className="text-[14px] leading-relaxed text-ink-soft">{t('method')}</p>
       </section>
+
+      <section>
+        <h2 className="mb-2 text-[18px] font-bold text-ink">{t('misuse_title')}</h2>
+        <p className="text-[14px] leading-relaxed text-ink-soft">{t('misuse')}</p>
+      </section>
     </div>
   );
 }

@@ -28,11 +28,11 @@
     },
     "pre_menstrual": {
       "term": "Prämenstruelle Phase",
-      "def": "Letzte Tage vor der Periode: Die Hormone fallen ab. Ein Teil der Frauen hat PMS, andere merken nichts."
+      "def": "Letzte Tage vor der Periode: Die Hormone fallen ab. Ein Teil der Frauen hat das prämenstruelle Syndrom (PMS), andere merken nichts."
     },
     "pms": {
       "term": "PMS",
-      "def": "Prämenstruelles Syndrom: Reizbarkeit, Traurigkeit, Müdigkeit oder Spannungen im Körper, vor der Periode und oft noch an ihren ersten Tagen. Eine schwere Form (PMDS) betrifft etwa 2 bis 3 von 100 Frauen und ist behandelbar."
+      "def": "Prämenstruelles Syndrom: Reizbarkeit, Traurigkeit, Müdigkeit oder Spannungen im Körper, vor der Periode und oft noch an ihren ersten Tagen. Eine schwere Form, die prämenstruelle dysphorische Störung (PMDS), betrifft etwa 2 bis 3 von 100 Frauen und ist behandelbar."
     },
     "ogino": {
       "term": "Kalendermethode (Ogino)",
@@ -59,7 +59,7 @@
     "title": "Phasenberechnung",
     "ogino": "Die App zählt von der geschätzten nächsten Periode zurück. Der zentrale Richtwert:",
     "formula": "Richtwert Eisprung = Zykluslänge − 14",
-    "example": "Bei einem 28-Tage-Zyklus fällt der Richtwert auf Tag 14, der Eisprung ist aber von Tag 12 bis Tag 19 möglich. Diese Spanne zeigt die App, und sie wird bei unregelmäßigen Zyklen breiter. Die Tage unten gelten für einen 28-Tage-Zyklus mit 5 Tagen Periode.",
+    "example": "Bei einem 28-Tage-Zyklus wird der Eisprung auf Tag 14 geschätzt, die fruchtbare Zeit reicht von Tag 9 bis Tag 15. Das sind Schätzungen: Der Eisprung kann sich um mehrere Tage verschieben, auch bei regelmäßigen Zyklen. Die Tage unten gelten für einen 28-Tage-Zyklus mit 5 Tagen Periode.",
     "breakdown": {
       "menstruation": {
         "name": "🌙 Menstruation",
@@ -94,7 +94,7 @@
     "menstrual": "Die Periode: Die Gebärmutterschleimhaut wird abgestoßen. Östrogen und Progesteron sind am niedrigsten.",
     "follicular": "Ein Follikel reift im Eierstock heran und das Östrogen steigt. Dieser Teil des Zyklus schwankt in der Länge am meisten.",
     "ovulatory": "Der LH-Anstieg setzt die Eizelle frei. Fruchtbar sind die 5 Tage davor und der Tag selbst.",
-    "luteal": "Der Gelbkörper bildet Progesteron, dann fallen die Hormone am Ende der Phase ab. Dann kann PMS auftreten.",
+    "luteal": "Der Gelbkörper bildet Progesteron, dann fallen die Hormone am Ende der Phase ab. Dann kann das prämenstruelle Syndrom (PMS) auftreten.",
     "note": "Medizinisch beginnt die Follikelphase schon am ersten Tag der Periode und überschneidet sich daher mit der Menstruationsphase. Wie die meisten populären Bücher trennt HerDays sie, um näher an ihrem Erleben zu sein."
   },
   "confidence": {
@@ -125,9 +125,9 @@
   },
   "limits": {
     "title": "Einschränkungen",
-    "not_medical": "Die App ersetzt keine ärztliche Betreuung und sollte nicht als Verhütungsmethode verwendet werden.",
+    "not_medical": "Die App ersetzt keine medizinische Betreuung. Ihre Daten reichen nicht aus, um eine Schwangerschaft zu vermeiden: Mit einer Methode fester Tage sind nach einem Jahr 11 bis 14 von 100 Frauen schwanger.",
     "mood_weak": "Die Stimmung fließt nie in die Berechnung der Daten ein: Sie sagt zu wenig darüber, wo der Zyklus steht.",
-    "irregular": "Je unregelmäßiger die Zyklen, desto breiter die Spannen und desto geringer das Vertrauen.",
+    "irregular": "Je unregelmäßiger die Zyklen, desto größer der Spielraum und desto geringer das Vertrauen.",
     "improves": "Die Vorhersagen der nächsten Periode werden mit jedem eingetragenen Zyklus feiner. Die des Eisprungs bleiben breit: Das ist die Grenze des Kalenders."
   },
   "evidence_link": "Unsere Entscheidungen und die Studien dahinter"

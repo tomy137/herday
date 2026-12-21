@@ -74,7 +74,11 @@
     "log_dates": "Noter les dates",
     "add": "Ajouter des règles passées"
   },
-  "ovulation_possible": "Ovulation possible : un de ces jours, sans qu'on puisse dire lequel.",
   "hormonal": "Avec une contraception hormonale, seules les règles sont affichées.",
-  "hormonal_no_forecast": "Avec cette contraception, seules les règles notées sont affichées : rien n'est prévu."
+  "hormonal_no_forecast": "Avec cette contraception, seules les règles notées sont affichées : rien n'est prévu.",
+  "fertile": "Période de fertilité estimée",
+  "ovulation_day": "Jour d'ovulation estimé",
+  "ovulation_phase": "Phase d'ovulation",
+  "fertile_hint": "Dates indicatives, calculées d'après les cycles précédents. Elles ne constituent pas une méthode contraceptive fiable.",
+  "fertile_why": "Ce que disent les études"
 }

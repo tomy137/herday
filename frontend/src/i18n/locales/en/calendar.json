@@ -74,7 +74,11 @@
     "log_dates": "Log the dates",
     "add": "Add a past period"
   },
-  "ovulation_possible": "Ovulation possible: one of these days, but no one can say which.",
   "hormonal": "With hormonal contraception, only the period is shown.",
-  "hormonal_no_forecast": "With this contraception, only logged periods are shown: nothing is predicted."
+  "hormonal_no_forecast": "With this contraception, only logged periods are shown: nothing is predicted.",
+  "fertile": "Estimated fertile period",
+  "ovulation_day": "Estimated ovulation day",
+  "ovulation_phase": "Ovulation phase",
+  "fertile_hint": "Indicative dates, calculated from previous cycles. They are not a reliable method of contraception.",
+  "fertile_why": "What the studies say"
 }

@@ -36,19 +36,19 @@
   "method": "We gathered 107 articles: 47 read in full, 17 in part, 43 through their abstract. We favored reviews and large studies, and noted links with companies. We are not doctors, and no health professional has reviewed these texts yet. This is not a scientific review, and we may be wrong.",
   "choices": {
     "ranges": {
-      "title": "Ranges, never a single day",
-      "what": "Ovulation and the next period are shown as a span of several days, longer or shorter depending on how regular her cycles are.",
-      "why": "For a 28-day cycle, the best guess for ovulation day is right only about one time in five. It takes an 8-day window to be right 9 times out of 10. Even with regular cycles, the fertile period is hard to predict.",
-      "limit": "The 8-day range comes from urine tests in volunteers. Ovulation can also fall outside it, or not happen. The period range is our own calculation: the period can also come outside it.",
+      "title": "Estimated dates, with their margin",
+      "what": "The app gives one date for ovulation and one for the next period: easier to read than a long range. It also says how far off the period can be.",
+      "why": "Fertility covers the 5 days before ovulation and the day itself. For a regular 28-day cycle, the most likely days run from day 8 to day 15. But the best guess for ovulation day is right only about one time in five.",
+      "limit": "Showing a single ovulation day and 7 fertile days is our choice, to stay readable. Being right about ovulation 9 times out of 10 would take an 8-day window. Fertile days can therefore fall outside. The period margin is our own calculation.",
       "points": [
-        "Possible ovulation: 8 days with regular cycles, 10 at the very start, before enough cycles are logged.",
-        "Next period: from 5 days with very regular cycles to 9 days at the very start.",
-        "If her cycles vary a lot, the ranges widen: 11 or 12 days, sometimes more than two weeks."
+        "Next period: one date, with a margin of 2 to 4 days before or after, more if cycles vary a lot.",
+        "Fertile period: 7 days, meaning the 5 days before the estimated ovulation, that day and the next.",
+        "Ovulation: a single day, marked with a sun in the calendar."
       ]
     },
     "own_cycles": {
       "title": "Her cycles, not the average",
-      "what": "Predictions rely on her last 6 logged cycles, and the range widens if her cycles vary.",
+      "what": "Forecasts rely on her last 6 logged cycles, and the margin widens if her cycles vary.",
       "why": "About 1 cycle in 8 lasts 28 days. For 4 women in 10, length varies by more than 7 days between cycles. For a same woman, the usual gap is about 4 days at ages 35 to 39, and larger before 20 and after 45.",
       "limit": "The number 6 is our choice: enough to smooth things out, few enough to follow a change. So is the way the width is calculated. The app doesn't take age into account."
     },
@@ -60,9 +60,9 @@
     },
     "landmark": {
       "title": "The landmark: 14 days before the period",
-      "what": "Mid-cycle is placed 14 days before the end of the cycle. The ovulation range itself extends further towards the end.",
+      "what": "Ovulation is estimated 14 days before the next period.",
       "why": "Between ovulation and the period, studies find 12 to 14 days on average, depending on how it is measured. This varies between women, and also for a same woman.",
-      "limit": "A landmark at 12 or 13 days might be slightly more accurate. The gain would be small next to the uncertainty, which is why the app shows a range."
+      "limit": "A landmark at 12 or 13 days might be slightly more accurate. The gain would be small next to the uncertainty, which is several days."
     },
     "period_length": {
       "title": "Period length doesn't change what follows",
@@ -84,15 +84,15 @@
       ]
     },
     "not_birth_control": {
-      "title": "Never contraception",
-      "what": "The app says so wherever an ovulation period is shown.",
-      "why": "With a method based on fixed days, 11 to 14 women in 100 are pregnant after a year of typical use. Fertile days fall outside the expected dates, even with regular cycles.",
+      "title": "Not a reliable method of contraception",
+      "what": "The app's dates help you find your way around the cycle, not avoid a pregnancy. We say so where the fertile period is explained.",
+      "why": "With a method based on fixed days, 11 to 14 women in 100 are pregnant after a year of typical use. Even with regular cycles, fertile days fall outside the expected dates: only about 3 women in 10 have them all between day 10 and day 17.",
       "limit": "Methods that measure temperature and cervical mucus do better, but HerDays measures nothing."
     },
     "mood": {
       "title": "Mood: a possibility, not a rule",
       "what": "The app says “some women”, and always sends you back to her.",
-      "why": "Out of 47 studies, about 4 in 10 find no link between mood and the cycle. When there is one, mood drops mostly before the period and often during it. A severe form, PMDD, affects about 2 to 3 women in 100.",
+      "why": "Out of 47 studies, about 4 in 10 find no link between mood and the cycle. When there is one, mood drops mostly before the period and often during it. A severe form, premenstrual dysphoric disorder (PMDD), affects about 2 to 3 women in 100.",
       "limit": "These studies measure averages. Nothing replaces what she says she feels."
     },
     "thinking": {
@@ -114,15 +114,21 @@
       "limit": "An average says nothing about what she wants today."
     },
     "removed": {
-      "title": "What we removed",
-      "what": "The more symmetrical face, the higher voice, weaker immunity, the idea that criticism before the period is biological.",
-      "why": "These ideas are widespread, but they come from very small studies, a hypothesis that was never tested, or contradictory results.",
-      "limit": "No proof of an effect isn't proof of no effect. But you don't build advice on it."
+      "title": "The hearsay we removed",
+      "what": "An earlier version of HerDays repeated some very common ideas. After checking them against the studies, we removed them:",
+      "why": "These ideas come from very small studies, a hypothesis that was never tested, or contradictory results. And a review covering nearly 4,000 women finds no solid change in mental abilities across the cycle.",
+      "limit": "No proof of an effect isn't proof of no effect. But you don't build advice on it.",
+      "points": [
+        "“At ovulation, her face is more symmetrical and her voice higher.”",
+        "“Just before ovulation, her productivity peaks.”",
+        "“Before the period, her immune defenses are at their lowest.”",
+        "“Her criticism before the period has a biological cause.”"
+      ]
     },
     "partner": {
-      "title": "A place for the partner",
-      "what": "Practical gestures, a notebook, and a ban on “it's your hormones”.",
-      "why": "In a small study, men underestimate their partner's physical symptoms. In interviews, naming premenstrual syndrome helps or hurts, depending on how it's said. Therapy attended as a couple seems to improve the relationship, according to the women who took part.",
+      "title": "The partner, at the heart of the app",
+      "what": "Understanding the cycle shouldn't rest on her alone. HerDays gives her partner things to learn, practical gestures and a journal to remember what really helps her. The app encourages asking her rather than guessing: she is the one who knows how she feels. And “it's your hormones” has no place here.",
+      "why": "The other person's words and attention matter. In interviews, naming premenstrual syndrome helps or hurts, depending on how it's said. In a small study, men underestimate their partner's physical symptoms. And therapy attended as a couple seems to improve the relationship, according to the women who took part.",
       "limit": "No study proves that an app like HerDays helps couples or reduces symptoms. We hope so, but can't claim it."
     },
     "consent": {
@@ -137,5 +143,7 @@
       "why": "The violentomètre is an awareness tool, not a validated test. And asking questions isn't enough to reduce violence: human help is what counts.",
       "limit": "The alert threshold (one serious situation or three worrying ones) is our choice. No study has validated it."
     }
-  }
+  },
+  "misuse_title": "Respectful use",
+  "misuse": "HerDays is made to understand each other better, with the agreement of the person concerned. Using it to monitor, control, pressure, harass or harm anyone is prohibited. Some of these uses are criminal offenses. Anyone who misuses the app in this way is solely responsible and, to the extent permitted by law, HerDays accepts no liability for the resulting harm."
 }

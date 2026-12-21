@@ -74,7 +74,11 @@
     "log_dates": "Daten eintragen",
     "add": "Frühere Periode hinzufügen"
   },
-  "ovulation_possible": "Eisprung möglich: an einem dieser Tage, an welchem, kann niemand sagen.",
   "hormonal": "Bei hormoneller Verhütung wird nur die Periode angezeigt.",
-  "hormonal_no_forecast": "Bei dieser Verhütung werden nur eingetragene Perioden angezeigt: Nichts wird vorhergesagt."
+  "hormonal_no_forecast": "Bei dieser Verhütung werden nur eingetragene Perioden angezeigt: Nichts wird vorhergesagt.",
+  "fertile": "Geschätzte fruchtbare Zeit",
+  "ovulation_day": "Geschätzter Tag des Eisprungs",
+  "ovulation_phase": "Eisprungphase",
+  "fertile_hint": "Richtwerte, berechnet aus den bisherigen Zyklen. Sie sind keine zuverlässige Verhütungsmethode.",
+  "fertile_why": "Was die Studien sagen"
 }

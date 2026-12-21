@@ -63,15 +63,15 @@
     "level": {
       "decouverte": {
         "title": "Ich fange an",
-        "body": "Wir erklären alles, einfach, Tag für Tag."
+        "body": "Einfache Wörter, mit einem erklärenden Satz."
       },
       "bases": {
         "title": "Ich kenne die Grundlagen",
-        "body": "Periode, Eisprung: klar. Der Rest weniger."
+        "body": "Einfache Wörter, ohne Erklärung."
       },
       "expert": {
         "title": "Ich kenne mich gut aus",
-        "body": "Kurzfassung, medizinische Begriffe."
+        "body": "Medizinische Begriffe zuerst, etwa „Lutealphase“."
       }
     }
   },

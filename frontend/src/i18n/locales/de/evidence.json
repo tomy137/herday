@@ -36,19 +36,19 @@
   "method": "Wir haben 107 Artikel zusammengetragen: 47 vollständig, 17 teilweise und 43 als Zusammenfassung gelesen. Wir haben Übersichtsarbeiten und große Studien bevorzugt und Verbindungen zu Unternehmen vermerkt. Wir sind keine Ärzte, und noch hat keine medizinische Fachperson diese Texte geprüft. Das ist keine wissenschaftliche Übersichtsarbeit, und wir können uns irren.",
   "choices": {
     "ranges": {
-      "title": "Spannen, nie ein einzelner Tag",
-      "what": "Eisprung und nächste Periode werden als Zeitraum von mehreren Tagen angezeigt, je nach Regelmäßigkeit ihrer Zyklen länger oder kürzer.",
-      "why": "Bei einem 28-Tage-Zyklus stimmt der beste geschätzte Tag für den Eisprung nur etwa in einem von fünf Fällen. Um in 9 von 10 Fällen richtigzuliegen, braucht es ein Fenster von 8 Tagen. Selbst bei regelmäßigen Zyklen ist die fruchtbare Zeit schwer vorherzusagen.",
-      "limit": "Die 8 Tage stammen aus Urintests bei Freiwilligen. Der Eisprung kann auch außerhalb liegen oder ausbleiben. Die Spanne der Periode ist unsere eigene Berechnung: Sie kann auch außerhalb kommen.",
+      "title": "Geschätzte Daten mit ihrem Spielraum",
+      "what": "Die App nennt ein Datum für den Eisprung und eines für die nächste Periode: Das ist leichter zu lesen als eine lange Spanne. Sie sagt auch, um wie viel sich die Periode verschieben kann.",
+      "why": "Die Fruchtbarkeit umfasst die 5 Tage vor dem Eisprung und den Tag selbst. Bei einem regelmäßigen 28-Tage-Zyklus sind die Tage 8 bis 15 am wahrscheinlichsten. Der beste geschätzte Tag für den Eisprung stimmt aber nur etwa in einem von fünf Fällen.",
+      "limit": "Einen einzigen Eisprungtag und 7 fruchtbare Tage zu zeigen ist unsere Entscheidung, damit es lesbar bleibt. Um beim Eisprung in 9 von 10 Fällen richtigzuliegen, bräuchte es ein Fenster von 8 Tagen. Fruchtbare Tage können also außerhalb liegen. Der Spielraum der Periode ist unsere eigene Berechnung.",
       "points": [
-        "Möglicher Eisprung: 8 Tage bei regelmäßigen Zyklen, 10 ganz am Anfang, bevor genug Zyklen eingetragen sind.",
-        "Nächste Periode: von 5 Tagen bei sehr regelmäßigen Zyklen bis 9 Tage ganz am Anfang.",
-        "Schwanken ihre Zyklen stark, werden die Spannen breiter: 11 oder 12 Tage, manchmal mehr als zwei Wochen."
+        "Nächste Periode: ein Datum mit einem Spielraum von 2 bis 4 Tagen davor oder danach, mehr bei stark schwankenden Zyklen.",
+        "Fruchtbare Zeit: 7 Tage, also die 5 Tage vor dem geschätzten Eisprung, der Tag selbst und der Tag danach.",
+        "Eisprung: ein einziger Tag, im Kalender mit einer Sonne markiert."
       ]
     },
     "own_cycles": {
       "title": "Ihre Zyklen, nicht der Durchschnitt",
-      "what": "Die Vorhersagen stützen sich auf ihre letzten 6 eingetragenen Zyklen, und die Spanne wird breiter, wenn ihre Zyklen schwanken.",
+      "what": "Die Vorhersagen beruhen auf ihren letzten 6 eingetragenen Zyklen, und der Spielraum wird größer, wenn ihre Zyklen schwanken.",
       "why": "Etwa 1 von 8 Zyklen dauert 28 Tage. Bei 4 von 10 Frauen schwankt die Länge um mehr als 7 Tage. Bei derselben Frau beträgt die übliche Abweichung zwischen 35 und 39 Jahren etwa 4 Tage, vor 20 und nach 45 mehr.",
       "limit": "Die Zahl 6 ist unsere Entscheidung: genug, um zu glätten, wenig genug, um einer Veränderung zu folgen. Die Berechnung der Breite ebenso. Das Alter berücksichtigt die App nicht."
     },
@@ -60,9 +60,9 @@
     },
     "landmark": {
       "title": "Der Richtwert: 14 Tage vor der Periode",
-      "what": "Die Zyklusmitte liegt 14 Tage vor dem Ende des Zyklus. Die Spanne für den Eisprung reicht weiter zum Ende hin.",
+      "what": "Der Eisprung wird 14 Tage vor der nächsten Periode geschätzt.",
       "why": "Zwischen Eisprung und Periode finden Studien im Schnitt 12 bis 14 Tage, je nach Messmethode. Das schwankt von Frau zu Frau und auch bei derselben Frau.",
-      "limit": "Ein Richtwert von 12 oder 13 Tagen wäre vielleicht etwas genauer. Der Gewinn wäre klein neben der Unsicherheit: Deshalb zeigt die App eine Spanne."
+      "limit": "Ein Richtwert von 12 oder 13 Tagen wäre vielleicht etwas genauer. Der Gewinn wäre klein neben der Unsicherheit von mehreren Tagen."
     },
     "period_length": {
       "title": "Die Dauer der Periode ändert nichts am Rest",
@@ -84,15 +84,15 @@
       ]
     },
     "not_birth_control": {
-      "title": "Niemals Verhütung",
-      "what": "Die App erinnert überall daran, wo ein Zeitraum für den Eisprung angezeigt wird.",
-      "why": "Mit einer Methode fester Tage sind nach einem Jahr üblicher Anwendung 11 bis 14 von 100 Frauen schwanger. Fruchtbare Tage liegen auch bei regelmäßigen Zyklen außerhalb der erwarteten Daten.",
+      "title": "Keine zuverlässige Verhütungsmethode",
+      "what": "Die Daten der App helfen bei der Orientierung, nicht beim Vermeiden einer Schwangerschaft. Wir sagen das dort, wo die fruchtbare Zeit erklärt wird.",
+      "why": "Mit einer Methode fester Tage sind nach einem Jahr üblicher Anwendung 11 bis 14 von 100 Frauen schwanger. Selbst bei regelmäßigen Zyklen liegen fruchtbare Tage außerhalb der erwarteten Daten: Nur bei etwa 3 von 10 Frauen liegen alle zwischen Tag 10 und Tag 17.",
       "limit": "Methoden, die Temperatur und Zervixschleim messen, schneiden besser ab, aber HerDays misst nichts."
     },
     "mood": {
       "title": "Stimmung: eine Möglichkeit, keine Regel",
       "what": "Die App sagt „manche Frauen“ und verweist dich immer an sie.",
-      "why": "Von 47 Studien finden etwa 4 von 10 keinen Zusammenhang zwischen Stimmung und Zyklus. Wenn es ihn gibt, sinkt die Stimmung vor allem vor der Periode und oft währenddessen. Eine schwere Form, PMDS, betrifft etwa 2 bis 3 von 100 Frauen.",
+      "why": "Von 47 Studien finden etwa 4 von 10 keinen Zusammenhang zwischen Stimmung und Zyklus. Wenn es ihn gibt, sinkt die Stimmung vor allem vor der Periode und oft währenddessen. Eine schwere Form, die prämenstruelle dysphorische Störung (PMDS), betrifft etwa 2 bis 3 von 100 Frauen.",
       "limit": "Diese Studien messen Durchschnitte. Nichts ersetzt, was sie über ihr Befinden sagt."
     },
     "thinking": {
@@ -114,15 +114,21 @@
       "limit": "Ein Durchschnitt sagt nichts darüber, was sie heute möchte."
     },
     "removed": {
-      "title": "Was wir entfernt haben",
-      "what": "Das symmetrischere Gesicht, die höhere Stimme, die schwächere Immunabwehr, die Idee, Vorwürfe vor der Periode seien biologisch bedingt.",
-      "why": "Diese Ideen sind weit verbreitet, stammen aber aus sehr kleinen Studien, einer nie geprüften Hypothese oder widersprüchlichen Ergebnissen.",
-      "limit": "Ein fehlender Beweis ist kein Beweis, dass es keine Wirkung gibt. Aber darauf baut man keine Ratschläge."
+      "title": "Das Hörensagen, das wir entfernt haben",
+      "what": "Eine frühere Version von HerDays übernahm weit verbreitete Ideen. Nach dem Abgleich mit den Studien haben wir sie entfernt:",
+      "why": "Diese Ideen stammen aus sehr kleinen Studien, einer nie geprüften Hypothese oder widersprüchlichen Ergebnissen. Und eine Übersichtsarbeit mit fast 4.000 Frauen findet keine belastbare Veränderung der geistigen Fähigkeiten im Lauf des Zyklus.",
+      "limit": "Ein fehlender Beweis ist kein Beweis, dass es keine Wirkung gibt. Aber darauf baut man keine Ratschläge.",
+      "points": [
+        "„Beim Eisprung ist ihr Gesicht symmetrischer und ihre Stimme höher.“",
+        "„Kurz vor dem Eisprung ist sie am produktivsten.“",
+        "„Vor der Periode ist ihre Immunabwehr am schwächsten.“",
+        "„Ihre Vorwürfe vor der Periode haben eine biologische Ursache.“"
+      ]
     },
     "partner": {
-      "title": "Ein Platz für den Partner oder die Partnerin",
-      "what": "Konkrete Gesten, ein Notizbuch und ein Verbot von „das sind deine Hormone“.",
-      "why": "In einer kleinen Studie unterschätzen Männer die körperlichen Symptome ihrer Partnerin. In Interviews hilft oder verletzt es, das prämenstruelle Syndrom zu benennen, je nachdem, wie es gesagt wird. Eine gemeinsam besuchte Paartherapie scheint nach Aussage der Teilnehmerinnen die Beziehung zu verbessern.",
+      "title": "Partner oder Partnerin im Mittelpunkt der App",
+      "what": "Den Zyklus zu verstehen sollte nicht allein an ihr hängen. HerDays gibt ihrem Partner oder ihrer Partnerin Wissen, konkrete Gesten und ein Tagebuch, um festzuhalten, was ihr wirklich hilft. Die App lädt dazu ein, sie zu fragen, statt zu raten: Sie weiß, was sie fühlt. Und „das sind deine Hormone“ hat hier keinen Platz.",
+      "why": "Worte und Aufmerksamkeit zählen. In Interviews hilft oder verletzt es, das prämenstruelle Syndrom zu benennen, je nachdem, wie es gesagt wird. In einer kleinen Studie unterschätzen Männer die körperlichen Symptome ihrer Partnerin. Und eine gemeinsam besuchte Paartherapie scheint nach Aussage der Teilnehmerinnen die Beziehung zu verbessern.",
       "limit": "Keine Studie beweist, dass eine App wie HerDays Paaren hilft oder Symptome verringert. Wir hoffen es, können es aber nicht behaupten."
     },
     "consent": {
@@ -137,5 +143,7 @@
       "why": "Das Violentomètre dient der Sensibilisierung und ist kein validierter Test. Und Fragen zu stellen reicht nicht, um Gewalt zu verringern: Es zählt die menschliche Hilfe.",
       "limit": "Die Alarmschwelle (eine ernste oder drei beunruhigende Situationen) ist unsere Entscheidung. Keine Studie hat sie validiert."
     }
-  }
+  },
+  "misuse_title": "Respektvoller Umgang",
+  "misuse": "HerDays ist dafür da, einander besser zu verstehen, mit dem Einverständnis der betroffenen Person. Es ist verboten, die App zu nutzen, um jemanden zu überwachen, zu kontrollieren, unter Druck zu setzen, zu belästigen oder zu schädigen. Manche dieser Nutzungen sind Straftaten. Wer die App so missbraucht, ist allein dafür verantwortlich, und HerDays übernimmt, soweit gesetzlich zulässig, keine Haftung für daraus entstehende Schäden."
 }

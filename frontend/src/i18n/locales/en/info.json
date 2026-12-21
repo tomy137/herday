@@ -28,11 +28,11 @@
     },
     "pre_menstrual": {
       "term": "Pre-menstrual phase",
-      "def": "Last days before the period: hormones drop. Some women get PMS, others notice nothing."
+      "def": "Last days before the period: hormones drop. Some women get premenstrual syndrome (PMS), others notice nothing."
     },
     "pms": {
       "term": "PMS",
-      "def": "Premenstrual syndrome: irritability, sadness, tiredness or tension in the body, before the period and often into its first days. A severe form (PMDD) affects about 2 to 3 women in 100 and can be treated."
+      "def": "Premenstrual syndrome: irritability, sadness, tiredness or tension in the body, before the period and often into its first days. A severe form, premenstrual dysphoric disorder (PMDD), affects about 2 to 3 women in 100 and can be treated."
     },
     "ogino": {
       "term": "Calendar method (Ogino)",
@@ -59,7 +59,7 @@
     "title": "Phase calculation",
     "ogino": "The app counts back from the estimated next period. The central landmark:",
     "formula": "Ovulation landmark = Cycle length − 14",
-    "example": "For a 28-day cycle, the landmark falls on day 14, but ovulation remains possible from day 12 to day 19. That range is what the app shows, and it widens if cycles are irregular. The days below apply to a 28-day cycle with a 5-day period.",
+    "example": "For a 28-day cycle, ovulation is estimated on day 14 and the fertile period runs from day 9 to day 15. These are estimates: ovulation can shift by several days, even with regular cycles. The days below apply to a 28-day cycle with a 5-day period.",
     "breakdown": {
       "menstruation": {
         "name": "🌙 Menstruation",
@@ -94,7 +94,7 @@
     "menstrual": "The period: the uterine lining is shed. Estrogen and progesterone are at their lowest.",
     "follicular": "A follicle matures in the ovary and estrogen rises. This is the part of the cycle whose length varies most.",
     "ovulatory": "The LH surge releases the egg. Fertility covers the 5 days before and the day itself.",
-    "luteal": "The corpus luteum produces progesterone, then hormones drop at the end of the phase. That's when PMS can appear.",
+    "luteal": "The corpus luteum produces progesterone, then hormones drop at the end of the phase. That's when premenstrual syndrome (PMS) can appear.",
     "note": "Medically, the follicular phase starts on the first day of the period, so it overlaps the menstrual phase. Like most popular books, HerDays keeps them apart to match what she goes through."
   },
   "confidence": {
@@ -125,9 +125,9 @@
   },
   "limits": {
     "title": "Limitations",
-    "not_medical": "The app does not replace medical care and should not be used as a contraception method.",
+    "not_medical": "The app does not replace medical care. Its dates are not enough to avoid a pregnancy: with a method based on fixed days, 11 to 14 women in 100 are pregnant after a year.",
     "mood_weak": "Mood is never used to calculate dates: it says too little about where the cycle is.",
-    "irregular": "The more irregular the cycles, the wider the ranges and the lower the confidence.",
+    "irregular": "The more irregular the cycles, the wider the margin and the lower the confidence.",
     "improves": "Predictions of the next period get finer as cycles are logged. Those of ovulation stay wide: that's the limit of a calendar."
   },
   "evidence_link": "Our choices, and the studies behind them"

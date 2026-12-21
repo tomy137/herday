@@ -423,17 +423,18 @@ def _history(*lengths: int) -> list[Cycle]:
     return cycles
 
 
-def test_ovulation_is_a_range_of_eight_days_for_regular_cycles():
+def test_fertile_days_end_just_after_the_estimated_ovulation():
     cycles = _history(28, 28, 28, 28, 28, 28)
     start = cycles[-1].start_date
     info = calculate_phase(start, cycles)
-    assert info["ovulation_from"] == start + timedelta(days=11)  # day 12
-    assert info["ovulation_to"] == start + timedelta(days=18)    # day 19
-    possible = [
-        d for d in range(1, 29)
-        if calculate_phase(start + timedelta(days=d - 1), cycles)["ovulation_possible"]
-    ]
-    assert possible == list(range(12, 20))
+    assert info["ovulation_date"] == start + timedelta(days=13)  # day 14
+    assert info["next_period_date"] == start + timedelta(days=28)
+    assert (info["next_period_to"] - info["next_period_date"]) == (info["next_period_date"] - info["next_period_from"])
+    days = {d: calculate_phase(start + timedelta(days=d - 1), cycles) for d in range(1, 29)}
+    assert [d for d, i in days.items() if i["fertile"]] == list(range(9, 16))
+    assert [d for d, i in days.items() if i["ovulation_day"]] == [14]
+    assert info["fertile_from"] == start + timedelta(days=8)
+    assert info["fertile_to"] == start + timedelta(days=14)
 
 
 def test_next_period_range_follows_her_own_variability():
@@ -458,14 +459,5 @@ def test_overdue_cycle_has_no_ranges():
     cycles = _history(28, 28)
     info = calculate_phase(cycles[-1].start_date + timedelta(days=30), cycles)
     assert info["next_period_from"] is None
-    assert info["ovulation_from"] is None
-
-
-def test_ovulation_range_never_starts_during_the_period():
-    cycles = _history(20, 20, 20)
-    for cycle in cycles:
-        cycle.period_duration = 8
-        cycle.period_known = True
-    info = calculate_phase(cycles[-1].start_date, cycles)
-    assert info["ovulation_from"] >= cycles[-1].start_date + timedelta(days=8)
-    assert info["ovulation_to"] >= info["ovulation_from"]
+    assert info["ovulation_date"] is None and info["fertile_from"] is None
+    assert info["next_period_date"] is None

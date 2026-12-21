@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './components/ui/Toast';
@@ -97,10 +97,21 @@ function DeepLinkHandler() {
   return null;
 }
 
+/** A new page opens at its top; going back keeps the browser's own position. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const back = useNavigationType() === 'POP';
+  useLayoutEffect(() => {
+    if (!back) window.scrollTo(0, 0);
+  }, [pathname, back]);
+  return null;
+}
+
 function AppRoutes() {
   return (
     <>
       <DeepLinkHandler />
+      <ScrollToTop />
       <Routes>
         <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
         <Route path="/verify" element={<Verify />} />

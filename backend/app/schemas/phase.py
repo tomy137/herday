@@ -23,11 +23,14 @@ class PhaseInfo(BaseModel):
     next_period_duration: int = 5
     # Start of the cycle in progress; null once it is overdue (projected days).
     cycle_start: date | None = None
-    # Ovulation is a range of possible days, never a day; so is the next period,
-    # from her own variability. Null once the cycle is overdue.
-    ovulation_possible: bool = False
-    ovulation_from: date | None = None
-    ovulation_to: date | None = None
+    # Estimated dates; the next period also has a range (its margin), from her own
+    # variability. Null once the cycle is overdue.
+    fertile: bool = False
+    ovulation_day: bool = False
+    fertile_from: date | None = None
+    fertile_to: date | None = None
+    ovulation_date: date | None = None
+    next_period_date: date | None = None
     next_period_from: date | None = None
     next_period_to: date | None = None
     tips: list[str]
@@ -47,7 +50,8 @@ class CalendarDay(BaseModel):
     period_duration: int | None = None
     # Real length of a finished cycle, predicted one otherwise.
     cycle_length: int | None = None
-    ovulation_possible: bool = False
+    fertile: bool = False
+    ovulation_day: bool = False
     # Bleeding day of a logged period, as opposed to a projected one.
     period_logged: bool = False
     parent_phase: str | None = None

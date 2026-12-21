@@ -121,12 +121,6 @@
       "clair": "Hell",
       "auto": "Auto"
     },
-    "level": "Erklärungsniveau",
-    "level_example": "Beispiel, auf dem Bildschirm „Heute“",
-    "level_hint": {
-      "decouverte": "Der geläufige Name zuerst, mit einem erklärenden Satz.",
-      "bases": "Der geläufige Name zuerst, ohne erklärenden Satz.",
-      "expert": "Der medizinische Begriff zuerst, ohne erklärenden Satz."
-    }
+    "level": "Wortwahl"
   }
 }

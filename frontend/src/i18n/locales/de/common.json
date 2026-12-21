@@ -95,8 +95,11 @@
     "too_old": "Dieses Datum liegt zu weit zurück: Prüfe das Jahr."
   },
   "forecast": {
-    "ovulation": "Eisprung möglich",
+    "fertile": "Fruchtbare Zeit",
+    "ovulation": "Eisprung (geschätzt)",
     "period": "Nächste Periode",
-    "hint": "Geschätzte Spannen, keine Gewissheiten. Nie als Verhütung verwenden."
+    "around": "um den {{date}}",
+    "hint_one": "Schätzungen anhand der eingetragenen Zyklen. Die Periode kann 1 Tag früher oder später kommen.",
+    "hint_other": "Schätzungen anhand der eingetragenen Zyklen. Die Periode kann bis zu {{count}} Tage früher oder später kommen."
   }
 }

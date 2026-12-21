@@ -36,19 +36,19 @@
   "method": "Nous avons réuni 107 articles : 47 lus en entier, 17 en partie, 43 par leur résumé. Nous avons privilégié les synthèses et les grandes études, et noté les liens avec des entreprises. Nous ne sommes pas médecins, et aucun professionnel de santé n'a encore relu ces textes. Ce n'est pas une revue scientifique, et nous pouvons nous tromper.",
   "choices": {
     "ranges": {
-      "title": "Des plages, jamais un jour",
-      "what": "L'ovulation et les prochaines règles s'affichent comme une période de plusieurs jours, plus ou moins longue selon la régularité de ses cycles.",
-      "why": "Pour un cycle de 28 jours, le meilleur jour annoncé pour l'ovulation n'est juste qu'environ une fois sur cinq. Il faut une fenêtre de 8 jours pour avoir raison 9 fois sur 10. Même chez des femmes aux cycles réguliers, la période fertile est difficile à prévoir.",
-      "limit": "La plage de 8 jours vient de tests urinaires chez des volontaires. L'ovulation peut aussi tomber en dehors, ou ne pas avoir lieu. La plage des règles est notre calcul : elles peuvent aussi arriver en dehors.",
+      "title": "Des dates estimées, avec leur marge",
+      "what": "L'app donne une date pour l'ovulation et pour les prochaines règles : c'est plus lisible qu'une longue plage. Elle précise aussi de combien les règles peuvent se décaler.",
+      "why": "La fertilité couvre les 5 jours qui précèdent l'ovulation et le jour même. Pour un cycle régulier de 28 jours, les jours les plus probables vont du 8e au 15e. Mais le meilleur jour annoncé pour l'ovulation n'est juste qu'environ une fois sur cinq.",
+      "limit": "Montrer un seul jour d'ovulation et 7 jours de fertilité est notre choix, pour rester lisible. Pour avoir raison 9 fois sur 10 sur l'ovulation, il faudrait une fenêtre de 8 jours. Des jours fertiles peuvent donc tomber en dehors. La marge des règles est notre calcul.",
       "points": [
-        "Ovulation possible : 8 jours avec des cycles réguliers, 10 au tout début, avant d'avoir assez de cycles notés.",
-        "Prochaines règles : de 5 jours avec des cycles très réguliers à 9 jours au tout début.",
-        "Si ses cycles varient beaucoup, les plages s'élargissent : 11 ou 12 jours, parfois plus de deux semaines."
+        "Prochaines règles : une date, avec une marge de 2 à 4 jours avant ou après, davantage si les cycles varient beaucoup.",
+        "Période de fertilité : 7 jours, c'est-à-dire les 5 jours avant l'ovulation estimée, ce jour-là et le lendemain.",
+        "Ovulation : un seul jour, marqué d'un soleil dans le calendrier."
       ]
     },
     "own_cycles": {
       "title": "Ses cycles à elle, pas la moyenne",
-      "what": "Les prévisions s'appuient sur ses 6 derniers cycles notés, et la plage s'élargit si ses cycles varient.",
+      "what": "Les prévisions s'appuient sur ses 6 derniers cycles notés, et la marge s'élargit si ses cycles varient.",
       "why": "Environ 1 cycle sur 8 dure 28 jours. Chez 4 femmes sur 10, la durée varie de plus de 7 jours d'un cycle à l'autre. Chez une même femme, l'écart habituel est d'environ 4 jours entre 35 et 39 ans, et plus grand avant 20 ans et après 45 ans.",
       "limit": "Le chiffre de 6 cycles est notre choix : assez pour lisser, assez peu pour suivre un changement. Le calcul de la largeur aussi. L'app ne tient pas compte de l'âge."
     },
@@ -60,9 +60,9 @@
     },
     "landmark": {
       "title": "Le repère : 14 jours avant les règles",
-      "what": "Le milieu de cycle est placé 14 jours avant la fin du cycle. La plage d'ovulation, elle, s'étend davantage vers la fin.",
+      "what": "L'ovulation est estimée 14 jours avant les prochaines règles.",
       "why": "Entre l'ovulation et les règles, les études trouvent 12 à 14 jours en moyenne, selon la façon de mesurer. Cette durée varie d'une femme à l'autre, et aussi chez une même femme.",
-      "limit": "Un repère à 12 ou 13 jours serait peut-être un peu plus juste. Le gain serait petit à côté de l'incertitude : c'est pourquoi l'app montre une plage."
+      "limit": "Un repère à 12 ou 13 jours serait peut-être un peu plus juste. Le gain serait petit à côté de l'incertitude, qui est de plusieurs jours."
     },
     "period_length": {
       "title": "La durée des règles ne change pas la suite",
@@ -84,15 +84,15 @@
       ]
     },
     "not_birth_control": {
-      "title": "Jamais une contraception",
-      "what": "L'app le rappelle partout où une période d'ovulation s'affiche.",
-      "why": "Avec une méthode fondée sur des jours fixes, 11 à 14 femmes sur 100 sont enceintes au bout d'un an d'usage courant. Des jours fertiles tombent en dehors des dates attendues, même avec des cycles réguliers.",
+      "title": "Pas une méthode contraceptive fiable",
+      "what": "Les dates de l'app aident à se repérer, pas à éviter une grossesse. Nous le précisons là où la période de fertilité est expliquée.",
+      "why": "Avec une méthode fondée sur des jours fixes, 11 à 14 femmes sur 100 sont enceintes au bout d'un an d'usage courant. Même avec des cycles réguliers, des jours fertiles tombent en dehors des dates attendues : environ 3 femmes sur 10 seulement les ont tous entre le 10e et le 17e jour.",
       "limit": "Les méthodes qui mesurent la température et la glaire font mieux, mais HerDays ne mesure rien."
     },
     "mood": {
       "title": "L'humeur : une possibilité, pas une règle",
       "what": "L'app dit « certaines femmes », et te renvoie toujours à elle.",
-      "why": "Sur 47 études, environ 4 sur 10 ne trouvent aucun lien entre humeur et cycle. Quand il existe, le moral baisse surtout avant les règles et souvent pendant. Une forme sévère, le TDPM, touche environ 2 à 3 femmes sur 100.",
+      "why": "Sur 47 études, environ 4 sur 10 ne trouvent aucun lien entre humeur et cycle. Quand il existe, le moral baisse surtout avant les règles et souvent pendant. Une forme sévère, le trouble dysphorique prémenstruel (TDPM), touche environ 2 à 3 femmes sur 100.",
       "limit": "Ces études mesurent des moyennes. Rien ne remplace ce qu'elle dit ressentir."
     },
     "thinking": {
@@ -114,15 +114,21 @@
       "limit": "Une moyenne ne dit rien de ce qu'elle veut aujourd'hui."
     },
     "removed": {
-      "title": "Ce que nous avons retiré",
-      "what": "Le visage plus symétrique, la voix plus haute, l'immunité en baisse, l'idée que les reproches d'avant les règles seraient biologiques.",
-      "why": "Ces idées circulent beaucoup, mais elles viennent de très petites études, d'une hypothèse jamais testée, ou de résultats contradictoires.",
-      "limit": "L'absence de preuve ne prouve pas l'absence d'effet. Mais on ne bâtit pas des conseils dessus."
+      "title": "Les « on dit » que nous avons retirés",
+      "what": "Une version précédente de HerDays reprenait des idées très répandues. En les confrontant aux études, nous les avons retirées :",
+      "why": "Ces idées viennent de très petites études, d'une hypothèse jamais testée ou de résultats contradictoires. Et une synthèse portant sur près de 4 000 femmes ne trouve aucun changement solide des capacités mentales au fil du cycle.",
+      "limit": "L'absence de preuve ne prouve pas l'absence d'effet. Mais on ne bâtit pas des conseils dessus.",
+      "points": [
+        "« À l'ovulation, son visage est plus symétrique et sa voix plus haute. »",
+        "« Juste avant l'ovulation, sa productivité est maximale. »",
+        "« Avant les règles, ses défenses immunitaires sont au plus bas. »",
+        "« Ses reproches d'avant les règles ont une cause biologique. »"
+      ]
     },
     "partner": {
-      "title": "Une place pour le ou la partenaire",
-      "what": "Des gestes concrets, un carnet, et l'interdiction de « c'est tes hormones ».",
-      "why": "Dans une petite étude, les hommes sous-estiment les symptômes physiques de leur compagne. Dans des entretiens, nommer le syndrome prémenstruel aide ou blesse, selon la façon de le dire. Une thérapie suivie en couple semble améliorer la relation, d'après les participantes.",
+      "title": "Le ou la partenaire, au cœur de l'app",
+      "what": "Comprendre le cycle ne devrait pas reposer sur elle seule. HerDays donne à son ou sa partenaire de quoi apprendre, des gestes concrets et un carnet pour retenir ce qui l'aide vraiment. L'app invite à lui poser la question plutôt qu'à deviner : c'est elle qui sait ce qu'elle ressent. Et « c'est tes hormones » n'y a pas sa place.",
+      "why": "Les mots et l'attention de l'autre comptent. Dans des entretiens, nommer le syndrome prémenstruel aide ou blesse, selon la façon de le dire. Dans une petite étude, les hommes sous-estiment les symptômes physiques de leur compagne. Et une thérapie suivie en couple semble améliorer la relation, d'après les participantes.",
       "limit": "Aucune étude ne prouve qu'une app comme HerDays aide les couples ou réduit les symptômes. Nous l'espérons, sans pouvoir l'affirmer."
     },
     "consent": {
@@ -137,5 +143,7 @@
       "why": "Le violentomètre est un outil de sensibilisation, pas un test validé. Et poser des questions ne suffit pas à faire baisser les violences : c'est l'aide humaine qui compte.",
       "limit": "Le seuil d'alerte (une situation grave ou trois inquiétantes) est notre choix. Aucune étude ne l'a validé."
     }
-  }
+  },
+  "misuse_title": "Un usage respectueux",
+  "misuse": "HerDays est faite pour mieux se comprendre, avec l'accord de la personne concernée. Il est interdit de l'utiliser pour surveiller, contrôler, faire pression, harceler ou nuire à qui que ce soit. Certains de ces usages sont des délits. La personne qui détourne ainsi l'app en est seule responsable et, dans les limites permises par la loi, HerDays décline toute responsabilité pour les dommages qui en résultent."
 }

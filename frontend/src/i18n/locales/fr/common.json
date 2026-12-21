@@ -95,8 +95,11 @@
     "too_old": "Cette date est trop ancienne : vérifie l'année."
   },
   "forecast": {
-    "ovulation": "Ovulation possible",
+    "fertile": "Période de fertilité",
+    "ovulation": "Ovulation estimée",
     "period": "Prochaines règles",
-    "hint": "Plages estimées, pas des certitudes. À ne jamais utiliser comme contraception."
+    "around": "vers le {{date}}",
+    "hint_one": "Estimations d'après les cycles notés. Les règles peuvent arriver 1 jour plus tôt ou plus tard.",
+    "hint_other": "Estimations d'après les cycles notés. Les règles peuvent arriver jusqu'à {{count}} jours plus tôt ou plus tard."
   }
 }

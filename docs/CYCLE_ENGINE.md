@@ -30,24 +30,25 @@ Le moteur compte a rebours depuis les prochaines regles estimees :
 Repere d'ovulation = Longueur du cycle - 14 jours
 ```
 
-C'est une **convention**, qui sert a placer les phases. L'ovulation, elle, est toujours donnee comme une **plage** :
+C'est une **convention**, qui sert a placer les phases et donne le jour d'ovulation estime (un soleil dans le calendrier).
+
+### Periode de fertilite : 7 jours
 
 ```
-Ovulation possible = du jour L - 16 au jour L - 9   (J12 a J19 pour un cycle de 28 jours)
+Periode de fertilite = du jour L - 19 au jour L - 13   (J9 a J15 pour un cycle de 28 jours)
 ```
 
-- 8 jours : c'est la largeur necessaire pour avoir raison 9 fois sur 10 (Johnson 2018, doi:10.1080/03007995.2018.1475348).
-- La plage s'elargit d'un jour de chaque cote, ou plus, tant que les cycles sont peu notes ou irreguliers.
-- Elle s'etend plus vers la fin que vers le debut du cycle, car les etudes placent l'ovulation 12 a 14 jours avant les regles.
+- Les 5 jours avant l'ovulation estimee et le jour meme (Wilcox 2000, doi:10.1136/bmj.321.7271.1259), plus le lendemain comme marge.
+- Largeur fixe, pour rester lisible : c'est un choix. Il faudrait 8 jours pour situer l'ovulation 9 fois sur 10 (Johnson 2018, doi:10.1080/03007995.2018.1475348), donc des jours fertiles peuvent tomber en dehors.
 
-### Prochaines regles : une plage aussi
+### Prochaines regles : une date et sa marge
 
 ```
 Date estimee = debut du cycle + moyenne des 6 derniers cycles
-Plage = date estimee +/- son ecart habituel
+Marge = date estimee +/- son ecart habituel
 ```
 
-L'ecart habituel est l'ecart-type de ses 6 derniers cycles mesures, melange a un ecart typique de 4 jours qui compte comme 3 cycles (Li 2023, doi:10.1038/s41746-023-00848-1 : 3,8 jours a 35-39 ans, davantage avant 20 ans et apres 45 ans). Sans ce melange, deux cycles identiques passeraient pour une regularite parfaite. Le poids de 3 cycles est notre choix. Aucune plage n'est donnee une fois les regles en retard.
+L'ecart habituel est l'ecart-type de ses 6 derniers cycles mesures, melange a un ecart typique de 4 jours qui compte comme 3 cycles (Li 2023, doi:10.1038/s41746-023-00848-1 : 3,8 jours a 35-39 ans, davantage avant 20 ans et apres 45 ans). Sans ce melange, deux cycles identiques passeraient pour une regularite parfaite. Le poids de 3 cycles est notre choix. Aucune date n'est donnee une fois les regles en retard.
 
 ### Decoupage en phases
 
@@ -179,13 +180,13 @@ La confiance porte sur la date des **prochaines regles**, jamais sur l'ovulation
 
 - **L'app ne remplace pas un suivi medical.** Elle ne donne pas de diagnostic et ne doit pas etre utilisee comme methode de contraception.
 - **L'humeur ne sert pas au calcul.**
-- **Les cycles irreguliers reduisent la confiance** et elargissent les plages.
+- **Les cycles irreguliers reduisent la confiance** et elargissent la marge.
 - **La precision augmente avec le temps.** L'app fonctionne mieux apres 2-3 cycles confirmes. Les premieres predictions sont approximatives.
 
 ### Cas particuliers
 
 - **Cycle tres long (> 45 j)** : presque toujours un debut oublie. Il est decoupe en plusieurs cycles estimes.
 - **Contraception hormonale** (pilules, patch, anneau, sterilet hormonal, implant, injection) : ni phases ni ovulation ne sont affichees, seulement les regles. Leur prevision n'est gardee que pour la pilule combinee, le patch et l'anneau (`SCHEDULED_BLEEDING`) : avec les autres methodes, seules les regles notees s'affichent (`period_logged`). Les echos, classes par phase, sont masques. Chacun regle son propre affichage : sa reponse a elle n'est jamais transmise a l'autre. L'ancienne reponse « oui » reste acceptee.
-- **Ovulation et fertilite** : simple estimation, a ne jamais utiliser comme contraception.
+- **Ovulation et fertilite** : simple estimation, pas une methode contraceptive fiable (Peragallo Urrutia 2018).
 
 Les choix et leurs sources sont presentes dans l'app : Reglages > « Nos choix, etudes a l'appui » (`frontend/src/constants/studies.ts`, `evidence.json`).

@@ -95,8 +95,11 @@
     "too_old": "This date is too far back: check the year."
   },
   "forecast": {
-    "ovulation": "Ovulation possible",
+    "fertile": "Fertile period",
+    "ovulation": "Estimated ovulation",
     "period": "Next period",
-    "hint": "Estimated ranges, not certainties. Never use them as contraception."
+    "around": "around {{date}}",
+    "hint_one": "Estimates based on logged cycles. The period can come 1 day earlier or later.",
+    "hint_other": "Estimates based on logged cycles. The period can come up to {{count}} days earlier or later."
   }
 }

@@ -73,7 +73,7 @@ export const CHOICE_GROUPS: { key: string; choices: AppChoice[] }[] = [
   {
     key: 'compute',
     choices: [
-      { key: 'ranges', level: 'solid', studies: ['johnson', 'shimoda', 'thigpen', 'wilcox'], points: true },
+      { key: 'ranges', level: 'choice', studies: ['johnson', 'shimoda', 'thigpen', 'wilcox'], points: true },
       { key: 'own_cycles', level: 'solid', studies: ['najmabadi', 'bull', 'li'] },
       { key: 'moments', level: 'choice', studies: ['romans', 'jang'] },
       { key: 'landmark', level: 'probable', studies: ['lenton', 'bull', 'najmabadi', 'henry'] },
@@ -89,7 +89,7 @@ export const CHOICE_GROUPS: { key: string; choices: AppChoice[] }[] = [
       { key: 'thinking', level: 'solid', studies: ['jang', 'mcnulty'] },
       { key: 'pain', level: 'solid', studies: ['armour_pain', 'marjoribanks', 'jo', 'armour_exercise', 'decorte'] },
       { key: 'desire', level: 'probable', studies: ['arslan', 'jones_desire', 'schleifenbaum'] },
-      { key: 'removed', level: 'choice', studies: ['scutt', 'kaufman', 'notbohm', 'gillings'] },
+      { key: 'removed', level: 'choice', studies: ['scutt', 'kaufman', 'notbohm', 'gillings', 'jang'], points: true },
     ],
   },
   {

@@ -53,6 +53,11 @@ function NoteDot({ color, hollow = false }: { color: string; hollow?: boolean })
 
 const SWIPE_MIN_PX = 50;
 
+/** Fertile days: a discreet line under the date, one symbol per day was unreadable. */
+function FertileMark({ className }: { className: string }) {
+  return <span aria-hidden="true" className={`h-[3px] rounded-full ${className}`} style={{ background: PHASE_HEX.ovulation }} />;
+}
+
 export default function Calendar() {
   const { t, i18n } = useTranslation('calendar');
   const { t: tCommon } = useTranslation('common');
@@ -74,7 +79,7 @@ export default function Calendar() {
   const phasesHidden = isHormonal(contraception);
   const forecast = canForecastPeriod(contraception);
   const days = phasesHidden
-    ? monthDays.map((d) => (d.phase === 'menstruation' && (forecast || d.period_logged) ? d : { ...d, phase: null, ovulation_possible: false }))
+    ? monthDays.map((d) => (d.phase === 'menstruation' && (forecast || d.period_logged) ? d : { ...d, phase: null, fertile: false, ovulation_day: false }))
     : monthDays;
   const [loading, setLoading] = useState(true);
   const [hasData, setHasData] = useState(true);
@@ -124,7 +129,7 @@ export default function Calendar() {
 
   const symbolFor = (day: CalendarDay): SymbolKey | null => {
     if (day.phase === 'menstruation') return 'drop';
-    if (day.ovulation_possible) return 'sun';
+    if (day.ovulation_day) return 'sun';
     if (day.phase === 'pre_menstrual') return 'wave';
     return null;
   };
@@ -159,7 +164,7 @@ export default function Calendar() {
     { phase: 'menstruation', symbol: 'drop', label: tPhases('menstruation.short') },
     { phase: 'post_menstrual', symbol: null, label: tPhases('post_menstrual.short') },
     { phase: 'pre_ovulatory', symbol: null, label: tPhases('pre_ovulatory.short') },
-    { phase: 'ovulation', symbol: null, label: tPhases('ovulation.short') },
+    { phase: 'ovulation', symbol: null, label: t('ovulation_phase') },
     { phase: 'post_ovulatory', symbol: null, label: tPhases('post_ovulatory.short') },
     { phase: 'pre_menstrual', symbol: 'wave', label: tPhases('pre_menstrual.short') },
   ];
@@ -239,7 +244,7 @@ export default function Calendar() {
                         show({ month: day.date.slice(0, 7), day: day.date, phase: null });
                       }}
                       aria-pressed={isSelected}
-                      aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}${day.has_partner_journal ? ` · ${partnerNotes}` : ''}`}
+                      aria-label={`${dom}${phase ? ` · ${tPhases(`${phase}.short`)}` : ''}${day.ovulation_day ? ` · ${t('ovulation_day')}` : ''}${day.fertile ? ` · ${t('fertile')}` : ''}${day.has_journal ? ` · ${t('noted')}` : ''}${day.has_partner_journal ? ` · ${partnerNotes}` : ''}`}
                       className="relative flex flex-col items-center justify-center gap-0.5 rounded-[10px] transition-opacity"
                       style={{
                         aspectRatio: '1 / 1.1',
@@ -262,6 +267,7 @@ export default function Calendar() {
                           {day.has_journal && <NoteDot color={ink} />}
                         </span>
                       )}
+                      {day.fertile && <FertileMark className="absolute inset-x-1.5 bottom-1" />}
                       <span className="text-[14px] leading-none" style={{ fontWeight: isToday ? 700 : 400 }}>{dom}</span>
                       {firstOfPhase && day.day_in_cycle != null && (
                         <span className="hd-meta font-bold leading-none" style={{ fontSize: '9px' }}>J{day.day_in_cycle}</span>
@@ -297,10 +303,21 @@ export default function Calendar() {
             {phasesHidden ? (
               <p className="text-[12.5px] leading-snug text-ink-soft">{t(forecast ? 'hormonal' : 'hormonal_no_forecast')}</p>
             ) : (
-              <p className="flex items-center gap-2 text-[12px] leading-snug text-ink-soft">
-                <DaySymbol name="sun" color="var(--color-ink-soft)" size={14} />
-                {t('ovulation_possible')}
-              </p>
+              <div className="flex flex-col gap-1.5 text-[12px] leading-snug text-ink-soft">
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <span className="inline-flex items-center gap-2"><FertileMark className="w-5" />{t('fertile')}</span>
+                  <span className="inline-flex items-center gap-2">
+                    <DaySymbol name="sun" color="var(--color-ink-soft)" size={14} />
+                    {t('ovulation_day')}
+                  </span>
+                </div>
+                <p className="text-warm-500">
+                  {t('fertile_hint')}{' '}
+                  <button type="button" onClick={() => navigate('/choix')} className="font-medium text-ink underline underline-offset-2">
+                    {t('fertile_why')}
+                  </button>
+                </p>
+              </div>
             )}
 
             {/* Whose note is whose, once both sides write */}

@@ -121,12 +121,6 @@
       "clair": "Clair",
       "auto": "Auto"
     },
-    "level": "Niveau d'explication",
-    "level_example": "Exemple, sur l'écran « Aujourd'hui »",
-    "level_hint": {
-      "decouverte": "Le nom courant d'abord, avec une phrase d'explication.",
-      "bases": "Le nom courant d'abord, sans phrase d'explication.",
-      "expert": "Le terme médical d'abord, sans phrase d'explication."
-    }
+    "level": "Vocabulaire"
   }
 }

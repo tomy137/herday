@@ -63,15 +63,15 @@
     "level": {
       "decouverte": {
         "title": "Je découvre",
-        "body": "On t’explique tout, simplement, au fil des jours."
+        "body": "Des mots simples, avec une phrase d'explication."
       },
       "bases": {
         "title": "J’ai des bases",
-        "body": "Règles, ovulation : je vois. Le reste un peu moins."
+        "body": "Des mots simples, sans phrase d'explication."
       },
       "expert": {
         "title": "Je connais bien",
-        "body": "Version courte, termes médicaux."
+        "body": "Les termes médicaux d'abord, comme « phase lutéale »."
       }
     }
   },

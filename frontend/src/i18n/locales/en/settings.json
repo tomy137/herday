@@ -121,12 +121,6 @@
       "clair": "Light",
       "auto": "Auto"
     },
-    "level": "Explanation level",
-    "level_example": "Example, on the “Today” screen",
-    "level_hint": {
-      "decouverte": "Everyday name first, with a sentence of explanation.",
-      "bases": "Everyday name first, without the sentence of explanation.",
-      "expert": "Medical term first, without the sentence of explanation."
-    }
+    "level": "Vocabulary"
   }
 }

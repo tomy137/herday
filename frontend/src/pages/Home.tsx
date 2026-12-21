@@ -421,7 +421,7 @@ export default function Home() {
           />
         )}
 
-        {echo && !phasesHidden && <EchoCard echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
+        {echo && !phasesHidden && <EchoCard folded={isHer} echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
 
         {currentPeriod && !endSpotlight && !periodSpotlight && (
           <button

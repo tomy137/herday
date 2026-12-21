@@ -31,6 +31,11 @@ export function addDays(date: Date, days: number): Date {
   return result;
 }
 
+/** Whole days from a to b, whatever the clock changes in between. */
+export function daysBetween(a: Date, b: Date): number {
+  return Math.round((b.getTime() - a.getTime()) / 86_400_000);
+}
+
 export function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear()
     && a.getMonth() === b.getMonth()

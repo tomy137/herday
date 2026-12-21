@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
-import type { Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
+import type { Pronouns, UserUpdate } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../components/ui/Toast';
 import Header from '../components/layout/Header';
@@ -11,7 +11,7 @@ import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
 import ContraceptionChoice from '../components/settings/ContraceptionChoice';
-import LevelExample from '../components/settings/LevelExample';
+import LevelChoice from '../components/settings/LevelChoice';
 import SpaceSettings from '../components/space/SpaceSettings';
 import InlineConfirm from '../components/ui/InlineConfirm';
 import FollowUpSettings from '../components/wellbeing/FollowUpSettings';
@@ -20,7 +20,6 @@ import { useThemePref } from '../lib/theme';
 import type { ThemePref } from '../lib/theme';
 
 const LANGUAGES = ['fr', 'en', 'de'] as const;
-const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const THEMES: ThemePref[] = ['nuit', 'clair', 'auto'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
 
@@ -59,7 +58,6 @@ export default function Settings() {
   const { t, i18n } = useTranslation('settings');
   const { t: tCommon } = useTranslation('common');
   const { t: tSpace } = useTranslation('space');
-  const { t: tOnb } = useTranslation('onboarding');
   const { user, logout, refreshUser } = useAuth();
   const isHer = user?.role === 'menstruating';
   const navigate = useNavigate();
@@ -183,16 +181,7 @@ export default function Settings() {
 
         {/* Display — explanation level, theme, language */}
         <SettingsGroup title={t('groups.display')}>
-          <div>
-            <Choice
-              label={t('display.level')}
-              options={LEVELS}
-              value={user?.expertise_level}
-              onChange={(l) => updateProfile({ expertise_level: l })}
-              labelOf={(l) => tOnb(`step_partner.level.${l}.title`)}
-            />
-            {user?.expertise_level && <LevelExample level={user.expertise_level} />}
-          </div>
+          <LevelChoice value={user?.expertise_level ?? null} onChange={(l) => updateProfile({ expertise_level: l })} />
           <Choice
             label={t('display.theme')}
             options={THEMES}

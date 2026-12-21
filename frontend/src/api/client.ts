@@ -298,9 +298,11 @@ export interface PhaseInfo {
   next_period_duration: number;
   /** Start of the cycle in progress; null once overdue. */
   cycle_start: string | null;
-  /** Ranges, never a single day; null once the cycle is overdue. */
-  ovulation_from: string | null;
-  ovulation_to: string | null;
+  /** Estimated dates, then the margin of the next period; null once the cycle is overdue. */
+  fertile_from: string | null;
+  fertile_to: string | null;
+  ovulation_date: string | null;
+  next_period_date: string | null;
   next_period_from: string | null;
   next_period_to: string | null;
   tips: string[];
@@ -316,7 +318,9 @@ export interface CalendarDay {
   period_duration: number | null;
   /** Real length of a finished cycle, predicted one otherwise. */
   cycle_length: number | null;
-  ovulation_possible: boolean;
+  fertile: boolean;
+  /** The estimated ovulation day. */
+  ovulation_day: boolean;
   /** Bleeding day of a logged period, as opposed to a projected one. */
   period_logged: boolean;
   parent_phase: string | null;

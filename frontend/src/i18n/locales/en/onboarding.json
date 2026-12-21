@@ -63,15 +63,15 @@
     "level": {
       "decouverte": {
         "title": "I’m new to this",
-        "body": "We explain everything, simply, day by day."
+        "body": "Simple words, with a sentence of explanation."
       },
       "bases": {
         "title": "I know the basics",
-        "body": "Period, ovulation: got it. The rest, less so."
+        "body": "Simple words, without the explanation."
       },
       "expert": {
         "title": "I know it well",
-        "body": "Short version, medical terms."
+        "body": "Medical terms first, such as “luteal phase”."
       }
     }
   },

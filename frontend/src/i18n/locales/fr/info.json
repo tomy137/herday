@@ -28,11 +28,11 @@
     },
     "pre_menstrual": {
       "term": "Phase pré-menstruelle",
-      "def": "Derniers jours avant les règles : les hormones chutent. Une partie des femmes a un SPM, d'autres ne remarquent rien."
+      "def": "Derniers jours avant les règles : les hormones chutent. Une partie des femmes a un syndrome prémenstruel (SPM), d'autres ne remarquent rien."
     },
     "pms": {
       "term": "SPM",
-      "def": "Syndrome prémenstruel : irritabilité, tristesse, fatigue ou tensions dans le corps, avant les règles et souvent pendant leurs premiers jours. Une forme sévère (TDPM) touche environ 2 à 3 femmes sur 100 et se soigne."
+      "def": "Syndrome prémenstruel : irritabilité, tristesse, fatigue ou tensions dans le corps, avant les règles et souvent pendant leurs premiers jours. Une forme sévère, le trouble dysphorique prémenstruel (TDPM), touche environ 2 à 3 femmes sur 100 et se soigne."
     },
     "ogino": {
       "term": "Méthode du calendrier (Ogino)",
@@ -59,7 +59,7 @@
     "title": "Calcul des phases",
     "ogino": "L'app compte à rebours depuis les prochaines règles estimées. Le repère central :",
     "formula": "Repère d'ovulation = Durée du cycle − 14",
-    "example": "Pour un cycle de 28 jours, le repère tombe au jour 14, mais l'ovulation reste possible du jour 12 au jour 19. C'est cette plage que l'app affiche, et elle s'élargit si les cycles sont irréguliers. Les jours ci-dessous valent pour un cycle de 28 jours et des règles de 5 jours.",
+    "example": "Pour un cycle de 28 jours, l'ovulation est estimée au jour 14 et la période de fertilité va du jour 9 au jour 15. Ce sont des estimations : l'ovulation peut se décaler de plusieurs jours, même quand les cycles sont réguliers. Les jours ci-dessous valent pour un cycle de 28 jours et des règles de 5 jours.",
     "breakdown": {
       "menstruation": {
         "name": "🌙 Menstruation",
@@ -94,7 +94,7 @@
     "menstrual": "Les règles : la muqueuse de l’utérus s’élimine. Œstrogènes et progestérone sont au plus bas.",
     "follicular": "Un follicule mûrit dans l’ovaire et les œstrogènes montent. C'est la partie du cycle dont la durée varie le plus.",
     "ovulatory": "Le pic de LH libère l’ovule. La fertilité couvre les 5 jours d'avant et le jour même.",
-    "luteal": "Le corps jaune produit de la progestérone, puis les hormones chutent en fin de phase. C'est là que le SPM peut apparaître.",
+    "luteal": "Le corps jaune produit de la progestérone, puis les hormones chutent en fin de phase. C'est là que le syndrome prémenstruel (SPM) peut apparaître.",
     "note": "Médicalement, la phase folliculaire commence dès le premier jour des règles et chevauche donc la phase menstruelle. HerDays les sépare, comme la plupart des livres grand public, pour coller à ce qu’elle vit."
   },
   "confidence": {
@@ -125,9 +125,9 @@
   },
   "limits": {
     "title": "Limites",
-    "not_medical": "L'app ne remplace pas un suivi médical et ne doit pas être utilisée comme méthode de contraception.",
+    "not_medical": "L'app ne remplace pas un suivi médical. Ses dates ne suffisent pas pour éviter une grossesse : avec une méthode fondée sur des jours fixes, 11 à 14 femmes sur 100 sont enceintes au bout d'un an.",
     "mood_weak": "L'humeur ne sert jamais à calculer les dates : elle indique trop mal où en est le cycle.",
-    "irregular": "Plus les cycles sont irréguliers, plus les plages s'élargissent et plus la confiance baisse.",
+    "irregular": "Plus les cycles sont irréguliers, plus la marge s'élargit et plus la confiance baisse.",
     "improves": "Les prévisions des prochaines règles s'affinent avec les cycles notés. Celles de l'ovulation restent larges : c'est la limite du calendrier."
   },
   "evidence_link": "Nos choix, études à l'appui"

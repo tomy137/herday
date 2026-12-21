@@ -8,8 +8,8 @@ the current phase, and provides calendar projections.
 Phases are landmarks counted back from the next period (calendar method):
 - The central landmark is cycle_length - 14, a convention: studies put the
   luteal phase at 12 to 14 days on average, and it varies for a same woman.
-- So ovulation itself is never given as a day, only as a range of possible days
-  (see ``_ovulation_range``), and the next period as a range too.
+- So the ovulation day, the fertile days around it (see ``_fertile_days``) and the
+  next period are estimates; the next period comes with its margin.
 
 See also: docs/CYCLE_ENGINE.md
 """
@@ -40,11 +40,6 @@ MIN_CYCLE_LENGTH = 18     # Biological minimum for cycle length
 MAX_PERIOD_DURATION = 14  # Beyond, a "period" is almost certainly a wrong date
 MAX_CYCLE_LENGTH = 45     # Above this, a "cycle" is almost certainly a missed log
 RECENT_CYCLES = 6         # Predictions average these last cycles, not the whole history
-
-# Ovulation is possible from 16 to 9 days before the last day of the cycle: 8 days,
-# the width needed to be right 9 times out of 10 (Johnson 2018).
-_OVULATION_EARLIEST = 16
-_OVULATION_LATEST = 9
 
 # Cycle lengths of a same woman typically spread by about 4 days (Li 2023). That
 # value weighs as much as 3 cycles, then her own spread takes over.
@@ -401,14 +396,10 @@ def _confidence(state: SystemState, spread: int) -> float:
     return min(confidence, _IRREGULAR_CONFIDENCE) if spread >= IRREGULAR_SPREAD else confidence
 
 
-def _ovulation_range(cycle_length: int, period_duration: int, spread: int = 0) -> tuple[int, int]:
-    """First and last day-in-cycle where ovulation is possible (J12 to J19 for 28 days).
-
-    ``spread`` widens the range while the end of the cycle is only predicted.
-    """
-    extra = max(0, spread - _TYPICAL_SPREAD + 1)
-    start = max(period_duration + 1, cycle_length - _OVULATION_EARLIEST - extra)
-    return start, max(start, cycle_length - _OVULATION_LATEST + extra)
+def _fertile_days(ovulation_day: int) -> tuple[int, int]:
+    """First and last fertile day-in-cycle: the 5 days before the estimated ovulation,
+    that day (Wilcox 2000), and the next one as a margin. J9 to J15 for 28 days."""
+    return max(1, ovulation_day - 5), max(1, ovulation_day + 1)
 
 
 def calculate_phase(
@@ -440,9 +431,12 @@ def calculate_phase(
             "period_known": False,
             "next_period_duration": DEFAULT_PERIOD_DURATION,
             "cycle_start": None,
-            "ovulation_possible": False,
-            "ovulation_from": None,
-            "ovulation_to": None,
+            "fertile": False,
+            "ovulation_day": False,
+            "fertile_from": None,
+            "fertile_to": None,
+            "ovulation_date": None,
+            "next_period_date": None,
             "next_period_from": None,
             "next_period_to": None,
             "tips": get_tips_for_phase(phase),
@@ -494,9 +488,7 @@ def calculate_phase(
     spread = _cycle_spread(cycles)
     confidence = _confidence(state, spread)
 
-    ovulation_first, ovulation_last = _ovulation_range(
-        cycle_length, period_dur, 0 if closed else spread,
-    )
+    fertile_first, fertile_last = _fertile_days(ovulation_day)
 
     # Dates of the cycle in progress. None for a finished or an overdue cycle:
     # its next period isn't a prediction any more.
@@ -526,9 +518,12 @@ def calculate_phase(
         "period_known": period_known,
         "next_period_duration": avg_period_duration,
         "cycle_start": cycle_start,
-        "ovulation_possible": ovulation_first <= day_in_cycle <= ovulation_last,
-        "ovulation_from": day(ovulation_first - 1),
-        "ovulation_to": day(ovulation_last - 1),
+        "fertile": fertile_first <= day_in_cycle <= fertile_last,
+        "ovulation_day": day_in_cycle == ovulation_day,
+        "fertile_from": day(fertile_first - 1),
+        "fertile_to": day(fertile_last - 1),
+        "ovulation_date": day(ovulation_day - 1),
+        "next_period_date": day(cycle_length),
         "next_period_from": day(cycle_length - spread),
         "next_period_to": day(cycle_length + spread),
         "tips": get_tips_for_phase(phase),
@@ -676,7 +671,7 @@ async def calculate_calendar_month(
         day_in_cycle: int | None = None
         period_duration: int | None = None
         cycle_length: int | None = None
-        ovulation_possible = False
+        fertile = ovulation = False
         period_logged = False
         if cycles:
             info = calculate_phase(current, cycles, events)
@@ -686,7 +681,7 @@ async def calculate_calendar_month(
             day_in_cycle = info["day_in_cycle"]
             period_duration = info["period_duration"]
             cycle_length = info["cycle_length"]
-            ovulation_possible = info["ovulation_possible"]
+            fertile, ovulation = info["fertile"], info["ovulation_day"]
             period_logged = is_logged_period(info)
         else:
             phase = None
@@ -701,7 +696,8 @@ async def calculate_calendar_month(
             "day_in_cycle": day_in_cycle,
             "period_duration": period_duration,
             "cycle_length": cycle_length,
-            "ovulation_possible": ovulation_possible,
+            "fertile": fertile,
+            "ovulation_day": ovulation,
             "period_logged": period_logged,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
