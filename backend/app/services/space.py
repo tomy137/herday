@@ -7,17 +7,19 @@ Rules (see the « mode couple » plan):
   After ``grace_until`` a pending observer is locked out of the cycle data.
 - A declined invitation is never exposed: the space just stays pending.
 - When two people who each had a space join, there is ONE space in the end,
-  owned by her. Journals follow their author. If both spaces hold cycle
-  history, SHE chooses which one to keep (no automatic merge).
+  owned by her. Journals follow their author. If both spaces hold period
+  dates, SHE chooses, knowing what each side holds: put them together (her date
+  wins when both logged the same period) or keep hers only (the other ones are
+  set aside, she can still add them later). Neither choice erases a history.
 """
 
 import secrets
 import uuid
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import HTTPException, status
-from sqlmodel import select
+from sqlmodel import func, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.models.cycle import Cycle
@@ -34,7 +36,7 @@ from app.models.space import (
 )
 from app.models.user import User
 from app.services.auth import is_demo_email
-from app.services.cycle_engine import recalculate_cycles
+from app.services.cycle_engine import MIN_CYCLE_LENGTH, recalculate_cycles
 
 ROLES = ("menstruating", "observer")
 
@@ -126,13 +128,87 @@ async def _delete_history(space_id: uuid.UUID, session: AsyncSession) -> None:
     await session.flush()
 
 
-async def _move_history(src: uuid.UUID, dst: uuid.UUID, session: AsyncSession) -> None:
-    """Move the period events; cycles are derived, the caller recalculates."""
-    for ev in await _rows(Event, session, Event.space_id == src):
-        ev.space_id = dst
-        session.add(ev)
-    await _delete_rows(Cycle, session, Cycle.space_id == src)
+def _to_add(hers: list[Event], other: list[Event]) -> list[Event]:
+    """What ``other`` brings to her history: anything she hasn't logged herself.
+
+    Two starts (or ends) closer than the shortest cycle are the same period.
+    """
+    def known(ev: Event) -> bool:
+        same = [h for h in hers if h.event_type == ev.event_type]
+        if ev.event_type in ("period_started", "period_ended"):
+            return any(abs((h.event_date - ev.event_date).days) < MIN_CYCLE_LENGTH for h in same)
+        if ev.event_type == "cycle_length_info":
+            return bool(same)
+        return any(h.event_date == ev.event_date for h in same)
+
+    return [ev for ev in other if not known(ev)]
+
+
+async def _merge_history(
+    hers: uuid.UUID, other: uuid.UUID, dst: uuid.UUID, session: AsyncSession
+) -> None:
+    """Gather both histories in ``dst`` (one of the two); the caller recalculates."""
+    her_events = await _rows(Event, session, Event.space_id == hers)
+    other_events = await _rows(Event, session, Event.space_id == other)
+    kept = {ev.id for ev in [*her_events, *_to_add(her_events, other_events)]}
+    for ev in [*her_events, *other_events]:
+        if ev.id in kept:
+            ev.space_id = dst
+            session.add(ev)
+        else:
+            await session.delete(ev)
+    await _delete_rows(Cycle, session, Cycle.space_id.in_([hers, other]))  # type: ignore[attr-defined]
     await session.flush()
+
+
+async def _swap_history(a: uuid.UUID, b: uuid.UUID, session: AsyncSession) -> None:
+    events_a = await _rows(Event, session, Event.space_id == a)
+    events_b = await _rows(Event, session, Event.space_id == b)
+    for ev in events_a:
+        ev.space_id = b
+        session.add(ev)
+    for ev in events_b:
+        ev.space_id = a
+        session.add(ev)
+    await session.flush()
+
+
+@dataclass
+class Histories:
+    """Both sides' period starts, shown to her before she chooses."""
+
+    yours: list[date]
+    theirs: list[date]
+    added: int  # how many of theirs she hasn't logged herself
+
+    @property
+    def needs_choice(self) -> bool:
+        return bool(self.yours) and self.added > 0
+
+
+async def _histories(hers: uuid.UUID, other: uuid.UUID, session: AsyncSession) -> Histories:
+    def starts(events: list[Event]) -> list[date]:
+        return sorted(e.event_date for e in events if e.event_type == "period_started")
+
+    her_events = await _rows(Event, session, Event.space_id == hers)
+    other_events = await _rows(Event, session, Event.space_id == other)
+    return Histories(
+        yours=starts(her_events),
+        theirs=starts(other_events),
+        added=len(starts(_to_add(her_events, other_events))),
+    )
+
+
+async def invite_histories(token: str, session: AsyncSession) -> Histories | None:
+    """Both histories, when the invited person has to choose; the link proves who asks."""
+    target = await space_by_token(token, session)
+    if target.invite_role != "menstruating":
+        return None
+    invitee = (await _rows(User, session, func.lower(User.email) == (target.invite_email or "").lower()))[:1]
+    if not invitee or invitee[0].space_id in (None, target.id):
+        return None
+    histories = await _histories(invitee[0].space_id, target.id, session)
+    return histories if histories.needs_choice else None
 
 
 async def _move_journal(user_id: uuid.UUID, dst: uuid.UUID, session: AsyncSession) -> None:
@@ -300,8 +376,9 @@ async def accept_invite(
 ) -> None:
     """Join the inviter's space.
 
-    ``keep`` (``"theirs"`` | ``"mine"``) only matters when she joins and both
-    spaces hold cycle history: she decides which history survives.
+    ``keep`` (``"both"`` | ``"mine"``) only matters when she joins and both
+    spaces hold period dates. ``"theirs"``, sent by older apps, used to erase
+    hers: it now puts both together.
     """
     target = await space_by_token(token, session)
     if user.email.lower() != (target.invite_email or "").lower():
@@ -317,15 +394,20 @@ async def accept_invite(
 
     role = target.invite_role
     if role == "menstruating":
-        if old is not None and await _has_history(old.id, session):
-            if await _has_history(target.id, session):
-                if keep not in ("theirs", "mine"):
-                    raise HTTPException(status.HTTP_409_CONFLICT, "error.history_choice_required")
-                if keep == "mine":
-                    await _delete_history(target.id, session)
-                    await _move_history(old.id, target.id, session)
+        if old is not None:
+            needs_choice = (await _histories(old.id, target.id, session)).needs_choice
+            if needs_choice and keep not in ("both", "theirs", "mine"):
+                raise HTTPException(status.HTTP_409_CONFLICT, "error.history_choice_required")
+            if needs_choice and keep == "mine":
+                await _swap_history(old.id, target.id, session)
+                old.owner_user_id = None
+                session.add(old)
+                await session.flush()
+                await recalculate_cycles(old.id, session, user.id)  # counted in her settings
+                target.import_candidate_space_id = old.id
+                old = None  # his dates, set aside
             else:
-                await _move_history(old.id, target.id, session)
+                await _merge_history(old.id, target.id, target.id, session)
         _grant(target, user)
     else:
         # She invited him: her history is authoritative. His own, if any, is
@@ -365,8 +447,7 @@ async def resolve_import(member: Member, action: str, session: AsyncSession) -> 
         raise HTTPException(status.HTTP_404_NOT_FOUND, "error.nothing_to_import")
     candidate = await session.get(Space, space.import_candidate_space_id)
     if action == "import" and candidate is not None:
-        await _delete_history(space.id, session)
-        await _move_history(candidate.id, space.id, session)
+        await _merge_history(space.id, candidate.id, space.id, session)
     elif action != "discard":
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "error.invalid_action")
     if candidate is not None:

@@ -62,14 +62,22 @@ describe('Invite page', () => {
     expect(await screen.findByText('HOME')).toBeTruthy();
   });
 
-  it('both have a history: she chooses, the choice is sent', async () => {
+  it('both have a history: she sees what each holds, then chooses', async () => {
+    vi.spyOn(api.space, 'inviteHistories').mockResolvedValue({
+      yours: { count: 3, first: '2026-05-16', last: '2026-12-03' },
+      theirs: { count: 11, first: '2026-02-23', last: '2026-12-04' },
+      added: 8,
+    });
     const one = vi
       .spyOn(api.space, 'acceptAndLogin')
       .mockRejectedValueOnce(conflict('error.history_choice_required'))
       .mockResolvedValueOnce({ access_token: 'a', token_type: 'bearer' } as never);
     renderInvite();
     await userEvent.click(await screen.findByRole('button', { name: "J'accepte" }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Garder le mien' }));
+    expect(await screen.findByText('3 dates, du 16 mai 2026 au 3 décembre 2026')).toBeTruthy();
+    expect(screen.getByText('11 dates, du 23 février 2026 au 4 décembre 2026')).toBeTruthy();
+    expect(screen.getByText(/^8 dates s'ajoutent aux tiennes/)).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Garder seulement les miennes' }));
     expect(one).toHaveBeenLastCalledWith('TOKEN', 'mine');
   });
 

@@ -13,7 +13,9 @@ from app.routers.auth import issue_session
 from app.schemas.auth import TokenResponse
 from app.schemas.space import (
     AcceptRequest,
+    HistorySummary,
     ImportDecision,
+    InviteHistories,
     InviteInfo,
     InviteRequest,
     RoleChoice,
@@ -113,6 +115,21 @@ async def invite_info(token: str, session: AsyncSession = Depends(get_session)):
         invitee_role=space.invite_role,
         inviter_since=inviter.created_at.date() if inviter else None,
     )
+
+
+@router.get("/api/invite/{token}/histories", response_model=InviteHistories | None)
+async def invite_histories(token: str, session: AsyncSession = Depends(get_session)):
+    """Period dates on each side; null when there is nothing to choose.
+
+    Same proof as accepting: the link only reached the invited mailbox.
+    """
+    found = await svc.invite_histories(token, session)
+    if found is None:
+        return None
+    yours, theirs = (
+        HistorySummary(count=len(d), first=d[0], last=d[-1]) for d in (found.yours, found.theirs)
+    )
+    return InviteHistories(yours=yours, theirs=theirs, added=found.added)
 
 
 async def _accept(

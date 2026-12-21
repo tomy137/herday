@@ -162,13 +162,16 @@ export const api = {
     invite: (email: string) =>
       request<SpaceStatus>('/space/invite', { method: 'POST', body: JSON.stringify({ email }) }),
     inviteInfo: (token: string) => request<InviteInfo>(`/invite/${encodeURIComponent(token)}`),
-    accept: (token: string, keep?: 'theirs' | 'mine') =>
+    /** What each side logged; null when there is nothing to choose. */
+    inviteHistories: (token: string) =>
+      request<InviteHistories | null>(`/invite/${encodeURIComponent(token)}/histories`),
+    accept: (token: string, keep?: HistoryChoice) =>
       request(`/invite/${encodeURIComponent(token)}/accept`, {
         method: 'POST',
         body: JSON.stringify(keep ? { keep } : {}),
       }),
     /** One-click: the link alone accepts and signs the invitee in (no code). */
-    acceptAndLogin: async (token: string, keep?: 'theirs' | 'mine') => {
+    acceptAndLogin: async (token: string, keep?: HistoryChoice) => {
       const res = await request<TokenResponse>(`/invite/${encodeURIComponent(token)}/accept-and-login`, {
         method: 'POST',
         body: JSON.stringify(keep ? { keep } : {}),
@@ -336,6 +339,22 @@ export interface User {
   /** Observer without consent past the grace period: cycle data is off-limits. */
   locked: boolean;
   grace_until: string | null;
+}
+
+/** Both histories together, or only the invited person's (the other is set aside). */
+export type HistoryChoice = 'both' | 'mine';
+
+export interface HistorySummary {
+  count: number;
+  first: string;
+  last: string;
+}
+
+export interface InviteHistories {
+  yours: HistorySummary;
+  theirs: HistorySummary;
+  /** Dates only the partner logged. */
+  added: number;
 }
 
 export type SpaceRole = 'menstruating' | 'observer';

@@ -141,16 +141,19 @@ async def _two_spaces_with_history(world, session):
     return tom, marie, await _invite_token(session, tom)
 
 
-async def test_merge_requires_her_choice(world, session):
+async def test_merge_requires_her_informed_choice(world, session):
     _tom, marie, token = await _two_spaces_with_history(world, session)
     marie_old = marie.space_id
     c = world.as_(marie)
     r = await c.post(f"/api/invite/{token}/accept")
     assert r.status_code == 409 and r.json()["detail"] == "error.history_choice_required"
+    seen = (await c.get(f"/api/invite/{token}/histories")).json()
+    assert seen["yours"]["count"] == 1 and seen["theirs"]["count"] == 2
 
-    assert (await c.post(f"/api/invite/{token}/accept", json={"keep": "theirs"})).status_code == 204
+    assert (await c.post(f"/api/invite/{token}/accept", json={"keep": "both"})).status_code == 204
     dates = [e["event_date"] for e in (await c.get("/api/events")).json()["items"]]
-    assert len(dates) == 2  # Tom's history kept, hers dropped
+    assert (date.today() - timedelta(days=3)).isoformat() in dates  # hers is always there
+    assert len(dates) == seen["yours"]["count"] + seen["added"]
     assert await session.get(Space, marie_old) is None
     me = (await c.get("/api/users/me")).json()
     assert me["role"] == "menstruating" and me["is_owner"]
@@ -162,6 +165,60 @@ async def test_merge_keep_mine(world, session):
     assert (await c.post(f"/api/invite/{token}/accept", json={"keep": "mine"})).status_code == 204
     items = (await world.as_(tom).get("/api/events")).json()["items"]
     assert [e["event_date"] for e in items] == [(date.today() - timedelta(days=3)).isoformat()]
+    # His dates are set aside, not erased: she can still add them.
+    c = world.as_(marie)
+    assert (await c.get("/api/space")).json()["import_candidate_cycles"] == 2
+    assert (await c.post("/api/space/import", json={"action": "import"})).status_code == 200
+    assert len((await c.get("/api/events")).json()["items"]) > 1
+
+
+async def _days(c):
+    return sorted(
+        (date.today() - date.fromisoformat(e["event_date"])).days
+        for e in (await c.get("/api/events")).json()["items"]
+    )
+
+
+async def _join(world, session, hers, his, keep=None):
+    tom = await world.new_user("tom@example.com")
+    marie = await world.new_user("marie@example.com")
+    c = world.as_(marie)
+    for d in hers:
+        await _period(c, d)
+    c = world.as_(tom)
+    await c.post("/api/space/role", json={"role": "observer"})
+    for d in his:
+        await _period(c, d)
+    await c.post("/api/space/invite", json={"email": "marie@example.com"})
+    token = await _invite_token(session, tom)
+    c = world.as_(marie)
+    seen = (await c.get(f"/api/invite/{token}/histories")).json()
+    r = await c.post(f"/api/invite/{token}/accept", json={"keep": keep} if keep else {})
+    return c, r, seen
+
+
+async def test_merge_keeps_every_period_and_her_date_wins(world, session):
+    c, r, seen = await _join(world, session, [219, 45, 18], [301, 274, 218, 192, 158, 131, 105, 76, 45, 17], "both")
+    assert r.status_code == 204
+    assert seen["added"] == 7
+    assert await _days(c) == [18, 45, 76, 105, 131, 158, 192, 219, 274, 301]
+
+
+async def test_older_apps_no_longer_erase_her_dates(world, session):
+    c, r, _ = await _join(world, session, [60], [30], "theirs")
+    assert r.status_code == 204 and await _days(c) == [30, 60]
+
+
+async def test_nothing_to_choose_when_he_adds_nothing(world, session):
+    c, r, seen = await _join(world, session, [60, 30], [31])
+    assert seen is None and r.status_code == 204
+    assert await _days(c) == [30, 60]
+
+
+async def test_nothing_to_choose_when_she_logged_nothing(world, session):
+    c, r, seen = await _join(world, session, [], [60, 30])
+    assert seen is None and r.status_code == 204
+    assert await _days(c) == [30, 60]
 
 
 async def test_she_invites_him_with_history_then_imports(world, session):
@@ -188,7 +245,7 @@ async def test_she_invites_him_with_history_then_imports(world, session):
 
     r = await world.as_(marie).post("/api/space/import", json={"action": "import"})
     assert r.status_code == 200 and r.json()["import_candidate_cycles"] is None
-    assert len((await world.client.get("/api/events")).json()["items"]) == 2
+    assert len((await world.client.get("/api/events")).json()["items"]) == 3  # added to hers
 
 
 async def test_already_in_couple_refused(world, session):

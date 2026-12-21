@@ -53,8 +53,23 @@ class InviteInfo(BaseModel):
     inviter_since: date | None = None
 
 
+class HistorySummary(BaseModel):
+    count: int
+    first: date
+    last: date
+
+
+class InviteHistories(BaseModel):
+    """What each side logged, so she chooses knowingly."""
+
+    yours: HistorySummary
+    theirs: HistorySummary
+    # Dates she hasn't logged herself, added if both are put together.
+    added: int
+
+
 class AcceptRequest(BaseModel):
-    keep: str | None = None  # theirs | mine — only when both sides have history
+    keep: str | None = None  # both | mine — only when both sides have history
 
 
 class ImportDecision(BaseModel):
