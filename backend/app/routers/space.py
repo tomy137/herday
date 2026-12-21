@@ -47,7 +47,10 @@ async def _status(member: Member, session: AsyncSession) -> SpaceStatus:
         locked=member.locked,
         grace_until=space.grace_until if space.consent_status != "granted" else None,
         members=[
-            SpaceMember(id=u.id, email=u.email, role=u.role, is_me=u.id == member.user.id)
+            SpaceMember(
+                id=u.id, email=u.email, role=u.role, is_me=u.id == member.user.id,
+                since=u.created_at.date(),
+            )
             for u in members
         ],
         invite=invite,

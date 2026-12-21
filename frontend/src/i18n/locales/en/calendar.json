@@ -68,5 +68,25 @@
   "noted": "note",
   "note_day": "Add my notes for this day",
   "edit_note_day": "See or edit my notes",
-  "my_notes": "My notes"
+  "my_notes": "My notes",
+  "history": {
+    "title": "Cycle history",
+    "hint": "A cycle runs from the first day of a period to the day before the next one. Tap a cycle to log or correct the end of the period.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "avg_cycle": "Average cycle",
+    "avg_cycle_none": "Needs two logged period starts",
+    "avg_period": "Average period",
+    "avg_period_none": "No end of period logged",
+    "based_on_one": "Based on {{count}} cycle",
+    "based_on_other": "Based on {{count}} cycles",
+    "range": "Between {{min}} and {{max}} days",
+    "since": "In progress, since {{date}}",
+    "current_day": "Day {{day}}",
+    "about": "≈ {{days}}",
+    "period": "Period: {{days}}",
+    "presumed": "estimated",
+    "not_logged": "Start not logged, estimated cycle",
+    "empty": "The first full cycle will show up here once the next period is logged."
+  }
 }

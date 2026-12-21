@@ -7,6 +7,7 @@ import { api } from './api/client';
 import AppShell from './components/layout/AppShell';
 import Home from './pages/Home';
 import Calendar from './pages/Calendar';
+import Cycles from './pages/Cycles';
 import Echoes from './pages/Echoes';
 import Journal from './pages/Journal';
 import Settings from './pages/Settings';
@@ -108,6 +109,7 @@ function AppRoutes() {
         <Route element={<ProtectedRoute><OnboardingGate><AppShell /></OnboardingGate></ProtectedRoute>}>
           <Route path="/" element={<Home />} />
           <Route path="/calendar" element={<Calendar />} />
+          <Route path="/cycles" element={<Cycles />} />
           <Route path="/echoes" element={<Echoes />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/info" element={<Info />} />

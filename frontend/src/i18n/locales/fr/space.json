@@ -175,26 +175,53 @@
   "wellbeing": {
     "eyebrow": "Rien que pour toi",
     "title": "Et toi, ça va ?",
-    "body": "Ces dernières semaines, dans ta relation, tu te sens plutôt…",
-    "vert": "Bien : respectée, écoutée, libre",
-    "orange": "Parfois mal à l'aise : reproches, jalousie, pression",
-    "rouge": "J'ai peur, ou je me sens rabaissée, contrôlée ou menacée",
+    "body": "Une question, rien que pour toi. Tu réponds par oui ou par non.",
     "later": "Plus tard",
     "private": "Ta réponse reste à toi seule : ton ou ta partenaire n'en sait rien.",
-    "thanks": "Merci. Tu retrouves ce suivi dans tes réglages, rubrique « Mon suivi »."
+    "thanks": "Merci. Tu retrouves ce suivi dans tes réglages, rubrique « Mon suivi ».",
+    "open": "Voir la question",
+    "yes": "Oui",
+    "no": "Non",
+    "talk": "Merci de l'avoir dit. Si ça te pèse, tu peux en parler : des personnes formées écoutent, gratuitement et anonymement.",
+    "talk_cta": "Voir à qui en parler",
+    "items": {
+      "1": "Ton ou ta partenaire respecte tes décisions et tes goûts ?",
+      "2": "Ton ou ta partenaire accepte tes ami·es et ta famille ?",
+      "3": "Ton ou ta partenaire a confiance en toi ?",
+      "4": "Ton ou ta partenaire est content·e quand tu te sens épanouie ?",
+      "5": "Ton ou ta partenaire s'assure de ton accord pour ce que vous faites ensemble ?",
+      "6": "Ton ou ta partenaire t'ignore pendant des jours en cas de colère ?",
+      "7": "Ton ou ta partenaire te fait du chantage si tu refuses de faire quelque chose ?",
+      "8": "Ton ou ta partenaire rabaisse tes opinions et tes projets ?",
+      "9": "Ton ou ta partenaire se moque de toi en public ?",
+      "10": "Ton ou ta partenaire te manipule ?",
+      "11": "Ton ou ta partenaire est jaloux ou jalouse en permanence ?",
+      "12": "Ton ou ta partenaire contrôle tes sorties, tes habits, ton maquillage ?",
+      "13": "Ton ou ta partenaire fouille tes textos, tes mails, tes applis ?",
+      "14": "Ton ou ta partenaire insiste pour que tu envoies des photos intimes ?",
+      "15": "Ton ou ta partenaire t'isole de ta famille et de tes ami·es ?",
+      "16": "Ton ou ta partenaire te traite de folle quand tu lui fais des reproches ?",
+      "17": "Ton ou ta partenaire « pète les plombs » lorsque quelque chose lui déplaît ?",
+      "18": "Ton ou ta partenaire te pousse, te tire, te gifle, te secoue, te frappe ?",
+      "19": "Ton ou ta partenaire menace de se suicider à cause de toi ?",
+      "20": "Ton ou ta partenaire te touche les parties intimes sans ton consentement ?",
+      "21": "Ton ou ta partenaire menace de diffuser des photos intimes de toi ?",
+      "22": "Ton ou ta partenaire t'oblige à regarder des films pornos ?",
+      "23": "Ton ou ta partenaire t'oblige à avoir des relations sexuelles ?"
+    }
   },
   "help": {
     "eyebrow": "Ressources",
     "title": "Tu n'es pas seule.",
     "body": "Ce que tu vis n'est pas normal et ce n'est pas de ta faute. Des personnes formées peuvent t'écouter, gratuitement et anonymement, sans rien décider à ta place.",
     "quick_exit": "Sortie rapide",
-    "source": "Question inspirée du violentomètre, créé par le Centre Hubertine Auclert, l'Observatoire des violences envers les femmes de Seine-Saint-Denis et l'Observatoire parisien des violences faites aux femmes.",
+    "source": "Questions adaptées du violentomètre de la Ville de Paris, du Département de la Seine-Saint-Denis et d'En avant toute(s), un outil né du travail de l'Observatoire des violences envers les femmes de Seine-Saint-Denis, de l'Observatoire parisien et du Centre Hubertine Auclert.",
     "violentometre": "Découvrir le violentomètre",
     "privacy": "HerDays ne contacte personne à ta place et n'avertit jamais ton ou ta partenaire."
   },
   "followup": {
     "group": "Mon suivi",
-    "hint": "De temps en temps, une question sur ta relation. Visible de toi seule ; tes réponses sont chiffrées sur le serveur de HerDays.",
+    "hint": "Une question par semaine sur ta relation, à laquelle tu réponds par oui ou par non. Visible de toi seule ; tes réponses sont chiffrées sur le serveur de HerDays.",
     "toggle": "Me poser la question de temps en temps",
     "on": "Activé",
     "off": "Désactivé",
@@ -218,5 +245,14 @@
     "get_body": "Elle existe sur iPhone et Android, avec un widget pour l'écran d'accueil.",
     "get_cta": "Installer l'app",
     "web": "Continuer dans le navigateur"
-  }
+  },
+  "elapsed": {
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "weeks_one": "{{count}} semaine",
+    "weeks_other": "{{count}} semaines",
+    "months_one": "{{count}} mois",
+    "months_other": "{{count}} mois"
+  },
+  "joined_since": "{{inviter}} utilise HerDays depuis le {{date}}."
 }

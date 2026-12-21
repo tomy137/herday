@@ -68,5 +68,25 @@
   "noted": "Notiz",
   "note_day": "Meine Notizen für diesen Tag hinzufügen",
   "edit_note_day": "Meine Notizen ansehen oder bearbeiten",
-  "my_notes": "Meine Notizen"
+  "my_notes": "Meine Notizen",
+  "history": {
+    "title": "Zyklusverlauf",
+    "hint": "Ein Zyklus reicht vom ersten Tag der Periode bis zum Tag vor der nächsten. Tippe auf einen Zyklus, um das Ende der Periode einzutragen oder zu korrigieren.",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "avg_cycle": "Zyklus im Schnitt",
+    "avg_cycle_none": "Dafür braucht es zwei eingetragene Periodenanfänge",
+    "avg_period": "Periode im Schnitt",
+    "avg_period_none": "Noch kein Periodenende eingetragen",
+    "based_on_one": "Aus {{count}} Zyklus",
+    "based_on_other": "Aus {{count}} Zyklen",
+    "range": "Zwischen {{min}} und {{max}} Tagen",
+    "since": "Läuft seit dem {{date}}",
+    "current_day": "Tag {{day}}",
+    "about": "≈ {{days}}",
+    "period": "Periode: {{days}}",
+    "presumed": "geschätzt",
+    "not_logged": "Beginn nicht eingetragen, geschätzter Zyklus",
+    "empty": "Der erste vollständige Zyklus erscheint hier, sobald die nächste Periode eingetragen ist."
+  }
 }

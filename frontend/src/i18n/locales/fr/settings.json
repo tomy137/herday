@@ -34,7 +34,11 @@
     "last_period_edit_body": "Le cycle en cours et les prévisions seront recalculés à partir de cette date.",
     "last_period_saved": "Date corrigée, prévisions recalculées",
     "last_period_too_close": "Cette date est trop proche d'un autre début de règles (moins de 18 jours). Vérifie la date.",
-    "last_period_future": "La date ne peut pas être dans le futur."
+    "last_period_future": "La date ne peut pas être dans le futur.",
+    "period_end": "Fin des dernières règles",
+    "period_end_presumed": "Estimée. Touche pour la noter",
+    "history": "Historique des cycles",
+    "history_hint": "Durée des cycles et des règles"
   },
   "journal_section": {
     "history": "Ouvrir le carnet",

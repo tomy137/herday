@@ -33,7 +33,10 @@ _ADDED_COLUMNS: dict[str, list[tuple[str, str]]] = {
         ("role", "VARCHAR"),
     ],
     "event": [("space_id", "CHAR(32)")],
-    "cycle": [("space_id", "CHAR(32)")],
+    "cycle": [
+        ("space_id", "CHAR(32)"),
+        ("period_known", "BOOLEAN NOT NULL DEFAULT 0"),
+    ],
     "journal_entry": [
         ("space_id", "CHAR(32)"),
         ("private_note", "VARCHAR"),

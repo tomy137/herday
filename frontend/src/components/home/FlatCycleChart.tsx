@@ -1,14 +1,12 @@
 import type { Phase } from '../../lib/cycle-engine';
 import { PHASE_ZONE, ZONE_HEX, ZONE_INK_HEX, ZONE_ORDER } from '../../constants/phases';
-import { zoneBounds } from '../../lib/zones';
+import { curvePeriod, zoneBounds } from '../../lib/zones';
 
 /**
  * Flat cycle chart of the Home card: zone bands (current one stronger), estradiol (solid)
  * and progesterone (dashed), cursor on today. Same drawing as the medium widget
  * (FlatCycleChart in HerDayWidget.swift), in the theme's curve colours.
  */
-
-const PERIOD_DURATION_GUESS = 5;
 
 type Pt = [number, number];
 
@@ -50,13 +48,14 @@ interface Props {
   dayInCycle: number;
   cycleLength: number;
   phase: Phase;
+  periodDuration?: number;
   height?: number;
 }
 
-export default function FlatCycleChart({ dayInCycle, cycleLength, phase, height = 56 }: Props) {
+export default function FlatCycleChart({ dayInCycle, cycleLength, phase, periodDuration = 5, height = 56 }: Props) {
   const L = Math.max(cycleLength, 18);
   const current = PHASE_ZONE[phase];
-  const bounds = zoneBounds(L, PERIOD_DURATION_GUESS);
+  const bounds = zoneBounds(L, periodDuration);
   const bands: { key: string; from: number; to: number; zone: typeof current }[] = [];
   for (const z of ZONE_ORDER) {
     const b = bounds[z];
@@ -90,7 +89,7 @@ export default function FlatCycleChart({ dayInCycle, cycleLength, phase, height 
         />
       ))}
       <path
-        d={curve(estradiol(L, PERIOD_DURATION_GUESS), L)}
+        d={curve(estradiol(L, curvePeriod(L, periodDuration)), L)}
         fill="none"
         strokeWidth={1.6}
         strokeLinejoin="round"

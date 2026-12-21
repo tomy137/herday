@@ -132,6 +132,9 @@ export const api = {
   },
   cycles: {
     list: () => request<Cycle[]>('/cycles'),
+    /** Last day (included) of the period begun on `start`; null = presumed again. */
+    setPeriodEnd: (start: string, end: string | null) =>
+      request<Cycle[]>(`/cycles/${start}/period-end`, { method: 'PUT', body: JSON.stringify({ end_date: end }) }),
   },
   phases: {
     today: () => request<PhaseInfo>('/phases/today'),
@@ -182,10 +185,11 @@ export const api = {
     export: () => request<Record<string, unknown>>('/space/export'),
   },
   wellbeing: {
-    due: () => request<{ due: boolean }>('/wellbeing/due'),
-    answer: (level: WellbeingLevel | null) =>
-      request('/wellbeing', { method: 'POST', body: JSON.stringify({ level }) }),
-    history: () => request<{ date: string; level: WellbeingLevel | null; note: string | null }[]>('/wellbeing/history'),
+    due: () => request<{ due: boolean; item: number | null }>('/wellbeing/due'),
+    /** `yes: null` = « plus tard »: the same question comes back in a few days. */
+    answer: (item: number, yes: boolean | null) =>
+      request('/wellbeing', { method: 'POST', body: JSON.stringify({ item, yes }) }),
+    history: () => request<WellbeingAnswer[]>('/wellbeing/history'),
     erase: () => request('/wellbeing/history', { method: 'DELETE' }),
     prefs: () => request<{ enabled: boolean }>('/wellbeing/prefs'),
     setPrefs: (enabled: boolean) =>
@@ -261,7 +265,11 @@ export interface Cycle {
   start_date: string;
   end_date: string | null;
   period_duration: number | null;
+  /** False: presumed duration, nobody entered the last day. */
+  period_known: boolean;
   cycle_length: number | null;
+  /** False: cycle in progress, or filled in over a missed log. */
+  length_known: boolean;
   source: string;
   confidence: number;
   created_at: string;
@@ -275,6 +283,12 @@ export interface PhaseInfo {
   system_state: string;
   next_period_in: number | null;
   phase_ends_in: number | null;
+  /** This cycle's period (presumed unless period_known), then the next one's. */
+  period_duration: number;
+  period_known: boolean;
+  next_period_duration: number;
+  /** Start of the cycle in progress; null once overdue. */
+  cycle_start: string | null;
   tips: string[];
   parent_phase: string | null;
 }
@@ -285,6 +299,7 @@ export interface CalendarDay {
   confidence: number;
   events: string[];
   day_in_cycle: number | null;
+  period_duration: number | null;
   parent_phase: string | null;
   has_journal: boolean;
   /** The partner shared a note that day. */
@@ -325,13 +340,22 @@ export interface User {
 
 export type SpaceRole = 'menstruating' | 'observer';
 
-export type WellbeingLevel = 'vert' | 'orange' | 'rouge';
+export interface WellbeingAnswer {
+  date: string;
+  item: number | null;
+  yes: boolean | null;
+  /** Answers given before the one-by-one questions. */
+  level: 'vert' | 'orange' | 'rouge' | null;
+  note: string | null;
+}
 
 export interface SpaceMember {
   id: string;
   email: string;
   role: SpaceRole | null;
   is_me: boolean;
+  /** Since when this person uses the app (YYYY-MM-DD). */
+  since: string;
 }
 
 export interface SpaceStatus {

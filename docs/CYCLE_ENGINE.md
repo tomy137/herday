@@ -66,13 +66,27 @@ L'utilisateur ne remplit pas de formulaire. Il signale des **evenements** au fil
 | Evenement | Poids | Effet sur le moteur |
 |---|---|---|
 | `period_started` | **Fort** | Cree un nouveau cycle confirme. Ferme le cycle precedent. C'est l'ancre principale. |
-| `period_ended` | **Fort** | Calcule la duree des regles (date fin - date debut + 1). |
+| `period_ended` | **Fort** | Calcule la duree des regles (date fin - date debut + 1). Ne deplace ni l'ovulation ni les prochaines regles (voir ci-dessous). |
 | `period_predicted` | **Fort** | Cree un cycle "infere" avec une confiance reduite de moitie. Utile quand la compagne donne une date approximative. |
 | `period_late` | **Moyen** | Indique que le cycle est plus long que prevu. Ajuste la confiance. |
 | `mood_irritable` | **Faible** | Signal de SPM possible (phase luteale tardive). Ne modifie pas les cycles directement. |
 | `mood_tired` | **Faible** | Signal de menstruation ou de phase luteale. |
 | `mood_energetic` | **Faible** | Signal de phase folliculaire ou d'ovulation. |
 | `mood_emotional` | **Faible** | Signal de phase luteale. |
+
+### Fin des regles : supposee, sauf si elle est saisie
+
+- **Rien n'est saisi** : la duree est supposee egale a la moyenne des durees deja saisies, ou a 5 jours s'il n'y en a aucune. Les durees supposees n'entrent jamais dans cette moyenne.
+- **Le dernier jour est saisi** (par l'un ou l'autre) : ce cycle-la utilise sa vraie duree, de 1 a 14 jours. Seule la frontiere menstruation / post-menstruation bouge.
+- **Rien d'autre ne change** : ni la date des prochaines regles, ni l'ovulation, ni la duree du cycle.
+
+Pourquoi ne pas s'en servir pour predire la suite :
+
+- L'ovulation et les regles suivantes dependent surtout de la phase folliculaire, qui explique l'essentiel des ecarts de duree d'un cycle a l'autre. Correlation avec la duree du cycle : 0,83 pour la phase folliculaire, 0,26 pour la phase luteale (Fehring 2006, doi:10.1111/j.1552-6909.2006.00051.x).
+- Le lien entre duree des regles et duree du cycle existe, mais il est minuscule. Sur 612 613 cycles, les regles durent 0,5 jour de moins dans les cycles de moins de 21 jours et 0,2 jour de plus dans ceux de plus de 35 jours, pour une moyenne de 4,0 +/- 1,5 jours (Bull 2019, doi:10.1038/s41746-019-0152-7).
+- Chez une meme femme, la duree des regles est assez stable : l'ecart entre les plus courtes et les plus longues depasse 3 jours chez 11,6 % des femmes seulement, alors que la duree du cycle varie de plus de 7 jours chez 43 % (581 femmes, 3 324 cycles, doi:10.1111/ppe.12644). La moyenne des durees saisies est donc une bonne estimation pour la suite.
+
+Aucune etude trouvee ne montre que la duree des regles d'un cycle permet de predire la date des suivantes.
 
 ### Exemple concret
 

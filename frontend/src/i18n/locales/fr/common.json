@@ -65,5 +65,22 @@
     "day": "J{{day}} sur {{length}}",
     "understand": "Comprendre ce moment",
     "contraception": "Sous contraception hormonale, l’ovulation est souvent bloquée : ces phases sont des repères, pas une prévision."
+  },
+  "period_end": {
+    "enter": "Noter la fin des règles",
+    "known": "Fin des règles : {{date}}",
+    "prompt_title": "Les règles sont terminées ?",
+    "prompt_body_one": "Dernier jour de saignement compris. Sans réponse, HerDays suppose qu'elles durent 1 jour.",
+    "prompt_body_other": "Dernier jour de saignement compris. Sans réponse, HerDays suppose qu'elles durent {{count}} jours.",
+    "title": "Dernier jour des règles",
+    "body": "Règles commencées le {{date}}. Choisis le dernier jour de saignement.",
+    "effect": "Cette date ajuste la durée des règles et les phases qui les suivent. Elle ne déplace ni l'ovulation ni les prochaines règles.",
+    "clear": "Je ne sais plus : revenir à l'estimation",
+    "saved": "Fin des règles enregistrée",
+    "cleared": "Retour à la durée estimée",
+    "before_start": "Le dernier jour ne peut pas être avant le début des règles.",
+    "too_late_one": "Cette date est trop loin du début des règles ({{count}} jour au maximum), ou tombe dans le cycle suivant.",
+    "too_late_other": "Cette date est trop loin du début des règles ({{count}} jours au maximum), ou tombe dans le cycle suivant.",
+    "future": "La date ne peut pas être dans le futur."
   }
 }

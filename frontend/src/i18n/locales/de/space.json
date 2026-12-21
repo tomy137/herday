@@ -175,26 +175,53 @@
   "wellbeing": {
     "eyebrow": "Nur für dich",
     "title": "Und dir, geht es dir gut?",
-    "body": "In den letzten Wochen fühlst du dich in deiner Beziehung eher…",
-    "vert": "Gut: respektiert, gehört, frei",
-    "orange": "Manchmal unwohl: Vorwürfe, Eifersucht, Druck",
-    "rouge": "Ich habe Angst oder fühle mich herabgesetzt, kontrolliert oder bedroht",
+    "body": "Eine Frage, nur für dich. Du antwortest mit Ja oder Nein.",
     "later": "Später",
     "private": "Deine Antwort bleibt nur bei dir: Dein Partner oder deine Partnerin erfährt nichts davon.",
-    "thanks": "Danke. Du findest das in deinen Einstellungen unter „Meine Begleitung“."
+    "thanks": "Danke. Du findest das in deinen Einstellungen unter „Meine Begleitung“.",
+    "open": "Frage ansehen",
+    "yes": "Ja",
+    "no": "Nein",
+    "talk": "Danke, dass du es gesagt hast. Wenn es dich belastet, kannst du darüber reden: Geschulte Menschen hören zu, kostenlos und anonym.",
+    "talk_cta": "Ansprechpersonen ansehen",
+    "items": {
+      "1": "Dein Partner oder deine Partnerin respektiert deine Entscheidungen und deinen Geschmack?",
+      "2": "Dein Partner oder deine Partnerin akzeptiert deine Freunde und deine Familie?",
+      "3": "Dein Partner oder deine Partnerin vertraut dir?",
+      "4": "Dein Partner oder deine Partnerin freut sich, wenn es dir richtig gut geht?",
+      "5": "Dein Partner oder deine Partnerin vergewissert sich, dass du mit dem einverstanden bist, was ihr zusammen macht?",
+      "6": "Dein Partner oder deine Partnerin ignoriert dich bei Wut tagelang?",
+      "7": "Dein Partner oder deine Partnerin erpresst dich, wenn du etwas nicht tun willst?",
+      "8": "Dein Partner oder deine Partnerin macht deine Meinungen und Pläne schlecht?",
+      "9": "Dein Partner oder deine Partnerin macht sich vor anderen über dich lustig?",
+      "10": "Dein Partner oder deine Partnerin manipuliert dich?",
+      "11": "Dein Partner oder deine Partnerin ist ständig eifersüchtig?",
+      "12": "Dein Partner oder deine Partnerin kontrolliert dein Ausgehen, deine Kleidung, dein Make-up?",
+      "13": "Dein Partner oder deine Partnerin durchsucht deine Nachrichten, E-Mails, Apps?",
+      "14": "Dein Partner oder deine Partnerin drängt dich, intime Fotos zu schicken?",
+      "15": "Dein Partner oder deine Partnerin isoliert dich von deiner Familie und deinen Freunden?",
+      "16": "Dein Partner oder deine Partnerin nennt dich verrückt, wenn du etwas kritisierst?",
+      "17": "Dein Partner oder deine Partnerin rastet aus, wenn etwas nicht passt?",
+      "18": "Dein Partner oder deine Partnerin schubst dich, zerrt an dir, ohrfeigt, schüttelt oder schlägt dich?",
+      "19": "Dein Partner oder deine Partnerin droht deinetwegen mit Selbstmord?",
+      "20": "Dein Partner oder deine Partnerin berührt deinen Intimbereich ohne deine Zustimmung?",
+      "21": "Dein Partner oder deine Partnerin droht, intime Fotos von dir zu verbreiten?",
+      "22": "Dein Partner oder deine Partnerin zwingt dich, Pornos anzusehen?",
+      "23": "Dein Partner oder deine Partnerin zwingt dich zu Sex?"
+    }
   },
   "help": {
     "eyebrow": "Hilfe",
     "title": "Du bist nicht allein.",
     "body": "Was du erlebst, ist nicht normal und nicht deine Schuld. Geschulte Menschen hören dir zu, kostenlos und anonym, ohne etwas für dich zu entscheiden.",
     "quick_exit": "Schnell verlassen",
-    "source": "Frage angelehnt an das „Violentomètre“ (Gewaltbarometer) des Centre Hubertine Auclert und französischer Beobachtungsstellen für Gewalt gegen Frauen.",
+    "source": "Fragen angepasst und übersetzt aus dem „Violentomètre“ (Gewaltbarometer) der Stadt Paris, des Départements Seine-Saint-Denis und von En avant toute(s), hervorgegangen aus der Arbeit der französischen Beobachtungsstellen für Gewalt gegen Frauen und des Centre Hubertine Auclert.",
     "violentometre": "Mehr zum Violentomètre (Französisch)",
     "privacy": "HerDays kontaktiert niemanden für dich und warnt nie deinen Partner oder deine Partnerin."
   },
   "followup": {
     "group": "Meine Begleitung",
-    "hint": "Ab und zu eine Frage zu deiner Beziehung. Nur für dich sichtbar; deine Antworten werden auf dem HerDays-Server verschlüsselt.",
+    "hint": "Eine Frage pro Woche zu deiner Beziehung, die du mit Ja oder Nein beantwortest. Nur für dich sichtbar; deine Antworten werden auf dem HerDays-Server verschlüsselt.",
     "toggle": "Frag mich ab und zu",
     "on": "An",
     "off": "Aus",
@@ -218,5 +245,14 @@
     "get_body": "Es gibt sie für iPhone und Android, mit einem Widget für den Startbildschirm.",
     "get_cta": "App installieren",
     "web": "Im Browser weitermachen"
-  }
+  },
+  "elapsed": {
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "weeks_one": "{{count}} Woche",
+    "weeks_other": "{{count}} Wochen",
+    "months_one": "{{count}} Monat",
+    "months_other": "{{count}} Monate"
+  },
+  "joined_since": "{{inviter}} nutzt HerDays seit dem {{date}}."
 }

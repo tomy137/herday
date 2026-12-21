@@ -65,5 +65,22 @@
     "day": "Day {{day}} of {{length}}",
     "understand": "Understand this moment",
     "contraception": "On hormonal contraception, ovulation is often blocked: these phases are landmarks, not a forecast."
+  },
+  "period_end": {
+    "enter": "Log the end of the period",
+    "known": "Period ended: {{date}}",
+    "prompt_title": "Is the period over?",
+    "prompt_body_one": "Counting the last day of bleeding. Without an answer, HerDays assumes it lasts 1 day.",
+    "prompt_body_other": "Counting the last day of bleeding. Without an answer, HerDays assumes it lasts {{count}} days.",
+    "title": "Last day of the period",
+    "body": "Period started on {{date}}. Pick the last day of bleeding.",
+    "effect": "This date adjusts the length of the period and the phases right after it. It moves neither ovulation nor the next period.",
+    "clear": "Not sure anymore: back to the estimate",
+    "saved": "End of period logged",
+    "cleared": "Back to the estimated length",
+    "before_start": "The last day can't be before the period started.",
+    "too_late_one": "This date is too far from the start of the period ({{count}} day at most), or falls in the next cycle.",
+    "too_late_other": "This date is too far from the start of the period ({{count}} days at most), or falls in the next cycle.",
+    "future": "The date can't be in the future."
   }
 }

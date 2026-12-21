@@ -16,8 +16,6 @@ import androidx.core.graphics.PathParser;
  */
 final class WidgetRenderer {
 
-    private static final int PERIOD_DURATION_GUESS = 5;
-
     private WidgetRenderer() {}
 
     /** Angle in degrees, 0 = top, clockwise. Rotated so the ovulation day sits at the top. */
@@ -53,7 +51,7 @@ final class WidgetRenderer {
         RectF outer = new RectF(cx - r * 0.84f, cy - r * 0.84f, cx + r * 0.84f, cy + r * 0.84f);
         RectF inner = new RectF(cx - r * 0.613f, cy - r * 0.613f, cx + r * 0.613f, cy + r * 0.613f);
         for (PhaseSnapshot.Zone z : PhaseSnapshot.Zone.values()) {
-            int[] b = z.bounds(L, PERIOD_DURATION_GUESS);
+            int[] b = z.bounds(L, s.periodDuration);
             if (b == null) continue;
             double start = dialAngle(b[0] - 1, L) + 1.2;
             double end = dialAngle(b[1], L) - 1.2;
@@ -175,7 +173,7 @@ final class WidgetRenderer {
 
         Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         for (PhaseSnapshot.Zone z : PhaseSnapshot.Zone.values()) {
-            int[] b = z.bounds(L, PERIOD_DURATION_GUESS);
+            int[] b = z.bounds(L, s.periodDuration);
             if (b == null) continue;
             fill.setColor(withAlpha(z.color, z == cur ? 0.3 : 0.1));
             if (b[1] > L) {
@@ -191,7 +189,7 @@ final class WidgetRenderer {
         line.setStrokeWidth(1.6f * density);
         line.setStrokeJoin(Paint.Join.ROUND);
         line.setColor(0xFF2D2A26);
-        c.drawPath(curve(estradiol(L, PERIOD_DURATION_GUESS), L, w, h), line);
+        c.drawPath(curve(estradiol(L, Math.max(1, Math.min(s.periodDuration, L - 16))), L, w, h), line);
         line.setColor(0xFF7A6F5E);
         line.setPathEffect(new DashPathEffect(new float[] { 3 * density, 2 * density }, 0));
         c.drawPath(curve(progesterone(L), L, w, h), line);

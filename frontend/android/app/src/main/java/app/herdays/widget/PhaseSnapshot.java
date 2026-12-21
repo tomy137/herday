@@ -137,6 +137,8 @@ public class PhaseSnapshot {
     String postureLabel = "";
     /** Medical name of the phase (« phase lutéale »); empty from app builds that predate it. */
     String medicalLabel = "";
+    /** Period length of this cycle; 5 from app builds that predate it. */
+    int periodDuration = 5;
 
     boolean isUnknown() {
         return "unknown".equals(systemState);
@@ -172,6 +174,7 @@ public class PhaseSnapshot {
             s.zoneEndsIn = optInteger(json, "zoneEndsIn");
             s.postureLabel = json.optString("postureLabel", "");
             s.medicalLabel = json.optString("medicalLabel", "");
+            s.periodDuration = json.optInt("periodDuration", 5);
         } catch (Exception e) {
             return new PhaseSnapshot();
         }

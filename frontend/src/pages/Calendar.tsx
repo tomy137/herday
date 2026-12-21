@@ -311,6 +311,15 @@ export default function Calendar() {
               )}
             </div>
 
+            <button
+              type="button"
+              onClick={() => navigate('/cycles')}
+              className="hd-card flex min-h-[52px] items-center justify-between text-left"
+            >
+              <span className="text-[15px] text-ink">{t('history.title')}</span>
+              <span className="text-warm-500" aria-hidden="true">→</span>
+            </button>
+
             {/* Complete card of the selected (or current) phase, then the science */}
             {effectivePhase && info && (
               <>
@@ -320,6 +329,7 @@ export default function Calendar() {
                     dayInCycle={selected?.day_in_cycle ?? info.day_in_cycle}
                     cycleLength={info.cycle_length}
                     phase={effectivePhase}
+                    periodDuration={selected?.period_duration ?? info.period_duration}
                     onSelectPhase={setSelectedPhase}
                   />
                 </div>

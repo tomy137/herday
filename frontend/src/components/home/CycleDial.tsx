@@ -8,6 +8,8 @@ interface CycleDialProps {
   dayInCycle: number;
   cycleLength: number;
   phase: Phase;
+  /** Period length of this cycle (days). */
+  periodDuration?: number;
   /** Days left in the current zone (0 = last day); hides the line when null. */
   zoneEndsIn: number | null;
   size?: number;
@@ -48,13 +50,13 @@ function pointer(a: number): string {
  * today, and the zone's icon, name and days left in the centre. The ovulation
  * day sits at the top (the « sun » is up).
  */
-export default function CycleDial({ dayInCycle, cycleLength, phase, zoneEndsIn, size = 240, showLabel = true }: CycleDialProps) {
+export default function CycleDial({ dayInCycle, cycleLength, phase, periodDuration, zoneEndsIn, size = 240, showLabel = true }: CycleDialProps) {
   const { t } = useTranslation('phases');
   const L = cycleLength >= 18 ? cycleLength : 28;
   const offset = -((L - 14 - 0.5) / L) * 360;
   const angle = (d: number) => offset + (d / L) * 360;
   const current = PHASE_ZONE[phase];
-  const bounds = zoneBounds(L);
+  const bounds = zoneBounds(L, periodDuration);
   const today = angle(Math.min(Math.max(dayInCycle, 1), L) - 0.5);
   const remaining =
     zoneEndsIn == null ? null : zoneEndsIn <= 0 ? t('dial.last_day') : t('dial.days_left', { count: zoneEndsIn });

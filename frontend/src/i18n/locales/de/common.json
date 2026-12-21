@@ -65,5 +65,22 @@
     "day": "Tag {{day}} von {{length}}",
     "understand": "Diesen Moment verstehen",
     "contraception": "Unter hormoneller Verhütung ist der Eisprung oft unterdrückt: Diese Phasen sind Orientierung, keine Vorhersage."
+  },
+  "period_end": {
+    "enter": "Ende der Periode eintragen",
+    "known": "Ende der Periode: {{date}}",
+    "prompt_title": "Ist die Periode vorbei?",
+    "prompt_body_one": "Letzter Blutungstag mitgezählt. Ohne Antwort geht HerDays von 1 Tag aus.",
+    "prompt_body_other": "Letzter Blutungstag mitgezählt. Ohne Antwort geht HerDays von {{count}} Tagen aus.",
+    "title": "Letzter Tag der Periode",
+    "body": "Beginn der Periode: {{date}}. Wähle den letzten Blutungstag.",
+    "effect": "Dieses Datum passt die Dauer der Periode und die Phasen direkt danach an. Es verschiebt weder den Eisprung noch die nächste Periode.",
+    "clear": "Ich weiß es nicht mehr: zurück zur Schätzung",
+    "saved": "Ende der Periode gespeichert",
+    "cleared": "Zurück zur geschätzten Dauer",
+    "before_start": "Der letzte Tag kann nicht vor dem Beginn der Periode liegen.",
+    "too_late_one": "Dieses Datum liegt zu weit nach dem Beginn der Periode (höchstens {{count}} Tag) oder im nächsten Zyklus.",
+    "too_late_other": "Dieses Datum liegt zu weit nach dem Beginn der Periode (höchstens {{count}} Tage) oder im nächsten Zyklus.",
+    "future": "Das Datum darf nicht in der Zukunft liegen."
   }
 }

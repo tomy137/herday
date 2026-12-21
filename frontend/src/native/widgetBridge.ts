@@ -12,6 +12,8 @@ export interface WidgetPhasePayload {
   cycleLength: number;
   nextPeriodIn: number | null;
   phaseEndsIn: number | null;
+  /** Period length of this cycle, for the dial and the chart. */
+  periodDuration: number;
   tipTitle: string;
   tipBody: string;
   systemState: string;

@@ -16,6 +16,13 @@ class PhaseInfo(BaseModel):
     system_state: str
     next_period_in: int | None
     phase_ends_in: int | None = None
+    # Length of this cycle's period, and whether its last day was entered.
+    period_duration: int = 5
+    period_known: bool = False
+    # Presumed length of the next period (her average).
+    next_period_duration: int = 5
+    # Start of the cycle in progress; null once it is overdue (projected days).
+    cycle_start: date | None = None
     tips: list[str]
     # 4-phase grouping used by the échos
     parent_phase: str | None = None
@@ -29,6 +36,8 @@ class CalendarDay(BaseModel):
     confidence: float
     events: list[str]
     day_in_cycle: int | None = None
+    # Length of the period of that day's cycle.
+    period_duration: int | None = None
     parent_phase: str | None = None
     has_journal: bool = False
     # The partner shared a note that day (never set for a personal note alone).

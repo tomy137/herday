@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
-import type { WellbeingLevel } from '../../api/client';
+import type { WellbeingAnswer } from '../../api/client';
 import { useToast } from '../ui/Toast';
 import SettingsGroup from '../settings/SettingsGroup';
 import SettingsRow from '../settings/SettingsRow';
@@ -17,7 +17,7 @@ export default function FollowUpSettings() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [enabled, setEnabled] = useState<boolean | null>(null);
-  const [history, setHistory] = useState<{ date: string; level: WellbeingLevel | null }[]>([]);
+  const [history, setHistory] = useState<WellbeingAnswer[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [confirmErase, setConfirmErase] = useState(false);
 
@@ -61,11 +61,18 @@ export default function FollowUpSettings() {
           {history.length === 0 ? (
             <p className="text-[13px] text-warm-500">{t('followup.empty')}</p>
           ) : (
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-3">
               {history.map((h) => (
-                <li key={h.date} className="flex justify-between text-[13.5px] text-ink">
-                  <span>{fmt(h.date)}</span>
-                  <span className="text-ink-soft">{h.level ? t(`followup.level_${h.level}`) : '—'}</span>
+                <li key={h.date} className="text-[13.5px] leading-snug text-ink">
+                  <div className="text-[12px] text-warm-500">{fmt(h.date)}</div>
+                  {h.item !== null && h.yes !== null ? (
+                    <div className="flex justify-between gap-3">
+                      <span>{t(`wellbeing.items.${h.item}`)}</span>
+                      <span className="flex-none font-bold">{t(h.yes ? 'wellbeing.yes' : 'wellbeing.no')}</span>
+                    </div>
+                  ) : (
+                    <span>{h.level ? t(`followup.level_${h.level}`) : '—'}</span>
+                  )}
                 </li>
               ))}
             </ul>

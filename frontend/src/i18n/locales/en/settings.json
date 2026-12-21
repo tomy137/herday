@@ -34,7 +34,11 @@
     "last_period_edit_body": "The current cycle and predictions will be recalculated from this date.",
     "last_period_saved": "Date corrected, predictions updated",
     "last_period_too_close": "This date is too close to another period start (less than 18 days). Please check it.",
-    "last_period_future": "The date can't be in the future."
+    "last_period_future": "The date can't be in the future.",
+    "period_end": "End of last period",
+    "period_end_presumed": "Estimated. Tap to log it",
+    "history": "Cycle history",
+    "history_hint": "Length of cycles and periods"
   },
   "journal_section": {
     "history": "Open the journal",

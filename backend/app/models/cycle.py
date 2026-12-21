@@ -23,6 +23,8 @@ class Cycle(SQLModel, table=True):
     start_date: date
     end_date: date | None = Field(default=None)
     period_duration: int | None = Field(default=None)
+    # True when someone entered the last day; otherwise the duration is presumed.
+    period_known: bool = Field(default=False)
     cycle_length: int | None = Field(default=None)
     source: str = Field(default="confirmed")  # "confirmed" or "inferred"
     confidence: float = Field(default=1.0)

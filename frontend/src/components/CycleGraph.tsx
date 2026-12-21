@@ -1,5 +1,6 @@
 import type { Phase } from '../lib/cycle-engine';
 import { PHASE_HEX, PHASE_INK_HEX } from '../constants/phases';
+import { curvePeriod } from '../lib/zones';
 
 interface Props {
   dayInCycle: number;
@@ -42,11 +43,11 @@ function phaseRanges(L: number, period: number) {
   return [
     { phase: 'menstruation' as Phase, start: 1, end: period },
     { phase: 'post_menstrual' as Phase, start: period + 1, end: ovuStart - PRE_OVULATORY_DAYS - 1 },
-    { phase: 'pre_ovulatory' as Phase, start: ovuStart - PRE_OVULATORY_DAYS, end: ovuStart - 1 },
-    { phase: 'ovulation' as Phase, start: ovuStart, end: ovuEnd },
+    { phase: 'pre_ovulatory' as Phase, start: Math.max(period + 1, ovuStart - PRE_OVULATORY_DAYS), end: ovuStart - 1 },
+    { phase: 'ovulation' as Phase, start: Math.max(period + 1, ovuStart), end: ovuEnd },
     { phase: 'post_ovulatory' as Phase, start: ovuEnd + 1, end: L - PRE_MENSTRUAL_DAYS },
     { phase: 'pre_menstrual' as Phase, start: L - PRE_MENSTRUAL_DAYS + 1, end: L },
-  ];
+  ].filter((r) => r.end >= r.start); // a long period can swallow the phases that follow
 }
 
 // Smooth a sequence of (x, y) points with horizontal cubic Bezier handles.
@@ -126,7 +127,7 @@ export default function CycleGraph({
 }: Props) {
   const L = cycleLength && cycleLength >= 18 ? cycleLength : 28;
   const ranges = phaseRanges(L, periodDuration);
-  const curves = buildCurves(L, periodDuration);
+  const curves = buildCurves(L, curvePeriod(L, periodDuration));
 
   const showCursor = dayInCycle > 0 && dayInCycle <= L;
   const cursorX = showCursor ? x(dayInCycle - 0.5, L) : 0;

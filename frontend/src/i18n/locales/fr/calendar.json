@@ -68,5 +68,25 @@
   "noted": "note",
   "note_day": "Ajouter mes notes pour ce jour",
   "edit_note_day": "Voir ou modifier mes notes",
-  "my_notes": "Mes notes"
+  "my_notes": "Mes notes",
+  "history": {
+    "title": "Historique des cycles",
+    "hint": "La durée d'un cycle va du premier jour des règles à la veille des suivantes. Touche un cycle pour noter ou corriger la fin des règles.",
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "avg_cycle": "Cycle moyen",
+    "avg_cycle_none": "Il faut deux débuts de règles notés",
+    "avg_period": "Règles en moyenne",
+    "avg_period_none": "Aucune fin de règles notée",
+    "based_on_one": "D'après {{count}} cycle",
+    "based_on_other": "D'après {{count}} cycles",
+    "range": "Entre {{min}} et {{max}} jours",
+    "since": "En cours, depuis le {{date}}",
+    "current_day": "Jour {{day}}",
+    "about": "≈ {{days}}",
+    "period": "Règles : {{days}}",
+    "presumed": "estimé",
+    "not_logged": "Début non noté, cycle estimé",
+    "empty": "Le premier cycle complet apparaîtra ici dès que les prochaines règles seront notées."
+  }
 }

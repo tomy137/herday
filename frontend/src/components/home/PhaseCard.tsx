@@ -58,7 +58,7 @@ export default function PhaseCard({ phase, info, current }: PhaseCardProps) {
 
       {isCurrent && (
         <div className="my-1.5 mb-3 flex items-center gap-2.5">
-          <PhaseProgress phase={phase} phaseEndsIn={endsIn} />
+          <PhaseProgress periodDuration={info.period_duration} phase={phase} phaseEndsIn={endsIn} />
           <span
             className="hd-meta whitespace-nowrap uppercase"
             style={{ color: PHASE_INK_HEX[phase] }}

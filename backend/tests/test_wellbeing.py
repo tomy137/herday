@@ -6,7 +6,7 @@ from datetime import timedelta
 from sqlmodel import select
 
 from app.models.space import utcnow_naive
-from app.models.wellbeing import WellbeingCheck
+from app.models.wellbeing import WellbeingCheck, WellbeingPref
 from tests.couple import couple as _couple
 
 
@@ -58,8 +58,51 @@ async def test_erase_and_account_deletion(world, session):
     marie, _ = await _couple(world, session)
     c = world.as_(marie)
     await c.post("/api/wellbeing", json={"level": "vert"})
+    await c.put("/api/wellbeing/prefs", json={"enabled": False})
     assert (await c.delete("/api/wellbeing/history")).status_code == 204
+    # Erasing answers must not switch the questions back on.
+    assert (await c.get("/api/wellbeing/prefs")).json()["enabled"] is False
     assert (await c.get("/api/wellbeing/history")).json() == []
     await c.post("/api/wellbeing", json={"level": "rouge"})
     await c.delete("/api/users/me")
     assert (await session.exec(select(WellbeingCheck))).all() == []
+    assert (await session.exec(select(WellbeingPref))).all() == []
+
+
+async def _make_due(session, user):
+    pref = await session.get(WellbeingPref, user.id)
+    pref.next_at = utcnow_naive() - timedelta(minutes=1)
+    session.add(pref)
+    await session.commit()
+
+
+async def test_questions_in_order_yes_no(world, session):
+    marie, _ = await _couple(world, session)
+    marie.created_at = utcnow_naive() - timedelta(days=4)
+    session.add(marie)
+    await session.commit()
+    c = world.as_(marie)
+    assert (await c.get("/api/wellbeing/due")).json() == {"due": True, "item": 1}
+
+    # « Plus tard »: the same question comes back.
+    await c.post("/api/wellbeing", json={"item": 1, "yes": None})
+    assert (await c.get("/api/wellbeing/due")).json() == {"due": False, "item": None}
+    await _make_due(session, marie)
+    assert (await c.get("/api/wellbeing/due")).json()["item"] == 1
+
+    # Answered: next one, a week later, stored encrypted.
+    await c.post("/api/wellbeing", json={"item": 1, "yes": False})
+    pref = await session.get(WellbeingPref, marie.id)
+    assert 6 <= (pref.next_at - utcnow_naive()).days <= 7
+    row = (await session.exec(select(WellbeingCheck))).one()
+    assert "item" not in row.payload_enc
+    await _make_due(session, marie)
+    assert (await c.get("/api/wellbeing/due")).json()["item"] == 2
+    hist = (await c.get("/api/wellbeing/history")).json()
+    assert (hist[0]["item"], hist[0]["yes"], hist[0]["level"]) == (1, False, None)
+
+    # After the last one, back to the first.
+    await c.post("/api/wellbeing", json={"item": 23, "yes": False})
+    await _make_due(session, marie)
+    assert (await c.get("/api/wellbeing/due")).json()["item"] == 1
+    assert (await c.post("/api/wellbeing", json={"item": 24, "yes": True})).status_code == 422

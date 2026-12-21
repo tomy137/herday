@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import type { InviteInfo } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
-import { apiErrorDetail } from '../lib/space';
-import { parseDate } from '../lib/date-utils';
+import { apiErrorDetail, sinceText } from '../lib/space';
 
 type Stage = 'loading' | 'not_found' | 'intro' | 'choice' | 'declined' | 'already' | 'error';
 
@@ -81,9 +80,7 @@ export default function Invite() {
   };
 
   const inviter = info?.inviter_email ?? '';
-  const since = info?.inviter_since
-    ? parseDate(info.inviter_since).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
-    : null;
+  const since = info?.inviter_since ? sinceText(t, i18n.language, info.inviter_since) : null;
   const forHer = info?.invitee_role === 'menstruating';
   const wrongAccount = !!user && !!info && user.email.toLowerCase() !== info.invitee_email.toLowerCase();
 

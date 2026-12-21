@@ -25,6 +25,8 @@ struct PhaseSnapshot {
     var postureLabel: String
     /// Medical name of the phase (« phase lutéale »); empty from app builds that predate it.
     var medicalLabel: String
+    /// Period length of this cycle; 5 from app builds that predate it.
+    var periodDuration: Int = 5
 
     static let placeholder = PhaseSnapshot(
         phase: "pre_ovulatory",
@@ -91,7 +93,8 @@ struct PhaseSnapshot {
             zoneLabel: json["zoneLabel"] as? String ?? "",
             zoneEndsIn: json["zoneEndsIn"] as? Int,
             postureLabel: json["postureLabel"] as? String ?? "",
-            medicalLabel: json["medicalLabel"] as? String ?? ""
+            medicalLabel: json["medicalLabel"] as? String ?? "",
+            periodDuration: json["periodDuration"] as? Int ?? 5
         )
     }
 
@@ -232,7 +235,8 @@ private struct PhaseStyle {
 
 // MARK: - Dial geometry
 
-private let periodDurationGuess = 5
+/// Period length for the curves: kept short of ovulation so their points stay in order.
+private func curvePeriod(_ L: Int, _ P: Int) -> Int { max(1, min(P, L - 16)) }
 
 /// Angle in degrees, 0 = top, clockwise. The dial is rotated so the ovulation
 /// day sits at the top (the "sun" is up).
@@ -312,7 +316,7 @@ struct CycleDial: View {
             let today = dialAngle(Double(s.dayInCycle) - 0.5, cycleLength: L)
             ZStack {
                 ForEach(CycleZone.allCases, id: \.self) { z in
-                    if let b = z.bounds(cycleLength: L, periodDuration: periodDurationGuess) {
+                    if let b = z.bounds(cycleLength: L, periodDuration: s.periodDuration) {
                         RingSector(
                             start: dialAngle(Double(b.0 - 1), cycleLength: L) + 1.2,
                             end: dialAngle(Double(b.1), cycleLength: L) - 1.2,
@@ -405,7 +409,7 @@ struct FlatCycleChart: View {
         let cur = s.cycleZone
         var out: [Band] = []
         for z in CycleZone.allCases {
-            guard let b = z.bounds(cycleLength: L, periodDuration: periodDurationGuess) else { continue }
+            guard let b = z.bounds(cycleLength: L, periodDuration: s.periodDuration) else { continue }
             let op = z == cur ? 0.3 : 0.1
             if b.1 > L {
                 out.append(Band(id: z.rawValue + "-end", from: b.0, to: L, color: z.color, opacity: op))
@@ -430,9 +434,9 @@ struct FlatCycleChart: View {
                         .frame(width: x(Double(b.to)) - x(Double(b.from - 1)), height: h)
                         .offset(x: x(Double(b.from - 1)))
                 }
-                HormoneCurve(points: HormoneCurve.estradiol(L, periodDurationGuess), cycleLength: L)
+                HormoneCurve(points: HormoneCurve.estradiol(L, curvePeriod(L, s.periodDuration)), cycleLength: L)
                     .stroke(hex(0x2D2A26), lineWidth: 1.6)
-                HormoneCurve(points: HormoneCurve.progesterone(L, periodDurationGuess), cycleLength: L)
+                HormoneCurve(points: HormoneCurve.progesterone(L, curvePeriod(L, s.periodDuration)), cycleLength: L)
                     .stroke(hex(0x7A6F5E), style: StrokeStyle(lineWidth: 1.6, dash: [3, 2]))
                 Rectangle()
                     .fill(s.cycleZone.ink)

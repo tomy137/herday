@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
-import type { Contraception, ExpertiseLevel, Pronouns, SpaceRole } from '../api/client';
+import type { Contraception, ExpertiseLevel, Pronouns, SpaceMember, SpaceRole } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today } from '../lib/date-utils';
@@ -14,6 +14,7 @@ import OnbStep from '../components/onboarding/OnbStep';
 import InviteForm from '../components/space/InviteForm';
 import CycleDial from '../components/home/CycleDial';
 import { zoneBounds } from '../lib/zones';
+import { sinceText } from '../lib/space';
 import { openDatePicker } from '../lib/date-input';
 
 /** Steps of each path. The role is chosen first (its own screen, not counted). */
@@ -75,7 +76,7 @@ function Segmented<T extends string>({
 }
 
 export default function Onboarding() {
-  const { t } = useTranslation('onboarding');
+  const { t, i18n } = useTranslation('onboarding');
   const { t: tPhases } = useTranslation('phases');
   const { t: tCommon } = useTranslation('common');
   const { t: tSpace } = useTranslation('space');
@@ -99,6 +100,13 @@ export default function Onboarding() {
   const [length, setLength] = useState('');
   const [contraception, setContraception] = useState<Contraception>('non');
   const [submitting, setSubmitting] = useState(false);
+  // Who invited, and since when they use the app (joined path only).
+  const [inviter, setInviter] = useState<SpaceMember | null>(null);
+
+  useEffect(() => {
+    if (!joined) return;
+    api.space.get().then((s) => setInviter(s.members.find((m) => !m.is_me) ?? null)).catch(() => {});
+  }, [joined]);
 
   const isHer = user?.role === 'menstruating';
   const steps: readonly StepKey[] = joined
@@ -197,6 +205,12 @@ export default function Onboarding() {
     'w-full rounded-[14px] border border-warm-300 bg-warm-100 px-3.5 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink';
   const bodyClass = 'text-[14.5px] leading-relaxed text-ink-soft';
 
+  const inviterSince = inviter && (
+    <p className="mt-5 rounded-[14px] bg-warm-100 px-4 py-3 text-[14px] leading-relaxed text-ink">
+      {tSpace('joined_since', { inviter: inviter.email, date: sinceText(tSpace, i18n.language, inviter.since) })}
+    </p>
+  );
+
   // Who is this? Asked once, before anything else.
   if (!user?.role) {
     const roles: { value: SpaceRole; title: string; body: string }[] = [
@@ -234,6 +248,7 @@ export default function Onboarding() {
       <OnbStep index={step} total={TOTAL} eyebrow={tSpace('her.welcome_eyebrow')} title={tSpace('her.welcome_title')} cta={tSpace('her.welcome_cta')} onPrimary={next}>
         <p className={bodyClass}>{tSpace('her.welcome_body')}</p>
         <p className={`mt-3 ${bodyClass}`}>{tSpace(joined ? 'her.welcome_body2_joined' : 'her.welcome_body2')}</p>
+        {inviterSince}
         <p className="mt-5 text-[14px] font-semibold leading-relaxed text-ink">{tSpace('her.welcome_private')}</p>
       </OnbStep>
     );
@@ -266,6 +281,7 @@ export default function Onboarding() {
       <OnbStep index={step} total={TOTAL} eyebrow={t('step1.eyebrow')} title={t('step1.title')} cta={t('step1.cta')} onPrimary={next}>
         <p className={bodyClass}>{t('step1.body')}</p>
         <p className={`mt-3 ${bodyClass}`}>{t('step1.body2')}</p>
+        {inviterSince}
         <p className="mt-5 text-[15px] font-semibold leading-relaxed text-ink">{t('step1.tagline')}</p>
         <p className={`mt-1.5 ${bodyClass}`}>{t('step1.body3')}</p>
         <p className="mt-5 text-[13.5px] italic leading-relaxed text-warm-500">{t('step1.aside')}</p>

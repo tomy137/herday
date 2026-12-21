@@ -175,26 +175,53 @@
   "wellbeing": {
     "eyebrow": "Just for you",
     "title": "And you, how are you?",
-    "body": "These past weeks, in your relationship, you mostly feel…",
-    "vert": "Good: respected, listened to, free",
-    "orange": "Sometimes uneasy: blame, jealousy, pressure",
-    "rouge": "I'm afraid, or I feel belittled, controlled or threatened",
+    "body": "One question, just for you. Answer yes or no.",
     "later": "Later",
     "private": "Your answer stays yours alone: your partner knows nothing about it.",
-    "thanks": "Thank you. You'll find this in your settings, under « My check-ins »."
+    "thanks": "Thank you. You'll find this in your settings, under « My check-ins ».",
+    "open": "See the question",
+    "yes": "Yes",
+    "no": "No",
+    "talk": "Thank you for saying it. If it weighs on you, you can talk about it: trained people listen, free and anonymously.",
+    "talk_cta": "See who to talk to",
+    "items": {
+      "1": "Does your partner respect your decisions and tastes?",
+      "2": "Does your partner accept your friends and family?",
+      "3": "Does your partner trust you?",
+      "4": "Does your partner feel happy when you are thriving?",
+      "5": "Does your partner make sure you agree to what you do together?",
+      "6": "Does your partner ignore you for days when angry?",
+      "7": "Does your partner blackmail you if you refuse to do something?",
+      "8": "Does your partner belittle your opinions and plans?",
+      "9": "Does your partner make fun of you in public?",
+      "10": "Does your partner manipulate you?",
+      "11": "Does your partner show constant jealousy?",
+      "12": "Does your partner control when you go out, your clothes, your make-up?",
+      "13": "Does your partner go through your texts, emails, apps?",
+      "14": "Does your partner insist that you send intimate photos?",
+      "15": "Does your partner isolate you from your family and friends?",
+      "16": "Does your partner call you crazy when you complain?",
+      "17": "Does your partner lose it when something displeases them?",
+      "18": "Does your partner push you, pull you, slap you, shake you, hit you?",
+      "19": "Does your partner threaten suicide because of you?",
+      "20": "Does your partner touch your private parts without your consent?",
+      "21": "Does your partner threaten to share intimate photos of you?",
+      "22": "Does your partner force you to watch porn?",
+      "23": "Does your partner force you to have sex?"
+    }
   },
   "help": {
     "eyebrow": "Resources",
     "title": "You are not alone.",
     "body": "What you're going through is not normal and it's not your fault. Trained people can listen to you, free and anonymously, without deciding anything for you.",
     "quick_exit": "Quick exit",
-    "source": "Question inspired by the violentomètre (relationship violence scale), created by the Centre Hubertine Auclert and the French observatories of violence against women.",
+    "source": "Questions adapted and translated from the violentomètre (relationship violence scale) of the City of Paris, the Seine-Saint-Denis Department and En avant toute(s), a tool that grew out of the work of the French observatories of violence against women and the Centre Hubertine Auclert.",
     "violentometre": "About the violentomètre (French)",
     "privacy": "HerDays never contacts anyone on your behalf and never alerts your partner."
   },
   "followup": {
     "group": "My check-ins",
-    "hint": "Now and then, a question about your relationship. Visible to you only; your answers are encrypted on the HerDays server.",
+    "hint": "One question a week about your relationship, answered yes or no. Visible to you only; your answers are encrypted on the HerDays server.",
     "toggle": "Ask me now and then",
     "on": "On",
     "off": "Off",
@@ -218,5 +245,14 @@
     "get_body": "It's available on iPhone and Android, with a home screen widget.",
     "get_cta": "Install the app",
     "web": "Continue in the browser"
-  }
+  },
+  "elapsed": {
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "weeks_one": "{{count}} week",
+    "weeks_other": "{{count}} weeks",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months"
+  },
+  "joined_since": "{{inviter}} has been using HerDays since {{date}}."
 }

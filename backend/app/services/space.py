@@ -450,7 +450,7 @@ async def delete_user_and_data(user: User, session: AsyncSession) -> None:
     others = await _others(space.id, user.id, session) if space is not None else []
 
     await _delete_rows(JournalEntry, session, JournalEntry.user_id == user.id)
-    await erase_wellbeing(user, session)
+    await erase_wellbeing(user, session, with_pref=True)
 
     if space is not None:
         if space.owner_user_id == user.id or not others:

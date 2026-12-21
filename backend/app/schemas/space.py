@@ -12,6 +12,8 @@ class SpaceMember(BaseModel):
     email: str
     role: str | None
     is_me: bool
+    # Since when this person uses the app (account creation).
+    since: date
 
 
 class SpaceInvite(BaseModel):

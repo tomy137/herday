@@ -27,4 +27,4 @@ export const HELP_RESOURCES: Record<'fr' | 'en' | 'de', HelpResource[]> = {
   ],
 };
 
-export const VIOLENTOMETRE_URL = 'https://www.centre-hubertine-auclert.fr/';
+export const VIOLENTOMETRE_URL = 'https://www.paris.fr/pages/le-violentometre-un-outil-simple-pour-reperer-les-violences-dans-le-couple-32819';

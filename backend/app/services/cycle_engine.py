@@ -35,6 +35,7 @@ DEFAULT_CYCLE_LENGTH = 28
 DEFAULT_PERIOD_DURATION = 5
 LUTEAL_PHASE_LENGTH = 14  # Ogino method constant
 MIN_CYCLE_LENGTH = 18     # Biological minimum for cycle length
+MAX_PERIOD_DURATION = 14  # Beyond, a "period" is almost certainly a wrong date
 MAX_CYCLE_LENGTH = 45     # Above this, a "cycle" is almost certainly a missed log
 
 
@@ -106,6 +107,7 @@ async def recalculate_cycles(
     1. Fetch all events ordered by date.
     2. Each ``period_started`` event opens a new confirmed cycle.
     3. A ``period_ended`` event closes the current period (sets duration).
+       It moves neither the next period nor ovulation: see docs/CYCLE_ENGINE.md.
     4. Consecutive cycles get their ``cycle_length`` computed as the
        difference between start dates.
     5. Inferred future cycles are appended using the rolling average.
@@ -124,7 +126,8 @@ async def recalculate_cycles(
         .where(Event.space_id == space_id)
         .order_by(Event.event_date),  # type: ignore[arg-type]
     )
-    events = events_result.all()
+    # A one-day period starts and ends the same day: read the end last.
+    events = sorted(events_result.all(), key=lambda e: (e.event_date, e.event_type == "period_ended"))
 
     cycles: list[Cycle] = []
     current_cycle: Cycle | None = None
@@ -150,7 +153,10 @@ async def recalculate_cycles(
 
         elif event.event_type == "period_ended" and current_cycle is not None:
             duration = (event.event_date - current_cycle.start_date).days + 1
-            current_cycle.period_duration = duration
+            # Out of range: the start was moved or deleted since. Presume instead.
+            if 1 <= duration <= MAX_PERIOD_DURATION:
+                current_cycle.period_duration = duration
+                current_cycle.period_known = True
 
         elif event.event_type == "period_ongoing" and current_cycle is not None:
             # Ongoing period confirms menstruation but doesn't anchor start
@@ -234,7 +240,8 @@ async def recalculate_cycles(
                 space_id=space_id,
                     start_date=c.start_date + timedelta(days=offset_start),
                     end_date=c.start_date + timedelta(days=offset_end - 1),
-                    period_duration=c.period_duration,
+                    period_duration=c.period_duration if i == 0 else None,
+                    period_known=c.period_known and i == 0,
                     cycle_length=offset_end - offset_start,
                     source="confirmed" if i == 0 else "inferred",
                     confidence=c.confidence if i == 0 else round(c.confidence * 0.5, 3),
@@ -258,12 +265,11 @@ async def recalculate_cycles(
 
 
 def _average_period_duration(cycles: list[Cycle]) -> int:
-    """Compute average period duration from confirmed cycles, or default."""
-    durations = [
-        c.period_duration
-        for c in cycles
-        if c.period_duration is not None and c.source == "confirmed"
-    ]
+    """Average of the entered period durations, or the default.
+
+    Presumed durations are left out: they would drown the entered ones.
+    """
+    durations = [c.period_duration for c in cycles if c.period_known and c.period_duration]
     if not durations:
         return DEFAULT_PERIOD_DURATION
     return round(sum(durations) / len(durations))
@@ -366,12 +372,20 @@ def calculate_phase(
             "system_state": state.value,
             "next_period_in": None,
             "phase_ends_in": None,
+            "period_duration": DEFAULT_PERIOD_DURATION,
+            "period_known": False,
+            "next_period_duration": DEFAULT_PERIOD_DURATION,
+            "cycle_start": None,
             "tips": get_tips_for_phase(phase),
             "parent_phase": PARENT_OF_SUBPHASE[phase],
         }
 
     avg_cycle_length = _average_cycle_length(cycles)
     avg_period_duration = _average_period_duration(cycles)
+    # Presumed, unless the last day was entered for the cycle of that date.
+    period_dur = avg_period_duration
+    period_known = False
+    cycle_start: date | None = None
 
     # Find the most recent cycle whose start_date <= target_date
     past_cycles = [c for c in cycles if c.start_date <= target_date]
@@ -392,10 +406,14 @@ def calculate_phase(
         # If we've gone past the expected cycle length, wrap around
         if day_in_cycle > cycle_length:
             day_in_cycle = ((day_in_cycle - 1) % cycle_length) + 1
+        elif ref_cycle.source == "confirmed":
+            cycle_start = ref_cycle.start_date
+            if ref_cycle.period_known and ref_cycle.period_duration:
+                period_dur = ref_cycle.period_duration
+                period_known = True
 
     # Determine phase from day_in_cycle
     cycle_length = avg_cycle_length
-    period_dur = avg_period_duration
     ovulation_day = cycle_length - LUTEAL_PHASE_LENGTH
 
     phase = _day_to_phase(day_in_cycle, period_dur, ovulation_day, cycle_length)
@@ -420,6 +438,10 @@ def calculate_phase(
         "system_state": state.value,
         "next_period_in": days_until_next,
         "phase_ends_in": phase_ends_in,
+        "period_duration": period_dur,
+        "period_known": period_known,
+        "next_period_duration": avg_period_duration,
+        "cycle_start": cycle_start,
         "tips": get_tips_for_phase(phase),
         "parent_phase": PARENT_OF_SUBPHASE[phase],
     }
@@ -558,12 +580,14 @@ async def calculate_calendar_month(
     for d in range(1, num_days + 1):
         current = date(year, month, d)
         day_in_cycle: int | None = None
+        period_duration: int | None = None
         if cycles:
             info = calculate_phase(current, cycles, events)
             phase = info["phase"]
             confidence = info["confidence"]
             parent_phase = info["parent_phase"]
             day_in_cycle = info["day_in_cycle"]
+            period_duration = info["period_duration"]
         else:
             phase = None
             confidence = 0.0
@@ -575,6 +599,7 @@ async def calculate_calendar_month(
             "confidence": confidence,
             "events": events_by_date.get(current, []),
             "day_in_cycle": day_in_cycle,
+            "period_duration": period_duration,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
             "has_partner_journal": current in partner_dates,

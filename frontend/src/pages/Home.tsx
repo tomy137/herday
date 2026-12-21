@@ -7,23 +7,29 @@ import type { PhaseInfo, EchoAggregate } from '../api/client';
 import type { Phase } from '../lib/cycle-engine';
 import { MIN_CYCLE_LENGTH } from '../lib/cycle-engine';
 import { PHASE_PARENT, PHASE_RANGES_28 } from '../constants/phase-meta';
-import { PHASE_ZONE, ZONE_HEX, ZONE_INK_HEX, zoneEndsIn } from '../constants/phases';
+import { PHASE_ZONE, ZONE_INK_HEX, zoneEndsIn } from '../constants/phases';
 import { syncPhaseToWidget } from '../native/widgetBridge';
 import Header from '../components/layout/Header';
 import EchoCard from '../components/home/EchoCard';
 import CycleDial from '../components/home/CycleDial';
 import FlatCycleChart from '../components/home/FlatCycleChart';
+import PeriodPrompt from '../components/home/PeriodPrompt';
+import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
+import type { PeriodRef } from '../components/cycle/PeriodEndSheet';
 import WellbeingCard from '../components/wellbeing/WellbeingCard';
 import BottomSheet from '../components/ui/BottomSheet';
 import ConfidenceBadge from '../components/ui/ConfidenceBadge';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../contexts/AuthContext';
 import { usePartner } from '../lib/partner';
+import { MAX_PERIOD_DAYS, periodEndDate } from '../lib/cycles';
 import { formatDate, parseDate, today, yesterday } from '../lib/date-utils';
 import { openDatePicker } from '../lib/date-input';
 
 /** Spotlight the period prompt when it's expected within this many days (or late). */
 const PERIOD_DUE_DAYS = 2;
+/** Ask for the last day from the eve of the presumed end, until this many days after it. */
+const END_PROMPT_DAYS = 4;
 
 const capitalize = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 const firstSentence = (text: string) => {
@@ -63,6 +69,7 @@ export default function Home() {
   const [showPicker, setShowPicker] = useState(false);
   const [customDate, setCustomDate] = useState(formatDate(today()));
   const [submitting, setSubmitting] = useState(false);
+  const [editingEnd, setEditingEnd] = useState<PeriodRef | null>(null);
   // Set when a new period_started is declared too close to an existing one
   // (< MIN_CYCLE_LENGTH days). Almost always a false alarm → we ask instead of
   // silently opening an implausibly short cycle.
@@ -77,7 +84,7 @@ export default function Home() {
     const phase = phaseInfo.phase as Phase;
     const posture = tPhases(`${phase}.posture`, { returnObjects: true }) as string[];
     const band = PHASE_RANGES_28[phase];
-    const span = Math.max(1, band.to - band.from + 1);
+    const span = phase === 'menstruation' ? phaseInfo.period_duration : Math.max(1, band.to - band.from + 1);
     const idx = Math.min(span, Math.max(1, span - (phaseInfo.phase_ends_in ?? 1) + 1));
     void syncPhaseToWidget({
       phase: phaseInfo.system_state === 'unknown' ? 'unknown' : phaseInfo.phase,
@@ -86,6 +93,7 @@ export default function Home() {
       cycleLength: phaseInfo.cycle_length,
       nextPeriodIn: phaseInfo.next_period_in,
       phaseEndsIn: phaseInfo.phase_ends_in,
+      periodDuration: phaseInfo.period_duration,
       tipTitle: posture.slice(0, 3).join(' · '),
       tipBody: tPhases(`${phase}.bio`),
       systemState: phaseInfo.system_state,
@@ -96,7 +104,7 @@ export default function Home() {
       echoHelpful: echoes?.helpful[0] ?? null,
       zone: PHASE_ZONE[phase] ?? 'nuit',
       zoneLabel: tPhases(`zones.${PHASE_ZONE[phase] ?? 'nuit'}`),
-      zoneEndsIn: zoneEndsIn(phase, phaseInfo.phase_ends_in),
+      zoneEndsIn: zoneEndsIn(phase, phaseInfo.phase_ends_in, phaseInfo.next_period_duration),
       postureLabel: tPhases('labels.she_needs_you_to_be', { who: partnerWho, context: partnerContext }).replace(/\s*:\s*$/, ''),
       medicalLabel: tPhases(`medical.${PHASE_PARENT[phase]}`),
     });
@@ -219,6 +227,19 @@ export default function Home() {
     }
   };
 
+  const endPeriodToday = async (start: string) => {
+    setSubmitting(true);
+    try {
+      await api.cycles.setPeriodEnd(start, formatDate(today()));
+      showToast(tCommon('period_end.saved'));
+      await load();
+    } catch {
+      showToast(tCommon('error'), 'error');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24">
@@ -243,12 +264,21 @@ export default function Home() {
   const content = phaseContent(phase);
   const medicalName = tPhases(`medical.${PHASE_PARENT[phase]}`);
   const expert = user?.expertise_level === 'expert';
-  const zoneLeft = zoneEndsIn(phase, info.phase_ends_in);
+  const zoneLeft = zoneEndsIn(phase, info.phase_ends_in, info.next_period_duration);
   // The period prompt matters when a period is due: spotlight it during the
   // pre-menstrual phase, or when it's expected within 2 days (or late).
   // Otherwise a quiet action at the bottom covers early periods / corrections.
   const periodSpotlight =
     phase === 'pre_menstrual' || (info.next_period_in != null && info.next_period_in <= PERIOD_DUE_DAYS);
+  // The last day of the current period: presumed until someone enters it. Asked
+  // around the presumed end, then left to a quiet action (also to correct it).
+  const currentPeriod: PeriodRef | null = info.cycle_start && info.day_in_cycle <= MAX_PERIOD_DAYS
+    ? { start_date: info.cycle_start, period_duration: info.period_duration, period_known: info.period_known }
+    : null;
+  const endSpotlight =
+    !!currentPeriod && !periodSpotlight && !info.period_known
+    && info.day_in_cycle >= info.period_duration - 1
+    && info.day_in_cycle <= info.period_duration + END_PROMPT_DAYS;
   const quietPeriodLabel =
     phase === 'menstruation' ? tCommon('period.correct_start') : tCommon('period.early');
   const dateLabel = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
@@ -299,6 +329,7 @@ export default function Home() {
           dayInCycle={info.day_in_cycle}
           cycleLength={info.cycle_length}
           phase={phase}
+          periodDuration={info.period_duration}
           zoneEndsIn={zoneLeft}
           showLabel={false}
         />
@@ -320,7 +351,7 @@ export default function Home() {
             </div>
           )}
           <div className="mt-3">
-            <FlatCycleChart dayInCycle={info.day_in_cycle} cycleLength={info.cycle_length} phase={phase} />
+            <FlatCycleChart dayInCycle={info.day_in_cycle} cycleLength={info.cycle_length} phase={phase} periodDuration={info.period_duration} />
           </div>
         </div>
 
@@ -348,34 +379,51 @@ export default function Home() {
         </div>
 
         {periodSpotlight && (
-          <div className="flex flex-col gap-2.5 rounded-[20px] border-2 px-4 py-4" style={{ borderColor: ZONE_HEX.nuit }}>
-            <div className="flex items-center gap-2.5">
-              <DropIcon color={ZONE_INK_HEX.nuit} size={22} />
-              <div className="text-[16px] font-bold text-ink">{isHer ? tSpace('her_view.period_prompt_title') : tCommon('period.prompt_title')}</div>
-            </div>
-            <p className="text-[13px] leading-snug text-ink-soft">{tCommon('period.prompt_body')}</p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => declarePeriod(formatDate(today()))}
-                disabled={submitting}
-                className="min-h-[44px] rounded-[12px] text-[14px] font-bold disabled:opacity-50"
-                style={{ background: ZONE_INK_HEX.nuit, color: 'var(--color-on-accent)' }}
-              >
-                {tCommon('period.prompt_today')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPeriodOpen(true)}
-                className="min-h-[44px] rounded-[12px] border border-warm-300 text-[14px] text-ink"
-              >
-                {tCommon('period.prompt_other')}
-              </button>
-            </div>
-          </div>
+          <PeriodPrompt
+            icon={<DropIcon color={ZONE_INK_HEX.nuit} size={22} />}
+            title={isHer ? tSpace('her_view.period_prompt_title') : tCommon('period.prompt_title')}
+            body={tCommon('period.prompt_body')}
+            yes={tCommon('period.prompt_today')}
+            other={tCommon('period.prompt_other')}
+            disabled={submitting}
+            onYes={() => declarePeriod(formatDate(today()))}
+            onOther={() => setPeriodOpen(true)}
+          />
+        )}
+
+        {endSpotlight && currentPeriod && (
+          <PeriodPrompt
+            icon={<DropIcon color={ZONE_INK_HEX.nuit} size={22} />}
+            title={tCommon('period_end.prompt_title')}
+            body={tCommon('period_end.prompt_body', { count: info.period_duration })}
+            yes={tCommon('period.prompt_today')}
+            other={tCommon('period.prompt_other')}
+            disabled={submitting}
+            onYes={() => endPeriodToday(currentPeriod.start_date)}
+            onOther={() => setEditingEnd(currentPeriod)}
+          />
         )}
 
         {echo && <EchoCard echo={echo} partnerTitle={partner.about(tSpace, 'journal.partner_notes')} onSeeAll={() => navigate('/echoes')} />}
+
+        {currentPeriod && !endSpotlight && !periodSpotlight && (
+          <button
+            type="button"
+            onClick={() => setEditingEnd(currentPeriod)}
+            className="flex min-h-[52px] items-center gap-3 rounded-[16px] border border-warm-300 px-4 text-left text-[14px] text-ink transition-colors hover:bg-warm-100 active:scale-[0.99]"
+          >
+            <DropIcon color={ZONE_INK_HEX.nuit} size={18} />
+            <span className="flex-1">
+              {info.period_known
+                ? tCommon('period_end.known', {
+                    date: parseDate(periodEndDate(currentPeriod.start_date, info.period_duration))
+                      .toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' }),
+                  })
+                : tCommon('period_end.enter')}
+            </span>
+            <span className="text-warm-500" aria-hidden="true">›</span>
+          </button>
+        )}
 
         {!periodSpotlight && (
           <button
@@ -390,6 +438,8 @@ export default function Home() {
         )}
       </div>
       )}
+
+      <PeriodEndSheet period={editingEnd} onClose={() => setEditingEnd(null)} onSaved={load} />
 
       <BottomSheet
         open={periodOpen}

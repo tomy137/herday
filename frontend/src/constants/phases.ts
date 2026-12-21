@@ -59,12 +59,12 @@ export function withAlpha(color: string, alpha: number): string {
 /**
  * Days left in the current zone (0 = last day), from the engine's phase_ends_in.
  * Two-phase zones add the span of the phase that follows: the 5-day ovulation
- * window after pre-ovulatory, the period after pre-menstrual.
+ * window after pre-ovulatory, the (next) period after pre-menstrual.
  */
-export function zoneEndsIn(phase: Phase, phaseEndsIn: number | null, periodDuration = 5): number | null {
+export function zoneEndsIn(phase: Phase, phaseEndsIn: number | null, nextPeriodDuration = 5): number | null {
   if (phaseEndsIn == null) return null;
   if (phase === 'pre_ovulatory') return phaseEndsIn + 5;
-  if (phase === 'pre_menstrual') return phaseEndsIn + periodDuration;
+  if (phase === 'pre_menstrual') return phaseEndsIn + nextPeriodDuration;
   return phaseEndsIn;
 }
 

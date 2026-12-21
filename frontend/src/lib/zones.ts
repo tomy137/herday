@@ -10,6 +10,9 @@ export const ZONE_ICON_PATHS: Record<Zone, string> = {
   crepuscule: 'M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0',
 };
 
+/** Period length for the hormone curves: kept short of ovulation so their points stay in order. */
+export const curvePeriod = (L: number, P: number): number => Math.max(1, Math.min(P, L - 16));
+
 /**
  * Day range of each zone for a cycle of length L (Nuit runs past day L into the
  * next period: L+1…L+P). Mirrors the engine's phase bounds; null when a very

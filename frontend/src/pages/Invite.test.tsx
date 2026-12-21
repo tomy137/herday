@@ -38,7 +38,7 @@ describe('Invite page', () => {
   it('says what he sees and never sees', async () => {
     renderInvite();
     expect(await screen.findByText('tom@example.com voudrait suivre ton cycle')).toBeTruthy();
-    expect(screen.getByText("Il l'utilise depuis le 25 février 2026.")).toBeTruthy();
+    expect(screen.getByText(/^Il l'utilise depuis le 25 février 2026 \(\d+ mois\)\.$/)).toBeTruthy();
     expect(screen.getByText("Ce qu'il voit")).toBeTruthy();
     expect(screen.getByText("Ce qu'il ne voit jamais")).toBeTruthy();
   });

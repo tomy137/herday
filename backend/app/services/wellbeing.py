@@ -1,5 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Check-in logic: rhythm, encryption, history."""
+"""Check-in logic: rhythm, order of the questions, encryption, history.
+
+The questions are the 23 situations of the violentomètre, asked one at a time,
+in its order, answered yes or no. Their wording and zones live in the app
+(``constants/violentometre.ts``); the server only knows their number.
+"""
 
 import base64
 import hashlib
@@ -15,10 +20,13 @@ from app.models.space import utcnow_naive
 from app.models.user import User
 from app.models.wellbeing import WellbeingCheck, WellbeingPref
 
+# Answers of app builds that predate the one-by-one questions.
 LEVELS = ("vert", "orange", "rouge")
-# Rhythm: about every 4 weeks; « plus tard » asks again in 3 days; a new
+ITEMS = 23
+# Rhythm: one question a week (the whole list in about 5 months, then again
+# from the first); « plus tard » asks again in 3 days; a new
 # account is first asked after a few days of use, not on day one.
-EVERY = timedelta(days=28)
+EVERY = timedelta(days=7)
 SNOOZE = timedelta(days=3)
 FIRST_AFTER = timedelta(days=3)
 NOTE_MAX = 1000
@@ -69,13 +77,25 @@ async def is_due(user: User, session: AsyncSession) -> bool:
     return now >= pref.next_at
 
 
-async def answer(user: User, level: str | None, note: str | None, session: AsyncSession) -> None:
+async def next_item(user: User, session: AsyncSession) -> int:
+    """Number (1-23) of the question to ask: the one after the last answered.
+
+    Read from the encrypted answers, so her progress isn't stored in clear.
+    """
+    for data in await history(user, session):
+        if data["item"] is not None:
+            return data["item"] % ITEMS + 1
+    return 1
+
+
+async def answer(user: User, payload: dict | None, session: AsyncSession) -> None:
+    """Store an answer; ``None`` is « plus tard » (same question again later)."""
     pref = await get_pref(user, session)
     now = utcnow_naive()
-    if level is None:  # « Plus tard »
+    if payload is None:
         pref.next_at = now + SNOOZE
     else:
-        session.add(WellbeingCheck(user_id=user.id, payload_enc=encrypt({"level": level, "note": note})))
+        session.add(WellbeingCheck(user_id=user.id, payload_enc=encrypt(payload)))
         pref.next_at = now + EVERY
     session.add(pref)
     await session.commit()
@@ -92,15 +112,18 @@ async def history(user: User, session: AsyncSession) -> list[dict]:
         data = decrypt(row.payload_enc)
         if data is None:
             continue
-        out.append({"date": row.created_at, "level": data.get("level"), "note": data.get("note")})
+        out.append({"date": row.created_at, **{k: data.get(k) for k in ("item", "yes", "level", "note")}})
     return out
 
 
-async def erase(user: User, session: AsyncSession) -> None:
+async def erase(user: User, session: AsyncSession, with_pref: bool = False) -> None:
+    """Erase her answers. Her on/off choice and the rhythm stay as they are,
+    unless ``with_pref`` (account deletion)."""
     rows = await session.exec(select(WellbeingCheck).where(WellbeingCheck.user_id == user.id))
     for row in rows.all():
         await session.delete(row)
-    pref = await session.get(WellbeingPref, user.id)
-    if pref is not None:
-        await session.delete(pref)
+    if with_pref:
+        pref = await session.get(WellbeingPref, user.id)
+        if pref is not None:
+            await session.delete(pref)
     await session.flush()

@@ -5,7 +5,7 @@ plain 404, so the feature can't even be detected from the partner's account."""
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.deps import get_member
@@ -24,10 +24,15 @@ def _her(member: Member = Depends(get_member)) -> Member:
 
 class Due(BaseModel):
     due: bool
+    item: int | None = None  # number of the question to ask
 
 
 class Answer(BaseModel):
-    level: str | None = None  # None = « plus tard »
+    """``item`` + ``yes``; without an answer it means « plus tard »."""
+
+    item: int | None = Field(default=None, ge=1, le=svc.ITEMS)
+    yes: bool | None = None
+    level: str | None = None  # app builds that predate the one-by-one questions
     note: str | None = None
 
     @field_validator("level")
@@ -48,6 +53,8 @@ class Answer(BaseModel):
 
 class HistoryItem(BaseModel):
     date: datetime
+    item: int | None
+    yes: bool | None
     level: str | None
     note: str | None
 
@@ -60,12 +67,17 @@ class Prefs(BaseModel):
 async def due(member: Member = Depends(_her), session: AsyncSession = Depends(get_session)):
     result = await svc.is_due(member.user, session)
     await session.commit()
-    return Due(due=result)
+    return Due(due=result, item=await svc.next_item(member.user, session) if result else None)
 
 
 @router.post("", status_code=status.HTTP_204_NO_CONTENT)
 async def post_answer(body: Answer, member: Member = Depends(_her), session: AsyncSession = Depends(get_session)):
-    await svc.answer(member.user, body.level, body.note, session)
+    payload = None
+    if body.item is not None and body.yes is not None:
+        payload = {"item": body.item, "yes": body.yes, "note": body.note}
+    elif body.level is not None:
+        payload = {"level": body.level, "note": body.note}
+    await svc.answer(member.user, payload, session)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
