@@ -132,6 +132,9 @@ export const api = {
   },
   cycles: {
     list: () => request<Cycle[]>('/cycles'),
+    /** Log a past period nobody entered at the time; null end = presumed. */
+    addPeriod: (data: { start_date: string; end_date: string | null }) =>
+      request<Cycle[]>('/cycles', { method: 'POST', body: JSON.stringify(data) }),
     /** First and last day of a period, in one go; null end = presumed. */
     updatePeriod: (startDate: string, data: { start_date: string; end_date: string | null }) =>
       request<Cycle[]>(`/cycles/${startDate}`, { method: 'PUT', body: JSON.stringify(data) }),
@@ -306,6 +309,8 @@ export interface CalendarDay {
   events: string[];
   day_in_cycle: number | null;
   period_duration: number | null;
+  /** Real length of a finished cycle, predicted one otherwise. */
+  cycle_length: number | null;
   parent_phase: string | null;
   has_journal: boolean;
   /** The partner shared a note that day. */

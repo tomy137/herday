@@ -112,12 +112,11 @@ export default function Calendar() {
 
   const firstDay = new Date(year, month, 1).getDay();
   const offset = firstDay === 0 ? 6 : firstDay - 1;
-  const ovulationDay = (info?.cycle_length ?? 28) - 14;
 
   const symbolFor = (day: CalendarDay): SymbolKey | null => {
     if (day.phase === 'menstruation') return 'drop';
     if (day.phase === 'pre_menstrual') return 'wave';
-    if (day.phase === 'ovulation' && day.day_in_cycle === ovulationDay) return 'sun';
+    if (day.phase === 'ovulation' && day.day_in_cycle === (day.cycle_length ?? 28) - 14) return 'sun';
     return null;
   };
 
@@ -355,7 +354,7 @@ export default function Calendar() {
                 <div className="rounded-[20px] bg-warm-100 px-2 pb-2 pt-3.5">
                   <CycleGraph
                     dayInCycle={selected?.day_in_cycle ?? info.day_in_cycle}
-                    cycleLength={info.cycle_length}
+                    cycleLength={selected?.cycle_length ?? info.cycle_length}
                     phase={effectivePhase}
                     periodDuration={selected?.period_duration ?? info.period_duration}
                     onSelectPhase={setSelectedPhase}

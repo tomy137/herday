@@ -37,6 +37,7 @@ LUTEAL_PHASE_LENGTH = 14  # Ogino method constant
 MIN_CYCLE_LENGTH = 18     # Biological minimum for cycle length
 MAX_PERIOD_DURATION = 14  # Beyond, a "period" is almost certainly a wrong date
 MAX_CYCLE_LENGTH = 45     # Above this, a "cycle" is almost certainly a missed log
+RECENT_CYCLES = 6         # Predictions average these last cycles, not the whole history
 
 
 # ---------------------------------------------------------------------------
@@ -209,7 +210,9 @@ async def recalculate_cycles(
 
     # Second pass: compute cycle_length for consecutive cycles where missing
     for i in range(len(cycles) - 1):
-        if cycles[i].cycle_length is None:
+        # A declared length is a guess: two logged starts give the real one.
+        measured = cycles[i].source == cycles[i + 1].source == "confirmed"
+        if cycles[i].cycle_length is None or measured:
             cycles[i].cycle_length = (
                 cycles[i + 1].start_date - cycles[i].start_date
             ).days
@@ -265,38 +268,45 @@ async def recalculate_cycles(
 
 
 def _average_period_duration(cycles: list[Cycle]) -> int:
-    """Average of the entered period durations, or the default.
+    """Average of the last entered period durations, or the default.
 
     Presumed durations are left out: they would drown the entered ones.
     """
     durations = [c.period_duration for c in cycles if c.period_known and c.period_duration]
-    if not durations:
+    recent = durations[-RECENT_CYCLES:]
+    if not recent:
         return DEFAULT_PERIOD_DURATION
-    return round(sum(durations) / len(durations))
+    return round(sum(recent) / len(recent))
 
 
 def _average_cycle_length(cycles: list[Cycle]) -> int:
-    """Compute average cycle length from cycles with a *plausible* known length.
+    """Average of the last ``RECENT_CYCLES`` measured cycle lengths.
 
-    Includes both confirmed and inferred cycles (e.g. from user-provided
-    cycle_length_info events) so that user hints influence predictions.
+    ``cycles`` must be sorted by start date. Recent cycles only, so that a
+    lasting change (age, birth, stopping the pill...) shows up in the
+    predictions within months instead of being diluted by years of history.
 
-    Only lengths within [MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH] feed the average:
-    a span far above the normal range almost always means a missed period log
-    (e.g. a 56-day "cycle" is two cycles with one period unlogged), not a real
-    long cycle. Letting such outliers in drags the predicted length — and the
-    hormone-graph axis — far too high.
+    Measured = both starts were logged. Cycles filled in over a missed log
+    are left out: they only repeat an earlier average. The length declared at
+    onboarding helps until enough cycles are measured.
+
+    Only lengths within [MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH] count: a span far
+    above almost always means a missed log, not a real long cycle.
     """
-    lengths = [
+    def plausible(c: Cycle) -> bool:
+        return c.cycle_length is not None and MIN_CYCLE_LENGTH <= c.cycle_length <= MAX_CYCLE_LENGTH
+
+    measured = [
         c.cycle_length
-        for c in cycles
-        if c.cycle_length is not None
-        and MIN_CYCLE_LENGTH <= c.cycle_length <= MAX_CYCLE_LENGTH
+        for c, following in zip(cycles, cycles[1:])
+        if plausible(c) and c.end_date is not None
+        and c.source == "confirmed" and following.source == "confirmed"
     ]
+    declared = [c.cycle_length for c in cycles if plausible(c) and c.end_date is None]
+    lengths = (declared + measured)[-RECENT_CYCLES:] or [c.cycle_length for c in cycles if plausible(c)]
     if not lengths:
         return DEFAULT_CYCLE_LENGTH
-    avg = round(sum(lengths) / len(lengths))
-    return min(max(avg, MIN_CYCLE_LENGTH), MAX_CYCLE_LENGTH)
+    return round(sum(lengths) / len(lengths))
 
 
 # ---------------------------------------------------------------------------
@@ -412,8 +422,13 @@ def calculate_phase(
                 period_dur = ref_cycle.period_duration
                 period_known = True
 
+    # A finished cycle keeps its own length, so that past months don't get
+    # redrawn whenever the average moves; the current one is predicted.
+    closed = bool(past_cycles) and past_cycles[-1].end_date is not None
+    if not closed:
+        cycle_length = avg_cycle_length
+
     # Determine phase from day_in_cycle
-    cycle_length = avg_cycle_length
     ovulation_day = cycle_length - LUTEAL_PHASE_LENGTH
 
     phase = _day_to_phase(day_in_cycle, period_dur, ovulation_day, cycle_length)
@@ -581,6 +596,7 @@ async def calculate_calendar_month(
         current = date(year, month, d)
         day_in_cycle: int | None = None
         period_duration: int | None = None
+        cycle_length: int | None = None
         if cycles:
             info = calculate_phase(current, cycles, events)
             phase = info["phase"]
@@ -588,6 +604,7 @@ async def calculate_calendar_month(
             parent_phase = info["parent_phase"]
             day_in_cycle = info["day_in_cycle"]
             period_duration = info["period_duration"]
+            cycle_length = info["cycle_length"]
         else:
             phase = None
             confidence = 0.0
@@ -600,6 +617,7 @@ async def calculate_calendar_month(
             "events": events_by_date.get(current, []),
             "day_in_cycle": day_in_cycle,
             "period_duration": period_duration,
+            "cycle_length": cycle_length,
             "parent_phase": parent_phase,
             "has_journal": current in journal_dates,
             "has_partner_journal": current in partner_dates,

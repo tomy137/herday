@@ -51,7 +51,7 @@ Si l'app n'a pas encore assez de donnees, elle utilise les valeurs par defaut :
 - **Duree des regles** : 5 jours
 - **Phase luteale** : 14 jours (constante Ogino)
 
-Ces valeurs sont remplacees par les moyennes reelles de l'utilisatrice des que suffisamment de cycles sont enregistres.
+Ces valeurs sont remplacees par les moyennes reelles de l'utilisatrice des que des cycles sont enregistres : moyenne des **6 derniers** cycles mesures (deux debuts notes), pas de tout l'historique, pour suivre un changement de fond en quelques mois. La duree declaree a l'inscription compte tant qu'il y a moins de 6 cycles mesures et que son cycle est en cours. Un cycle termine garde sa vraie duree : les mois passes ne sont pas redessines quand la moyenne bouge.
 
 ---
 
@@ -94,7 +94,7 @@ Aucune etude trouvee ne montre que la duree des regles d'un cycle permet de pred
 
 1. Le moteur cree un nouveau cycle confirme avec `start_date = 1er mars`
 2. Si un cycle precedent existait, il est ferme : `end_date = 28 fevrier`, et sa longueur est calculee
-3. Le moteur calcule la duree moyenne des cycles connus
+3. Le moteur calcule la duree moyenne des 6 derniers cycles mesures
 4. La phase actuelle est recalculee pour le tableau de bord
 5. Le calendrier est mis a jour avec les nouvelles predictions
 

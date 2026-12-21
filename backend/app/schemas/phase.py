@@ -38,6 +38,8 @@ class CalendarDay(BaseModel):
     day_in_cycle: int | None = None
     # Length of the period of that day's cycle.
     period_duration: int | None = None
+    # Real length of a finished cycle, predicted one otherwise.
+    cycle_length: int | None = None
     parent_phase: str | None = None
     has_journal: bool = False
     # The partner shared a note that day (never set for a personal note alone).
