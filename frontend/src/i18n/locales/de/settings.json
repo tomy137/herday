@@ -21,14 +21,22 @@
   },
   "her_data": {
     "cycle_length": "Länge ihres Zyklus",
-    "contraception": "Hormonelle Verhütung",
+    "contraception": "Verhütung",
     "contraception_options": {
-      "non": "Nein",
-      "oui": "Ja",
+      "none": "Nicht angegeben",
+      "non": "Ohne Hormone (keine, Kondom, Kupferspirale…)",
+      "pilule_combinee": "Kombinationspille, Pflaster oder Ring",
+      "pilule_progestative": "Östrogenfreie Pille (Minipille)",
+      "sterilet_hormonal": "Hormonspirale",
+      "implant": "Implantat oder Spritze",
+      "oui": "Hormonell: bitte angeben, welche",
       "inconnu": "Weiß nicht"
     },
     "history": "Zyklusverlauf",
-    "history_hint": "Dauer und Korrektur der Periodendaten"
+    "history_hint": "Dauer und Korrektur der Periodendaten",
+    "contraception_hormonal": "Mit dieser Verhütung sagt der Kalender nichts über den Eisprung: Die App zeigt weder Phasen noch Eisprung, nur die Periode.",
+    "contraception_private": "Deine Antwort ändert nur deine eigene Anzeige.",
+    "contraception_private_her": "Deine Antwort ändert nur deine eigene Anzeige: Dein Partner oder deine Partnerin sieht sie nicht."
   },
   "about": {
     "philosophy": "Wie es funktioniert",
@@ -36,7 +44,9 @@
     "philosophy_hint": "Der Zyklus, die 4 Momente, das Vertrauen",
     "data": "Deine Daten",
     "data_hint": "Wo sie liegen, was gespeichert wird",
-    "data_body": "Deine Daten (Periodendaten, Notizen, Einstellungen) werden auf dem HerDays-Server gespeichert. Sie werden weder verkauft noch geteilt, und deine Notizen werden nicht automatisch ausgewertet. Du kannst jederzeit alles löschen, siehe unten."
+    "data_body": "Deine Daten (Periodendaten, Notizen, Einstellungen) werden auf dem HerDays-Server gespeichert. Sie werden weder verkauft noch geteilt, und deine Notizen werden nicht automatisch ausgewertet. Du kannst jederzeit alles löschen, siehe unten.",
+    "evidence": "Unsere Entscheidungen und die Studien dahinter",
+    "evidence_hint": "Was belegt ist und was nicht"
   },
   "language": {
     "label": "Sprache",
@@ -69,7 +79,7 @@
     },
     "labels_hint": {
       "discreet": "Neutrale Bezeichnungen: Dein Kalender zeigt nur „☀️ Phase A“ und „🌙 Phase B“.",
-      "explicit": "Klare Bezeichnungen (PMS & Periode / Fruchtbares Fenster) + Erinnerung am Vortag."
+      "explicit": "Klare Bezeichnungen (PMS & Periode / Rund um den Eisprung) + Erinnerung am Vortag."
     },
     "url_label": "Abonnement-Link",
     "copy": "Kopieren",
@@ -86,7 +96,7 @@
     "legend": {
       "title": "Wofür die beiden Phasen stehen",
       "a_name": "☀️ Phase A",
-      "a_body": "Präovulatorisch, dann Eisprung: das geschätzte fruchtbare Fenster in der Zyklusmitte.",
+      "a_body": "Präovulatorisch, dann geschätzter Eisprung: die Zyklusmitte, plus/minus einige Tage. Nicht als Verhütung verwenden.",
       "b_name": "🌙 Phase B",
       "b_body": "Prämenstruell (PMS), dann die Periode: das Ende eines Zyklus und der Anfang des nächsten.",
       "rest": "Dazwischen wird nichts angezeigt: Das sind die postmenstruelle Phase (direkt nach der Periode) und die postovulatorische Phase (direkt nach dem Eisprung)."

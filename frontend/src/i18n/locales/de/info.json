@@ -4,7 +4,7 @@
     "title": "Glossar",
     "cycle": {
       "term": "Menstruationszyklus",
-      "def": "Zeitraum vom ersten Tag der Periode bis zum Tag vor der nächsten Periode. Durchschnittlich 28 Tage (21 bis 35 je nach Frau)."
+      "def": "Vom ersten Tag der Periode bis zum Tag vor der nächsten. Meist zwischen 21 und 35 Tagen, im Schnitt 29 oder 30. Ein Zyklus von genau 28 Tagen ist etwa 1 von 8."
     },
     "menstruation": {
       "term": "Menstruation",
@@ -12,43 +12,43 @@
     },
     "post_menstrual": {
       "term": "Postmenstruelle Phase",
-      "def": "Direkt nach der Periode. Energie noch niedrig, aber stabil. Erholung läuft. Noch nicht auf dem Höhepunkt."
+      "def": "Direkt nach der Periode. Das Östradiol steigt wieder; viele Frauen fühlen sich besser, sobald die Schmerzen vorbei sind."
     },
     "pre_ovulatory": {
       "term": "Präovulatorische Phase",
-      "def": "Östrogen steigt deutlich, Energie kehrt zurück, Stimmung hebt sich. Der Körper bereitet den Eisprung vor."
+      "def": "Das Östradiol steigt deutlich, der Eisprung bereitet sich vor. Manche Frauen fühlen sich fitter, andere nicht."
     },
     "ovulation": {
       "term": "Eisprung",
-      "def": "Freisetzung einer Eizelle. Erfolgt etwa am Tag 14 eines 28-Tage-Zyklus. Maximale Fruchtbarkeit."
+      "def": "Freisetzung einer Eizelle, meist 12 bis 14 Tage vor der nächsten Periode. Der genaue Tag lässt sich nicht am Kalender ablesen."
     },
     "post_ovulatory": {
       "term": "Postovulatorische Phase",
-      "def": "Nach dem Eisprung steigt Progesteron. Stabile hohe Energie, konkrete Produktivität, Fokus nach innen."
+      "def": "Nach dem Eisprung steigt das Progesteron. Studien zeigen keine deutliche Veränderung der Stimmung."
     },
     "pre_menstrual": {
       "term": "Prämenstruelle Phase",
-      "def": "Letzte Tage vor der Periode. Progesteron fällt ab, PMS kann auftreten (Reizbarkeit, Müdigkeit, Empfindlichkeit)."
+      "def": "Letzte Tage vor der Periode: Die Hormone fallen ab. Ein Teil der Frauen hat PMS, andere merken nichts."
     },
     "pms": {
       "term": "PMS",
-      "def": "Prämenstruelles Syndrom. Reizbarkeit, Müdigkeit, Empfindlichkeit in den Tagen vor der Periode."
+      "def": "Prämenstruelles Syndrom: Reizbarkeit, Traurigkeit, Müdigkeit oder Spannungen im Körper, vor der Periode und oft noch an ihren ersten Tagen. Eine schwere Form (PMDS) betrifft etwa 2 bis 3 von 100 Frauen und ist behandelbar."
     },
     "ogino": {
-      "term": "Ogino-Methode",
-      "def": "Kalenderbasierte Berechnungsmethode. Prinzip: Die Lutealphase dauert immer etwa 14 Tage."
+      "term": "Kalendermethode (Ogino)",
+      "def": "Tage zählen, um den Eisprung zu schätzen. Das ist ein Richtwert, keine Messung: Die Zeit zwischen Eisprung und Periode ist von Frau zu Frau und von Zyklus zu Zyklus verschieden."
     },
     "estradiol": {
       "term": "Östradiol",
-      "def": "Das wichtigste Östrogen. Steigt in der Follikelphase bis zu einem Höhepunkt kurz vor dem Eisprung: Energie, Selbstvertrauen, Libido, Haut und Stimmung steigen. Fällt nach dem Eisprung."
+      "def": "Das wichtigste Östrogen. Steigt bis zu einem Höhepunkt kurz vor dem Eisprung, fällt ab und hat dann einen zweiten, kleineren Höhepunkt."
     },
     "progesterone": {
       "term": "Progesteron",
-      "def": "Dominiert die Lutealphase (nach dem Eisprung). Beruhigend und stabilisierend, bereitet die Gebärmutter vor. Sein Abfall am Zyklusende löst die Menstruation aus und trägt zum PMS bei."
+      "def": "Steigt nach dem Eisprung und bereitet die Gebärmutter vor. Sein Abfall am Zyklusende löst die Periode aus."
     },
     "lh": {
       "term": "LH — luteinisierendes Hormon",
-      "def": "Sein abrupter Anstieg löst den Eisprung aus (Freisetzung der Eizelle), etwa am Tag 14 eines 28-Tage-Zyklus."
+      "def": "Sein Anstieg löst den Eisprung aus. Ovulationstests messen dieses Hormon im Urin."
     },
     "fsh": {
       "term": "FSH — follikelstimulierendes Hormon",
@@ -57,9 +57,9 @@
   },
   "phases": {
     "title": "Phasenberechnung",
-    "ogino": "Der Motor verwendet die Ogino-Methode als Grundlage:",
-    "formula": "Eisprungtag = Zykluslänge − 14",
-    "example": "Beispiel: 28-Tage-Zyklus → Eisprung am Tag 14. 32-Tage-Zyklus → Eisprung am Tag 18.",
+    "ogino": "Die App zählt von der geschätzten nächsten Periode zurück. Der zentrale Richtwert:",
+    "formula": "Richtwert Eisprung = Zykluslänge − 14",
+    "example": "Bei einem 28-Tage-Zyklus fällt der Richtwert auf Tag 14, der Eisprung ist aber von Tag 12 bis Tag 19 möglich. Diese Spanne zeigt die App, und sie wird bei unregelmäßigen Zyklen breiter. Die Tage unten gelten für einen 28-Tage-Zyklus mit 5 Tagen Periode.",
     "breakdown": {
       "menstruation": {
         "name": "🌙 Menstruation",
@@ -74,7 +74,7 @@
         "days": "Tag 10 bis 11"
       },
       "ovulation": {
-        "name": "☀️ Eisprung",
+        "name": "☀️ Geschätzter Eisprung",
         "days": "Tag 12 bis 16"
       },
       "post_ovulatory": {
@@ -92,9 +92,9 @@
     "intro": "Das sind die Begriffe von Ärztinnen, Büchern und anderen Apps. HerDays teilt den Zyklus feiner auf, aber alles lässt sich zuordnen:",
     "in_app": "In HerDays:",
     "menstrual": "Die Periode: Die Gebärmutterschleimhaut wird abgestoßen. Östrogen und Progesteron sind am niedrigsten.",
-    "follicular": "Ein Follikel reift im Eierstock heran und das Östrogen steigt: Energie und Stimmung kommen zurück.",
-    "ovulatory": "Der LH-Anstieg setzt die Eizelle frei. Das ist das fruchtbare Fenster, mit Energie und Selbstvertrauen auf dem Höhepunkt.",
-    "luteal": "Der Gelbkörper bildet Progesteron: ein stabiles Plateau, dann fallen die Hormone am Ende der Phase ab, genau dort liegt das PMS.",
+    "follicular": "Ein Follikel reift im Eierstock heran und das Östrogen steigt. Dieser Teil des Zyklus schwankt in der Länge am meisten.",
+    "ovulatory": "Der LH-Anstieg setzt die Eizelle frei. Fruchtbar sind die 5 Tage davor und der Tag selbst.",
+    "luteal": "Der Gelbkörper bildet Progesteron, dann fallen die Hormone am Ende der Phase ab. Dann kann PMS auftreten.",
     "note": "Medizinisch beginnt die Follikelphase schon am ersten Tag der Periode und überschneidet sich daher mit der Menstruationsphase. Wie die meisten populären Bücher trennt HerDays sie, um näher an ihrem Erleben zu sein."
   },
   "confidence": {
@@ -113,21 +113,22 @@
         "condition": "1 bestätigter Zyklus"
       },
       "learning": {
-        "label": "Lernend",
+        "label": "Eingewöhnung",
         "condition": "2 bestätigte Zyklen"
       },
       "confident": {
-        "label": "Zuverlässig",
+        "label": "Verfeinert",
         "condition": "3+ bestätigte Zyklen"
       }
     },
-    "hint": "Je mehr Periodenbeginne du meldest, desto genauer werden die Vorhersagen. Die App funktioniert am besten nach 2-3 bestätigten Zyklen."
+    "hint": "Das Vertrauen bezieht sich auf das Datum der nächsten Periode, nicht auf den Eisprung. Es steigt mit der Zahl der eingetragenen Periodenbeginne und sinkt bei unregelmäßigen Zyklen. Das Maximum erreicht es nie: Ein Kalender kann immer um ein paar Tage danebenliegen."
   },
   "limits": {
     "title": "Einschränkungen",
     "not_medical": "Die App ersetzt keine ärztliche Betreuung und sollte nicht als Verhütungsmethode verwendet werden.",
-    "mood_weak": "Stimmungsbeobachtungen sind schwache Signale. Sie verfeinern das Vertrauen, verankern aber keine Daten.",
-    "irregular": "Unregelmäßige Zyklen verringern die Vorhersagegenauigkeit.",
-    "improves": "Die Genauigkeit verbessert sich mit der Zeit. Frühe Vorhersagen sind ungefähr."
-  }
+    "mood_weak": "Die Stimmung fließt nie in die Berechnung der Daten ein: Sie sagt zu wenig darüber, wo der Zyklus steht.",
+    "irregular": "Je unregelmäßiger die Zyklen, desto breiter die Spannen und desto geringer das Vertrauen.",
+    "improves": "Die Vorhersagen der nächsten Periode werden mit jedem eingetragenen Zyklus feiner. Die des Eisprungs bleiben breit: Das ist die Grenze des Kalenders."
+  },
+  "evidence_link": "Unsere Entscheidungen und die Studien dahinter"
 }

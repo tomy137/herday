@@ -21,14 +21,22 @@
   },
   "her_data": {
     "cycle_length": "Length of her cycle",
-    "contraception": "Hormonal contraception",
+    "contraception": "Contraception",
     "contraception_options": {
-      "non": "No",
-      "oui": "Yes",
+      "none": "Not specified",
+      "non": "No hormones (none, condom, copper IUD…)",
+      "pilule_combinee": "Combined pill, patch or ring",
+      "pilule_progestative": "Estrogen-free pill (progestogen-only)",
+      "sterilet_hormonal": "Hormonal IUD",
+      "implant": "Implant or injection",
+      "oui": "Hormonal: specify which one",
       "inconnu": "I don’t know"
     },
     "history": "Cycle history",
-    "history_hint": "Lengths, and correcting period dates"
+    "history_hint": "Lengths, and correcting period dates",
+    "contraception_hormonal": "With this contraception, a calendar says nothing about ovulation: the app will show neither phases nor ovulation, only the period.",
+    "contraception_private": "Your answer only changes your own display.",
+    "contraception_private_her": "Your answer only changes your own display: your partner doesn't see it."
   },
   "about": {
     "philosophy": "How it works",
@@ -36,7 +44,9 @@
     "philosophy_hint": "The cycle, the 4 moments, confidence",
     "data": "Your data",
     "data_hint": "Where it is, what is stored",
-    "data_body": "Your data (period dates, notes, settings) is stored on the HerDays server. It is never sold or shared, and no automatic analysis is run on your notes. You can delete everything at any time, below."
+    "data_body": "Your data (period dates, notes, settings) is stored on the HerDays server. It is never sold or shared, and no automatic analysis is run on your notes. You can delete everything at any time, below.",
+    "evidence": "Our choices, and the studies behind them",
+    "evidence_hint": "What is proven, what isn't"
   },
   "language": {
     "label": "Language",
@@ -69,7 +79,7 @@
     },
     "labels_hint": {
       "discreet": "Neutral labels: your calendar only shows “☀️ Period A” and “🌙 Period B”.",
-      "explicit": "Clear labels (PMS & Period / Fertile window) + a reminder the day before."
+      "explicit": "Clear labels (PMS & Period / Around ovulation) + a reminder the day before."
     },
     "url_label": "Subscription link",
     "copy": "Copy",
@@ -86,7 +96,7 @@
     "legend": {
       "title": "What each period stands for",
       "a_name": "☀️ Period A",
-      "a_body": "Pre-ovulatory, then ovulation: the estimated fertile window, mid-cycle.",
+      "a_body": "Pre-ovulatory, then estimated ovulation: mid-cycle, give or take a few days. Not to be used as contraception.",
       "b_name": "🌙 Period B",
       "b_body": "Pre-menstrual (PMS), then menstruation: the end of one cycle and the start of the next.",
       "rest": "In between, nothing is shown: these are the post-menstrual phase (right after menstruation) and the post-ovulatory phase (right after ovulation)."

@@ -4,7 +4,7 @@
     "eyebrow": "Bienvenue",
     "title": "Soyons honnêtes.",
     "body": "Le cycle de ta compagne, tu en sais quoi ? Une semaine par mois, ça fait mal… et c’est à peu près tout. Nous aussi, on en était là.",
-    "body2": "Pourtant, c’est hyper documenté : des semaines difficiles, d’autres où elle a une pêche d’enfer, et un avant-règles souvent plus dur que les règles elles-mêmes. Ça rythme sa vie, donc la vôtre.",
+    "body2": "Pourtant, il y a de quoi comprendre : des douleurs très fréquentes, des jours plus difficiles pour certaines, rien de spécial pour d'autres. Chaque femme a son propre cycle. Le but, c'est de connaître le sien.",
     "tagline": "Ses cycles, ta charge mentale.",
     "body3": "Les apps de suivi existent déjà, mais c’est elle qui fait tout et toi tu regardes. Ici, c’est toi qui prends ta part : tu observes, tu notes quand ça te paraît utile, et l’app te rappelle ce qui a marché la dernière fois. On lui demande seulement son accord.",
     "aside": "Les femmes à qui on en parle trouvent l’idée géniale. Les mecs disent « mouais ». Raison de plus.",
@@ -24,7 +24,7 @@
     "eyebrow": "Le cycle, simplement",
     "title": "Son cycle, comme une journée.",
     "body": "Quatre moments qui reviennent chaque mois. Touche-les pour les découvrir.",
-    "more_info": "Basé sur la littérature médicale. Le détail de chaque phase est dans l’app.",
+    "more_info": "Des repères, pas des règles : beaucoup de femmes ne ressentent pas ces différences. Les études derrière nos choix sont dans les Réglages.",
     "cta": "Continuer"
   },
   "step_obs": {
@@ -47,15 +47,9 @@
     "cta_next": "Continuer",
     "unknown": "Je ne sais pas encore",
     "unknown_hint": "Pas de souci : tu découvres l’app sans prévision. Dès que ses règles arrivent, un bouton sur l’accueil te permet de le noter, et le suivi démarre.",
-    "contraception_label": "Elle prend une contraception hormonale ?",
-    "contraception": {
-      "non": "Non",
-      "oui": "Oui",
-      "inconnu": "Je ne sais pas"
-    },
-    "contraception_hint": "Pilule, implant, anneau… bloquent souvent l’ovulation : les phases ne s’appliquent pas de la même façon. L’app te le rappellera.",
+    "contraception_label": "Sa contraception (facultatif)",
     "confidence_title": "Score de confiance.",
-    "confidence_body": "Il dit à quel point la prévision est fiable. Faible au début, il monte dès que tu confirmes deux débuts de règles."
+    "confidence_body": "Il dit à quel point la date des prochaines règles est sûre. Faible au début, il monte avec les débuts de règles notés, et baisse si les cycles sont irréguliers."
   },
   "step_partner": {
     "eyebrow": "Toi et elle",
@@ -84,30 +78,30 @@
   "moments": {
     "nuit": {
       "phases": "Pré-menstruelle puis règles · environ J23 → J5",
-      "body": "L’énergie baisse, puis les règles arrivent : fatigue, douleurs possibles, besoin de calme.",
+      "body": "Les jours avant les règles, puis les règles. Douleurs très fréquentes, fatigue possible, moral plus bas chez certaines femmes.",
       "posture": "Être patient, solide, fiable."
     },
     "aube": {
       "phases": "Post-menstruelle · environ J6 → J9",
-      "body": "La récupération. L’énergie revient doucement, l’humeur remonte.",
+      "body": "Les règles sont passées. Beaucoup de femmes se sentent mieux, chacune à son rythme.",
       "posture": "Être encourageant, léger."
     },
     "jour": {
       "phases": "Pré-ovulatoire puis ovulation · environ J10 → J16",
-      "body": "Le pic d’énergie et de confiance. Le bon moment pour les projets et les sorties à deux.",
+      "body": "L'ovulation approche, à une date qu'on ne peut qu'estimer. Certaines femmes se sentent plus en forme, d'autres ne voient pas de différence.",
       "posture": "Être coéquipier, présent, complice."
     },
     "crepuscule": {
       "phases": "Post-ovulatoire · environ J17 → J22",
-      "body": "Énergie stable, envie de concret et de se recentrer.",
-      "posture": "Être stable, concret."
+      "body": "Après l'ovulation. Rien de marquant ne ressort des études : c'est un bon moment pour prendre de l'avance.",
+      "posture": "Être stable, prévoyant."
     }
   },
   "step_tools": {
     "eyebrow": "Dernière étape",
     "title": "Garde un œil dessus, en toute discrétion.",
     "agenda_title": "Dans ton agenda",
-    "agenda_body": "Abonne ton agenda (Google, Apple, Outlook) depuis les réglages : deux repères neutres, « ☀️ Période A » (autour de l'ovulation) et « 🌙 Période B » (avant et pendant les règles). Pratique pour placer un week-end au bon moment, ou savoir quand elle aura besoin de plus de soutien.",
+    "agenda_body": "Abonne ton agenda (Google, Apple, Outlook) depuis les réglages : deux repères neutres, « ☀️ Période A » (autour de l'ovulation) et « 🌙 Période B » (avant et pendant les règles). Des repères pour anticiper, à quelques jours près.",
     "widget_title": "Le widget",
     "widget_body": "Le cadran sur ton écran d’accueil : appui long, « + », puis HerDays.",
     "later": "Tu peux faire tout ça plus tard, dans les réglages."

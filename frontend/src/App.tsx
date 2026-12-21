@@ -18,6 +18,7 @@ import Login from './pages/Login';
 import Verify from './pages/Verify';
 import Welcome from './pages/Welcome';
 import Invite from './pages/Invite';
+import Evidence from './pages/Evidence';
 import Help from './pages/Help';
 import ConsentLocked from './components/space/ConsentLocked';
 
@@ -115,6 +116,7 @@ function AppRoutes() {
           <Route path="/notes/:who" element={<Notes />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/info" element={<Info />} />
+          <Route path="/choix" element={<Evidence />} />
           <Route path="/aide" element={<HerRoute><Help /></HerRoute>} />
         </Route>
       </Routes>

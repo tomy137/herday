@@ -12,6 +12,7 @@ import { syncPhaseToWidget } from '../native/widgetBridge';
 import Header from '../components/layout/Header';
 import EchoCard from '../components/home/EchoCard';
 import CycleDial from '../components/home/CycleDial';
+import Forecast from '../components/home/Forecast';
 import FlatCycleChart from '../components/home/FlatCycleChart';
 import PeriodPrompt from '../components/home/PeriodPrompt';
 import PeriodEndSheet from '../components/cycle/PeriodEndSheet';
@@ -22,6 +23,7 @@ import BottomSheet from '../components/ui/BottomSheet';
 import ConfidenceBadge from '../components/ui/ConfidenceBadge';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../contexts/AuthContext';
+import { isHormonal } from '../lib/contraception';
 import { usePartner } from '../lib/partner';
 import { MAX_PERIOD_DAYS, periodEndDate } from '../lib/cycles';
 import { capitalize, firstSentence } from '../lib/text';
@@ -50,6 +52,8 @@ export default function Home() {
   const { user } = useAuth();
   const isHer = user?.role === 'menstruating';
   const partner = usePartner();
+  // Hormonal contraception: the calendar says nothing about phases, so neither do we.
+  const phasesHidden = isHormonal(user?.contraception);
   const { who: partnerWho, context: partnerContext } = partner.vars;
   const phaseContent = (p: Phase) => ({
     short: tPhases(`${p}.short`),
@@ -83,7 +87,7 @@ export default function Home() {
     const span = phase === 'menstruation' ? phaseInfo.period_duration : Math.max(1, band.to - band.from + 1);
     const idx = Math.min(span, Math.max(1, span - (phaseInfo.phase_ends_in ?? 1) + 1));
     void syncPhaseToWidget({
-      phase: phaseInfo.system_state === 'unknown' ? 'unknown' : phaseInfo.phase,
+      phase: phasesHidden || phaseInfo.system_state === 'unknown' ? 'unknown' : phaseInfo.phase,
       phaseLabel: tPhases(`${phase}.short`),
       dayInCycle: phaseInfo.day_in_cycle,
       cycleLength: phaseInfo.cycle_length,
@@ -92,7 +96,7 @@ export default function Home() {
       periodDuration: phaseInfo.period_duration,
       tipTitle: posture.slice(0, 3).join(' · '),
       tipBody: tPhases(`${phase}.bio`),
-      systemState: phaseInfo.system_state,
+      systemState: phasesHidden ? 'unknown' : phaseInfo.system_state,
       posture,
       range: tPhases(`${phase}.range`),
       phaseSpan: span,
@@ -104,7 +108,7 @@ export default function Home() {
       postureLabel: tPhases('labels.she_needs_you_to_be', { who: partnerWho, context: partnerContext }).replace(/\s*:\s*$/, ''),
       medicalLabel: tPhases(`medical.${PHASE_PARENT[phase]}`),
     });
-  }, [tPhases, partnerWho, partnerContext]);
+  }, [tPhases, partnerWho, partnerContext, phasesHidden]);
 
   const load = useCallback(async () => {
     try {
@@ -315,12 +319,16 @@ export default function Home() {
           </div>
         </div>
 
-        {user?.contraception === 'oui' && (
-          <div className="rounded-[16px] border border-warm-300 px-4 py-3 text-[13px] leading-snug text-ink-soft">
-            {tCommon('home.contraception')}
+        {phasesHidden ? (
+          <div className="flex flex-col gap-3 rounded-[20px] bg-warm-100 px-4 py-4">
+            <div className="text-[18px] font-bold leading-tight text-ink">{tCommon('home.hormonal_title')}</div>
+            <p className="text-[13.5px] leading-relaxed text-ink-soft">
+              {tCommon(`home.hormonal.${user?.contraception ?? 'oui'}`)} {tCommon('home.hormonal_body')}
+            </p>
+            <Forecast info={info} ovulation={false} />
           </div>
-        )}
-
+        ) : (
+          <>
         <CycleDial
           dayInCycle={info.day_in_cycle}
           cycleLength={info.cycle_length}
@@ -349,13 +357,18 @@ export default function Home() {
           <div className="mt-3">
             <FlatCycleChart dayInCycle={info.day_in_cycle} cycleLength={info.cycle_length} phase={phase} periodDuration={info.period_duration} />
           </div>
+          <div className="mt-3 border-t border-warm-300 pt-3">
+            <Forecast info={info} ovulation />
+          </div>
         </div>
+          </>
+        )}
 
         {/* Her private check-in (never rendered, never fetched on the partner's side). */}
         {isHer && <WellbeingCard />}
         {isHer && user && <SharingReminder userId={user.id} />}
 
-        <div className="rounded-[20px] bg-warm-100 px-4 py-4">
+        {!phasesHidden && <div className="rounded-[20px] bg-warm-100 px-4 py-4">
           {isHer && (
             <div className="mb-1 text-[11.5px] text-warm-500">{tSpace('her_view.posture_eyebrow')}</div>
           )}
@@ -373,7 +386,7 @@ export default function Home() {
           >
             {tCommon('home.understand')} →
           </button>
-        </div>
+        </div>}
 
         {periodSpotlight && (
           <PeriodPrompt

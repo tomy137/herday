@@ -150,6 +150,15 @@ export default function Info() {
           </div>
         ))}
       </section>
+
+      <button
+        type="button"
+        onClick={() => navigate('/choix')}
+        className="hd-card flex min-h-[52px] w-full items-center justify-between text-left"
+      >
+        <span className="text-[15px] text-ink">{t('evidence_link')}</span>
+        <span className="text-warm-500" aria-hidden="true">→</span>
+      </button>
     </div>
   );
 }

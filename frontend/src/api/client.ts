@@ -298,6 +298,11 @@ export interface PhaseInfo {
   next_period_duration: number;
   /** Start of the cycle in progress; null once overdue. */
   cycle_start: string | null;
+  /** Ranges, never a single day; null once the cycle is overdue. */
+  ovulation_from: string | null;
+  ovulation_to: string | null;
+  next_period_from: string | null;
+  next_period_to: string | null;
   tips: string[];
   parent_phase: string | null;
 }
@@ -311,6 +316,7 @@ export interface CalendarDay {
   period_duration: number | null;
   /** Real length of a finished cycle, predicted one otherwise. */
   cycle_length: number | null;
+  ovulation_possible: boolean;
   parent_phase: string | null;
   has_journal: boolean;
   /** The partner shared a note that day. */
@@ -397,7 +403,9 @@ export interface InviteInfo {
 
 export type Pronouns = 'elle' | 'il' | 'iel';
 export type ExpertiseLevel = 'decouverte' | 'bases' | 'expert';
-export type Contraception = 'non' | 'oui' | 'inconnu';
+/** « oui » is the former answer, without the method. */
+export type Contraception =
+  | 'non' | 'pilule_combinee' | 'pilule_progestative' | 'sterilet_hormonal' | 'implant' | 'oui' | 'inconnu';
 
 export interface UserUpdate {
   locale?: string;

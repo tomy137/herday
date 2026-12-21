@@ -81,9 +81,9 @@ export const PASTILLE_GLYPHS: Record<PastilleId, string> = {
  */
 export const PHASE_RANGES_28: Record<Phase, { from: number; to: number }> = {
   menstruation: { from: 1, to: 5 },
-  post_menstrual: { from: 6, to: 10 },
-  pre_ovulatory: { from: 11, to: 13 },
-  ovulation: { from: 14, to: 16 },
+  post_menstrual: { from: 6, to: 9 },
+  pre_ovulatory: { from: 10, to: 11 },
+  ovulation: { from: 12, to: 16 },
   post_ovulatory: { from: 17, to: 22 },
   pre_menstrual: { from: 23, to: 28 },
 };

@@ -29,39 +29,6 @@
     "sat": "Sat",
     "sun": "Sun"
   },
-  "phases": {
-    "menstruation": {
-      "name": "Period",
-      "season": "Winter",
-      "desc": "Fatigue, cramps, need for rest. Be the guardian of rest."
-    },
-    "post_menstrual": {
-      "name": "Post-menstrual",
-      "season": "Thaw",
-      "desc": "Recovery, flat but stable energy. Stay attentive without overloading."
-    },
-    "pre_ovulatory": {
-      "name": "Pre-ovulatory",
-      "season": "Spring",
-      "desc": "Rising energy, drive to act. Launch projects with her."
-    },
-    "ovulation": {
-      "name": "Ovulation",
-      "season": "Summer",
-      "desc": "Peak energy and confidence. Connect and be flirty."
-    },
-    "post_ovulatory": {
-      "name": "Post-ovulatory",
-      "season": "Late Summer",
-      "desc": "Stable energy, productivity, focus. Good time for concrete work."
-    },
-    "pre_menstrual": {
-      "name": "Pre-menstrual",
-      "season": "Autumn",
-      "desc": "Turbulence zone (PMS). Patience and empathy."
-    }
-  },
-  "legend_ovulation": "Ovulation (estimated)",
   "prev_month": "Previous month",
   "next_month": "Next month",
   "swipe_hint": "Swipe to change month",
@@ -106,5 +73,7 @@
     },
     "log_dates": "Log the dates",
     "add": "Add a past period"
-  }
+  },
+  "ovulation_possible": "Ovulation possible: one of these days, but no one can say which.",
+  "hormonal": "With hormonal contraception, only the period is shown."
 }

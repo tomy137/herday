@@ -21,14 +21,22 @@
   },
   "her_data": {
     "cycle_length": "Longueur de son cycle",
-    "contraception": "Contraception hormonale",
+    "contraception": "Contraception",
     "contraception_options": {
-      "non": "Non",
-      "oui": "Oui",
+      "none": "À préciser",
+      "non": "Aucune hormone (rien, préservatif, stérilet au cuivre…)",
+      "pilule_combinee": "Pilule classique, patch ou anneau",
+      "pilule_progestative": "Pilule sans œstrogène (progestative)",
+      "sterilet_hormonal": "Stérilet hormonal",
+      "implant": "Implant ou injection",
+      "oui": "Hormonale : préciser laquelle",
       "inconnu": "Je ne sais pas"
     },
     "history": "Historique des cycles",
-    "history_hint": "Durées, et correction des dates de règles"
+    "history_hint": "Durées, et correction des dates de règles",
+    "contraception_hormonal": "Avec cette contraception, le calendrier ne dit rien de l'ovulation : l'app n'affichera ni phases ni ovulation, seulement les règles.",
+    "contraception_private": "Ta réponse ne règle que ton affichage.",
+    "contraception_private_her": "Ta réponse ne règle que ton affichage : ton ou ta partenaire ne la voit pas."
   },
   "about": {
     "philosophy": "Comment ça marche",
@@ -36,7 +44,9 @@
     "philosophy_hint": "Le cycle, les 4 moments, la confiance",
     "data": "Tes données",
     "data_hint": "Où elles sont, ce qui est stocké",
-    "data_body": "Tes données (dates de règles, notes, réglages) sont stockées sur le serveur de HerDays. Elles ne sont ni revendues ni partagées, et aucune analyse automatique n’est faite sur tes notes. Tu peux tout supprimer à tout moment, ci-dessous."
+    "data_body": "Tes données (dates de règles, notes, réglages) sont stockées sur le serveur de HerDays. Elles ne sont ni revendues ni partagées, et aucune analyse automatique n’est faite sur tes notes. Tu peux tout supprimer à tout moment, ci-dessous.",
+    "evidence": "Nos choix, études à l'appui",
+    "evidence_hint": "Ce qui est prouvé, ce qui ne l'est pas"
   },
   "language": {
     "label": "Langue",
@@ -69,7 +79,7 @@
     },
     "labels_hint": {
       "discreet": "Libellés neutres : ton agenda affiche seulement « ☀️ Période A » et « 🌙 Période B ».",
-      "explicit": "Libellés clairs (SPM & Règles / Fenêtre fertile) + rappel la veille."
+      "explicit": "Libellés clairs (SPM & Règles / Autour de l'ovulation) + rappel la veille."
     },
     "url_label": "Lien d'abonnement",
     "copy": "Copier",
@@ -86,7 +96,7 @@
     "legend": {
       "title": "À quoi correspond chaque période",
       "a_name": "☀️ Période A",
-      "a_body": "Pré-ovulatoire, puis ovulation : la fenêtre fertile estimée, en milieu de cycle.",
+      "a_body": "Pré-ovulatoire, puis ovulation estimée : le milieu de cycle, à quelques jours près. À ne pas utiliser comme contraception.",
       "b_name": "🌙 Période B",
       "b_body": "Pré-menstruelle (SPM), puis les règles : la fin d'un cycle et le début du suivant.",
       "rest": "Entre les deux, rien n'est affiché : ce sont les phases post-menstruelle (juste après les règles) et post-ovulatoire (juste après l'ovulation)."

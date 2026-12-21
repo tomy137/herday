@@ -35,19 +35,19 @@
   "menstruation": {
     "name": "Menstrual phase",
     "short": "Menstruation",
-    "range": "Days 1 to 5",
+    "range": "About 3 to 7 days",
     "posture": [
       "SOLID",
       "RELIABLE",
       "LOW-KEY",
       "LOGISTICAL"
     ],
-    "bio": "Sharp drop in progesterone and estradiol. Bleeding, shedding of the uterine lining. Energy at its lowest. Pain is possible (cramps, lower-back pain, migraines). The body calls for withdrawal, warmth, and slowing down. Mood varies a lot from person to person. As for thinking, studies show no solid difference from one phase to another: no more and no less clear-headed than on any other day.",
+    "bio": "Estrogen and progesterone are at their lowest: the lining of the uterus is shed, which is the bleeding. Pain is very common (cramps, lower back, sometimes migraine), and tiredness often comes with it. Mood varies a lot from one person to another: for some women, a low mood that started before the period lasts into its first days. As for thinking, studies show no solid difference between phases: neither more nor less clear-headed than any other day.",
     "advised": [
       "Take over the logistics without making it an event. Cooking, shopping, kids, errands, basic housework. You just do it, you don't ask whether you can help.",
-      "Anticipate her comfort. Hot-water bottle ready, blanket, warm herbal tea, her usual painkiller within reach if she takes any. No need to ask every time.",
-      "Respect the withdrawal without taking it personally. If she wants to be alone in another room, it's physiological, not a rejection of the relationship.",
-      "Believe the pain. No minimizing. If she says it hurts, it hurts.",
+      "Think about pain. Heat (a hot-water bottle) and her usual painkiller, if she takes one, are among the things that help most. Keep them within reach, no need to ask every time.",
+      "Respect her wish for quiet, if she has one, without taking it personally. Wanting to be alone in another room is not a rejection of the couple.",
+      "Believe the pain. If she says it hurts, it hurts. Pain that keeps her from living normally isn't “normal”: it's a good reason to talk to a doctor or a midwife.",
       "Quality presence rather than quantity. A herbal tea brought in silence is worth more than a long conversation.",
       "Run the household without talking about it. No expecting thanks, no post-period recap of \"I handled everything while you were out of it.\"",
       "Schedule gently. No socially high-intensity events this week if you can move them. No surprise guests.",
@@ -58,7 +58,6 @@
       "\"Is it your period?\" as the automatic explanation for the slightest behavior.",
       "\"You'll feel better tomorrow.\" Minimizing disguised as reassurance.",
       "Compensating for your own worry by talking a lot. You can do the opposite: be present and silent.",
-      "Making yourself tired or sick at exactly the same time. A common phenomenon: without meaning to, many men slow down when their partner slows down. Something to watch for in your own behavior.",
       "Trying to \"perk her up\" with an energizing activity. Surprise outing, late dinner, lively evening: not the moment.",
       "Initiating intimacy on the assumption that she's \"not really in the mood, but still.\" Gentle pressure is still pressure. If she initiates, accept; otherwise, don't push.",
       "Talking about her cycle as a malfunction. \"How many more days have you got?\" files her period under \"problem to be finished.\"",
@@ -75,20 +74,20 @@
       "CURIOUS",
       "EASYGOING"
     ],
-    "bio": "The period is ending, estradiol begins to rise gently. Energy returns but stays low in the first days — it's a gradient, not a switch. Recovery in progress. Mood lifts, projects start reappearing in her mind, but the body isn't at its peak yet. A phase often underestimated because it's less spectacular than the ones that follow.",
+    "bio": "The period ends and estradiol rises again. Many women feel better once the pain and bleeding are over; others notice no difference. There is no set date for being back on form: look at how she is, not at the number of days.",
     "advised": [
-      "Be available without being pushy. She's coming back. She may want to share, plan, dream out loud. Listen without solving immediately.",
+      "Be available without being pushy. If she feels like sharing, planning or dreaming out loud: listen without fixing things right away.",
       "Show curiosity about her ideas. \"Where are you at on X?\", \"Have you thought about it more?\" — inviting her to unfold without pushing her to conclude.",
       "Pick up the decisions you parked. If you set a topic aside during the period, this is a good time to revisit it. Not all at once.",
       "Take back a normal share of the tasks. You're no longer in \"I handle everything\" mode; you become an equal partner again.",
-      "Initiate small, light things. A coffee together, a walk, a film — not an expedition. Recovery is gradual.",
+      "Suggest small, light things. A coffee together, a walk, a film. And if she wants more, follow her lead.",
       "Take care of yourself too. You may have held the fort for a week. You're allowed to breathe now that she's coming back.",
-      "Keep an eye on residual fatigue. If the period was heavy, recovery can take 3 to 4 days after the bleeding stops."
+      "Keep an eye on tiredness. A heavy or painful period can leave its mark: ask her whether she has recovered. Tiredness that comes back every cycle is worth a medical appointment."
     ],
     "discouraged": [
-      "Assuming she's \"at 100%\" the moment the period ends. The energy peak is still ahead.",
+      "Assuming she's “at 100%” the moment the period ends, or on the contrary that she's still tired. Ask.",
       "Dumping everything you parked on her. \"Right, now we need to talk about A, B, C, D...\"",
-      "Comparing her current energy to her energy at the last ovulation. \"You were more fun last week.\"",
+      "Comparing her energy with another week. “You were more fun last time.”",
       "Making her feel she owes you something for what you handled during the period. The \"I was a saint\" feeling is the enemy of the relationship.",
       "Being too protective now. She's taking the reins back, let her.",
       "Scheduling a big evening on the 3rd day post-period because \"it should be fine by now.\" Better to ask her."
@@ -97,90 +96,89 @@
   "pre_ovulatory": {
     "name": "Pre-ovulatory phase",
     "short": "Pre-ovulatory",
-    "range": "2 to 3 days before ovulation",
+    "range": "The days before the estimated ovulation",
     "posture": [
       "TEAMMATE",
       "AVAILABLE",
       "CURIOUS ABOUT HER IDEAS",
       "ACTION-DRIVEN"
     ],
-    "bio": "Estradiol rising steeply, sometimes fast. This is the run-up. High self-confidence, reduced sensitivity to fear, easier risk-taking, peak productivity. Several things in parallel, energy that can seem inexhaustible. Skin, tone, and sleep often at their best. This \"cocktail\" is highly valued socially but can be tiring for those around her who struggle to keep up.",
+    "bio": "Estradiol rises sharply. Many women feel fitter and in a better mood around this time; others see no difference. Studies show no solid change in focus, creativity or athletic performance from one phase to another.",
     "advised": [
       "Play as a team. Ask her what she wants to tackle, offer to take on what you can so she can focus on what truly matters to her.",
-      "Take over low-value tasks. While she builds, you keep the machine running — a high-return investment.",
+      "Take on your share of the thankless tasks. It frees up time for what matters to her, and that goes for the whole year.",
       "Take a genuine interest in her projects. \"What are you trying to build?\", \"What's missing?\"",
-      "Keep up the pace or step back gracefully. If she's in tornado mode and you need a break, just say so: \"I love what you're doing, I need 10 minutes.\"",
-      "Plan together, if she feels like it. Holidays, big purchases, couple projects: the energy is often there.",
-      "A difficult topic to raise? Ask her first whether it's a good time. The energy often helps, but it's a tendency, not a rule.",
-      "Exercise together. The body responds well, and so does the mood.",
+      "Keep up, or simply say you need a breather. If she has energy to spare and you need a break: “I love what you're doing, I need 10 minutes.”",
+      "Plan together, if she feels like it. Holidays, big purchases, projects as a couple: her wish makes it the right moment, not the date.",
+      "A difficult topic to raise? Ask her first whether it's a good time. No phase has been shown to be better than another for that.",
+      "Exercise together, if she feels like it.",
       "Encourage without overdoing it. You don't need to be more enthusiastic than she is; you can just be steady and present."
     ],
     "discouraged": [
-      "Slowing the momentum. If she's fast, don't ask her to \"tone it down\" — she's not anxious, she's energized.",
-      "Wanting cuddles when she wants to act. Needs diverge; respect the direction.",
-      "Taking sharp phrases personally. \"No, not now,\" \"Later\": it's not rejection, it's focus. Social skills aren't at their peak in this phase.",
-      "Planning her schedule for her. \"You should rest a bit\" lands badly when she feels able to move mountains.",
+      "Holding her back. If she's moving fast, don't ask her to “slow down”.",
+      "Insisting when you don't want the same thing. You want a cuddle, she wants to get things done: it happens, and it's not against you.",
+      "Taking a “not now” or a “later” personally. It isn't necessarily a rejection: ask when would be a good time.",
+      "Deciding for her. “You should rest a bit” rarely goes down well when nobody asked.",
       "Quietly competing. If you feel small next to her energy, that's not her problem, that's your issue to handle.",
-      "Piling on non-urgent emotional demands. Keep your own small topics for later; raise the big ones calmly if you want to address them.",
-      "Assuming she'll finish everything she started. Some of it will fade in the next phase. That's normal."
+      "Expecting a drive you read about in an app. If she's tired this week, she's tired."
     ]
   },
   "ovulation": {
-    "name": "Ovulatory phase",
-    "short": "Ovulation",
-    "range": "Estimated fertile window, 5 days centered on day (L-14)",
+    "name": "Around ovulation",
+    "short": "Estimated ovulation",
+    "range": "A landmark of about 5 days, give or take a few",
     "posture": [
       "PRESENT",
       "CONNECTED",
-      "PLAYFUL",
-      "LIGHT-HEARTED"
+      "ATTENTIVE",
+      "PLAYFUL"
     ],
-    "bio": "Peak estrogen, LH surge (which triggers ovulation), small testosterone peak (libido, combativeness, memory). Maximum fertile window (worth knowing if contraception relies on other methods). The face is measurably more symmetrical, the voice often slightly higher. Energy stays high but no longer accelerates: an open, social, pleasant plateau. Empathy, seeking connection, enjoyment of the senses. It's the most socially valued phase, sometimes too much: don't make it the \"norm\" of the relationship.",
+    "bio": "Estrogen peaks, then LH, which triggers ovulation. No one can tell which day from a calendar, so the app shows a range. Fertility covers the 5 days before ovulation and the day itself; since the date is uncertain, never rely on it as contraception. Desire rises slightly on average around this time, with big differences between women. It may be different for her: what counts is what she wants.",
     "advised": [
       "Full presence, not distracted presence. Eye contact, attention, listening. No second screen during a dinner with her.",
-      "Initiate or welcome intimacy. Libido is physiologically at its peak. A good window to reinvest in the sexual dimension if it has faded.",
+      "Welcome intimacy if she wants it, and suggest without insisting. No date replaces what she feels like today.",
       "Schedule quality couple time. Dinner out, a walk, a long conversation. Not a fully booked shared agenda every day of the week.",
-      "Be connected and playful. Humor, gentle teasing, shared pleasure. This is the phase where the couple has the most room to laugh.",
+      "Be connected and playful. Humor, gentle teasing, shared fun.",
       "Observational compliments, not flattering ones. \"There's something about you today\" rather than \"you're gorgeous\" — the first observes, the second evaluates.",
       "A sensitive topic for the couple? Pick a calm moment together and check that she's up for it. How she feels that day matters, not the calendar.",
-      "If contraception matters: talk about it explicitly and early in the window. Not in the heat of the moment.",
-      "Welcome her openness to others without jealousy. She's not trying to seduce the world, she's open to the world. Different."
+      "If contraception matters: talk about it clearly, together, beforehand. Not in the heat of the moment, and without relying on the app's dates.",
+      "Be glad about what she feels like doing, including what doesn't involve you: friends, outings, projects."
     ],
     "discouraged": [
-      "Taking the openness for granted. The \"reproductive cost\" comes into play: selectivity is sharper during ovulation, not weaker. Openness is not a blank check.",
-      "Turning the window into sexual pressure. \"It's now or never this week,\" said jokingly, is still pressure.",
-      "Cramming the week with work and commitments. You miss the most precious slot in the couple's cycle.",
-      "Being absent or busy. Absence at this moment stings harder than in other phases.",
-      "Offloading the couple's social load onto her. If you know she's in a social phase, don't delegate all the appointments to her because \"you're not too available.\"",
-      "Assuming this is the normal state and the other phases are \"lesser.\" Every phase is precious; ovulation is just the most spectacular. Ranking it implicitly tells her she's worth less the other weeks."
+      "Taking possible desire for consent. Possible desire is never consent.",
+      "Turning a date into sexual pressure. “It's now or never this week”, even as a joke, is still pressure.",
+      "Telling her about her fertility as if it were news to her. It's her body, and it's only an estimate.",
+      "Expecting more enthusiasm than usual. Many women feel no difference at all.",
+      "Leaving the couple's social life to her. Organizing outings and appointments is shared work, whatever the week.",
+      "Assuming this is the normal state and the other weeks are “less”. Ranking the phases tells her she's worth less the rest of the month."
     ]
   },
   "post_ovulatory": {
     "name": "Post-ovulatory phase",
     "short": "Post-ovulatory",
-    "range": "Luteal plateau, after ovulation",
+    "range": "After the estimated ovulation",
     "posture": [
       "STEADY",
       "CONCRETE",
       "CONSTRUCTIVE",
       "PRACTICAL"
     ],
-    "bio": "Progesterone rising, estrogen in a second, more modest peak. Energy is still high but gradually turns inward. Focus improves, and so does attention to detail. This is often the most productive window for fundamental matters — less spectacular than the pre-ovulatory phase, but deeper. Mood is generally stable. A slight social slowdown in favor of a return to herself.",
+    "bio": "Progesterone rises and estrogen has a second, smaller peak. Studies show no marked change in mood or focus around this time. Appetite goes up slightly on average.",
     "advised": [
-      "Match her calm, steady rhythm. No racing, no stopping. A cruising pace that holds.",
-      "Help her finish what's been started. This is the time to execute decisions made earlier. You can carry part of the execution drive.",
+      "Keep a steady rhythm. No racing, no stopping: a pace that lasts.",
+      "Help her finish what's been started, if she'd like that. Ask her what would take the most off her plate this week.",
       "Stable routines. Weeknight dinners, walks, rituals that hold. No upheaval.",
-      "Concrete solutions rather than airy ideas. If she raises a problem, offer an action rather than a grand philosophical reflection.",
+      "If she brings up a problem, ask what she'd like: someone to listen, or practical help.",
       "Practical tenderness. A small, regular gesture is worth more than a grand, occasional one.",
-      "Respect the growing need for focus. If her head is in a project, don't pull her out for nothing."
+      "Get ahead. Meals, shopping, calendar: if the days before her period are hard for her, what's done now will make them lighter."
     ],
     "discouraged": [
       "Dragging her into your own whims. If you get a sudden urge, you handle it on your own.",
-      "Expecting the same social openness as during ovulation. It'll be surprising, then frustrating.",
-      "Surprising her with a major change of plan. She's in execution mode; the unexpected costs more than elsewhere.",
+      "Expecting the same mood as the week before. Nothing says it will change, nothing says it will stay.",
+      "Changing an important plan at the last minute without talking to her. That goes for the whole year.",
       "Unloading your unresolved problems on her. You can talk about them, but don't turn her into the after-sales service for your moods.",
-      "Becoming passive-aggressive when she's focused on her own goals. It's not disinterest in the relationship; it's a work phase.",
-      "Asking her to plan the month's social life. She's in gradual withdrawal, that's not her slot."
+      "Sulking when she's busy with her own goals. It isn't a lack of interest in the couple.",
+      "Leaving her to plan the month's social life alone."
     ]
   },
   "pre_menstrual": {
@@ -193,30 +191,30 @@
       "LISTENING",
       "NON-REACTIVE"
     ],
-    "bio": "Progesterone dropping, estrogen in a second decline, immune defenses at a low. This is the most emotionally demanding phase for many women — not because it's \"a hassle,\" but because perception sharpens and the lenient filter that softened things lifts. A more demanding, sometimes darker, view of people and projects; fine-grained detection of what's wrong; high creativity; marked physical and emotional sensitivity. Urges to sort, clean, and rearrange. The \"premenstrual strategy\": a biological tendency to amplify a partner's flaws after several non-fertile cycles. Worth knowing, so as not to take it literally.",
+    "bio": "Estrogen and progesterone drop before the period. For some women these days are harder: lower mood, irritability, tiredness, poorer sleep, tension in the body. Others notice nothing. When there is a dip, it often lasts into the period. Criticism voiced now can be just as justified as at any other time. And if, every month, these days keep her from living normally, treatments exist: it's worth talking to a doctor.",
     "advised": [
       "Be patient. Truly patient. The defensive reflex is the enemy. A harsh remark does not call for an immediate response.",
       "Acknowledge without arguing. \"I hear you. I want to come back to it with a clear head, let's keep it for next week.\" That's a sentence to memorize.",
-      "Take over even more. The nervous system is taxed, immunity is low, fatigue is coming. The more you lighten the logistics, the more she saves for what matters.",
-      "Anticipate physical fragility. Don't invite someone who's sick to dinner, don't push her toward an event where she'll have to perform.",
-      "Receive the reproaches without latching onto them. Note them mentally, bring them back up in ten days. If there's a real basis (there often is), it will remain. If it was amplification, it will pass.",
-      "If you messed up during the cycle, this is when it resurfaces. Apologize early. Not in after-sales-service mode — sincerely.",
+      "Lighten the logistics, especially if she's tired or in pain. Meals, shopping, children: whatever you take on, she no longer has to think about.",
+      "Ask before adding anything. An invitation, an evening out, a big event: check that she wants it, and leave her room to say no.",
+      "Take her criticism seriously. Listen, take note, and come back to it: being said this week doesn't make it count less.",
+      "If you messed up, apologize early. Not in customer-service mode: sincerely.",
       "Respect the need for solitude or creation. If she withdraws into a creative project, a big clear-out, a solo sport: support her without commenting.",
       "Unconditional, discreet affection. No grand displays, but steady presence. A short voice message, a tea brought over, a sweet note left behind.",
-      "Help her spot what really isn't working in her life without offering a solution. The pre-menstrual filter is a problem detector; you need to listen to what it says, without acting on it in the moment.",
+      "If she talks about what isn't right in her life, really listen, without offering a solution right away.",
       "Take what she says seriously, without deciding for her. If the topic is heavy and nothing is urgent, suggest coming back to it with a rested mind too: \"I hear you. Shall we talk about it again in a few days?\""
     ],
     "discouraged": [
       "\"It's your hormones.\" Probably the worst sentence in the whole cycle. Dismissive, infantilizing.",
       "\"You're in your PMS.\" A variant of the previous one, same effect. To be banned.",
-      "Arguing point by point against the criticism. You'll amplify what was already amplified.",
+      "Arguing point by point. Winning an argument never soothed anyone.",
       "Trying to \"perk her up\" with logic or good cheer. Both slide off and come back like a boomerang.",
       "Demanding a heavy decision when she's exhausted or on edge. Resignation, moving house, a big purchase: if nothing is urgent, give yourselves a few days.",
-      "Taking the jabs as a measure of your personal worth. The filter is biological and often partly real; but the amplification doesn't define you.",
-      "Withdrawing your affection because she's \"hard to deal with.\" This is precisely when withdrawal does the most damage.",
-      "Initiating intimacy without a clear signal from her. Tactile sensitivity varies, libido is generally lower.",
-      "Starting a big argument over an old topic. If you have a fundamental issue to address, wait for the follicular phase or ovulation.",
-      "Tracing everything back to the cycle. If she reproaches you for something specific, that reproach may be true. The cycle amplifies; it doesn't always invent."
+      "Taking a jab as a verdict on you. You can say it hurt, calmly, and listen to what was behind it.",
+      "Withdrawing your affection because the mood is tense. That's often when it matters.",
+      "Initiating intimacy without a clear signal from her. Desire is often slightly lower on average these days, but she's the one who knows.",
+      "Starting a big argument over an old topic. Wait for a calm moment, and ask her if it's a good one.",
+      "Tracing everything back to the cycle. If she criticizes something specific, talk about that thing, not about her hormones."
     ]
   },
   "dial": {

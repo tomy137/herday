@@ -43,11 +43,11 @@
     "correct_start": "Periodenbeginn korrigieren"
   },
   "confidence": {
-    "unknown": "Noch keine Daten — melde ein erstes Ereignis",
-    "estimating": "Sehr grobe Schatzung — wenig Informationen",
-    "partial": "Grobe Schatzung — basierend auf 1 Zyklus",
-    "learning": "Gute Schatzung — basierend auf 2 Zyklen",
-    "confident": "Zuverlassige Schatzung — basierend auf 3+ Zyklen",
+    "unknown": "Noch keine Daten: Trage einen ersten Periodenbeginn ein",
+    "estimating": "Nächste Periode: sehr grobe Schätzung, wenig Informationen",
+    "partial": "Nächste Periode: grobe Schätzung, nur 1 Zyklus",
+    "learning": "Nächste Periode: erste Schätzung, 2 Zyklen",
+    "confident": "Nächste Periode: verfeinerte Schätzung, 3 Zyklen oder mehr",
     "short": "Vertrauen"
   },
   "loading": "Wird geladen...",
@@ -64,7 +64,15 @@
     "title": "Heute",
     "day": "Tag {{day}} von {{length}}",
     "understand": "Diesen Moment verstehen",
-    "contraception": "Unter hormoneller Verhütung ist der Eisprung oft unterdrückt: Diese Phasen sind Orientierung, keine Vorhersage."
+    "hormonal_title": "Keine Phasen anzuzeigen",
+    "hormonal_body": "Die App behält Periode, Vorhersage und Notizbuch bei, ohne den Rest zu erraten. Am besten ist es immer noch, zu fragen, wie es geht.",
+    "hormonal": {
+      "pilule_combinee": "Bei Kombinationspille, Pflaster oder Ring ist der Eisprung fast immer unterdrückt.",
+      "pilule_progestative": "Bei einer östrogenfreien Pille ist der Eisprung mit Desogestrel fast immer unterdrückt, mit anderen seltener.",
+      "sterilet_hormonal": "Mit einer Hormonspirale haben viele Frauen weiterhin einen Eisprung, aber der Kalender kann nicht sagen, wann.",
+      "implant": "Bei Implantat oder Spritze haben wir keine ausreichend solide Studie, um Phasen zu schätzen.",
+      "oui": "Unter hormoneller Verhütung lassen sich die Phasen nicht am Kalender schätzen."
+    }
   },
   "period_end": {
     "enter": "Ende der Periode eintragen",
@@ -84,5 +92,10 @@
     "future": "Das Datum darf nicht in der Zukunft liegen.",
     "too_close": "Dieses Datum liegt zu nah an einem anderen Periodenbeginn (weniger als 18 Tage). Bitte prüfen.",
     "too_old": "Dieses Datum liegt zu weit zurück: Prüfe das Jahr."
+  },
+  "forecast": {
+    "ovulation": "Eisprung möglich",
+    "period": "Nächste Periode",
+    "hint": "Geschätzte Spannen, keine Gewissheiten. Nie als Verhütung verwenden."
   }
 }

@@ -29,39 +29,6 @@
     "sat": "Sa",
     "sun": "So"
   },
-  "phases": {
-    "menstruation": {
-      "name": "Periode",
-      "season": "Der Winter",
-      "desc": "Müdigkeit, Krämpfe, Ruhebedürfnis. Sei der Hüter der Ruhe."
-    },
-    "post_menstrual": {
-      "name": "Postmenstruell",
-      "season": "Das Tauwetter",
-      "desc": "Erholung, flache aber stabile Energie. Aufmerksam bleiben, nicht überladen."
-    },
-    "pre_ovulatory": {
-      "name": "Präovulatorisch",
-      "season": "Der Frühling",
-      "desc": "Steigende Energie, Tatendrang. Starte Projekte mit ihr."
-    },
-    "ovulation": {
-      "name": "Eisprung",
-      "season": "Der Sommer",
-      "desc": "Höchste Energie und Selbstvertrauen. Verbinden und verführen."
-    },
-    "post_ovulatory": {
-      "name": "Postovulatorisch",
-      "season": "Spätsommer",
-      "desc": "Stabile Energie, Produktivität, Fokus. Gute Zeit für Konkretes."
-    },
-    "pre_menstrual": {
-      "name": "Prämenstruell",
-      "season": "Der Herbst",
-      "desc": "Turbulenzzone (PMS). Geduld und Empathie."
-    }
-  },
-  "legend_ovulation": "Eisprung (geschätzt)",
   "prev_month": "Vorheriger Monat",
   "next_month": "Nächster Monat",
   "swipe_hint": "Wischen, um den Monat zu wechseln",
@@ -106,5 +73,7 @@
     },
     "log_dates": "Daten eintragen",
     "add": "Frühere Periode hinzufügen"
-  }
+  },
+  "ovulation_possible": "Eisprung möglich: an einem dieser Tage, an welchem, kann niemand sagen.",
+  "hormonal": "Bei hormoneller Verhütung wird nur die Periode angezeigt."
 }

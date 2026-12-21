@@ -8,6 +8,8 @@ import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today, monthKey, parseDate } from '../lib/date-utils';
 import { PHASE_HEX, PHASE_SOFT_HEX, PHASE_INK_HEX, PHASE_ZONE, ZONE_INK_HEX, withAlpha } from '../constants/phases';
 import { PHASE_ORDER } from '../constants/phase-meta';
+import { useAuth } from '../contexts/AuthContext';
+import { isHormonal } from '../lib/contraception';
 import { usePartner } from '../lib/partner';
 import { calendarView, inSamePhaseStretch } from '../lib/calendar';
 import Header from '../components/layout/Header';
@@ -66,7 +68,12 @@ export default function Calendar() {
   const now = today();
   const todayStr = formatDate(now);
   const { year, month, day: selectedDay } = calendarView(searchParams, todayStr);
-  const [days, setDays] = useState<CalendarDay[]>([]);
+  const [monthDays, setDays] = useState<CalendarDay[]>([]);
+  // Hormonal contraception: only the period can be shown.
+  const phasesHidden = isHormonal(useAuth().user?.contraception);
+  const days = phasesHidden
+    ? monthDays.map((d) => (d.phase === 'menstruation' ? d : { ...d, phase: null, ovulation_possible: false }))
+    : monthDays;
   const [loading, setLoading] = useState(true);
   const [hasData, setHasData] = useState(true);
   const [info, setInfo] = useState<PhaseInfo | null>(null);
@@ -115,8 +122,8 @@ export default function Calendar() {
 
   const symbolFor = (day: CalendarDay): SymbolKey | null => {
     if (day.phase === 'menstruation') return 'drop';
+    if (day.ovulation_possible) return 'sun';
     if (day.phase === 'pre_menstrual') return 'wave';
-    if (day.phase === 'ovulation' && day.day_in_cycle === (day.cycle_length ?? 28) - 14) return 'sun';
     return null;
   };
 
@@ -150,7 +157,7 @@ export default function Calendar() {
     { phase: 'menstruation', symbol: 'drop', label: tPhases('menstruation.short') },
     { phase: 'post_menstrual', symbol: null, label: tPhases('post_menstrual.short') },
     { phase: 'pre_ovulatory', symbol: null, label: tPhases('pre_ovulatory.short') },
-    { phase: 'ovulation', symbol: 'sun', label: t('legend_ovulation') },
+    { phase: 'ovulation', symbol: null, label: tPhases('ovulation.short') },
     { phase: 'post_ovulatory', symbol: null, label: tPhases('post_ovulatory.short') },
     { phase: 'pre_menstrual', symbol: 'wave', label: tPhases('pre_menstrual.short') },
   ];
@@ -265,7 +272,7 @@ export default function Calendar() {
 
             {/* Legend */}
             <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-              {legend.map((l) => (
+              {legend.filter((l) => !phasesHidden || l.phase === 'menstruation').map((l) => (
                 <button
                   key={l.phase}
                   type="button"
@@ -284,6 +291,15 @@ export default function Calendar() {
                 </button>
               ))}
             </div>
+
+            {phasesHidden ? (
+              <p className="text-[12.5px] leading-snug text-ink-soft">{t('hormonal')}</p>
+            ) : (
+              <p className="flex items-center gap-2 text-[12px] leading-snug text-ink-soft">
+                <DaySymbol name="sun" color="var(--color-ink-soft)" size={14} />
+                {t('ovulation_possible')}
+              </p>
+            )}
 
             {/* Whose note is whose, once both sides write */}
             {days.some((d) => d.has_partner_journal) && (
@@ -348,7 +364,7 @@ export default function Calendar() {
             </button>
 
             {/* Complete card of the selected (or current) phase, then the science */}
-            {effectivePhase && info && (
+            {effectivePhase && info && !phasesHidden && (
               <>
                 <PhaseCard phase={effectivePhase} info={info} current={inTodayStretch} />
                 <div className="rounded-[20px] bg-warm-100 px-2 pb-2 pt-3.5">

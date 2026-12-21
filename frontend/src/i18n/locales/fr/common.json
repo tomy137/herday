@@ -43,11 +43,11 @@
     "correct_start": "Corriger le début des règles"
   },
   "confidence": {
-    "unknown": "Pas encore de données — signale un premier événement",
-    "estimating": "Estimation très approximative — basée sur peu d'infos",
-    "partial": "Estimation approximative — basée sur 1 seul cycle",
-    "learning": "Bonne estimation — basée sur 2 cycles",
-    "confident": "Estimation fiable — basée sur 3+ cycles",
+    "unknown": "Pas encore de données : signale un premier début de règles",
+    "estimating": "Prochaines règles : estimation très approximative, peu d'infos",
+    "partial": "Prochaines règles : estimation approximative, 1 seul cycle",
+    "learning": "Prochaines règles : première estimation, 2 cycles",
+    "confident": "Prochaines règles : estimation affinée, 3 cycles ou plus",
     "short": "Confiance"
   },
   "loading": "Chargement...",
@@ -64,7 +64,15 @@
     "title": "Aujourd’hui",
     "day": "J{{day}} sur {{length}}",
     "understand": "Comprendre ce moment",
-    "contraception": "Sous contraception hormonale, l’ovulation est souvent bloquée : ces phases sont des repères, pas une prévision."
+    "hormonal_title": "Pas de phases à afficher",
+    "hormonal_body": "L'app garde les règles, les prévisions et le carnet, sans deviner le reste. Le mieux reste de demander comment ça va.",
+    "hormonal": {
+      "pilule_combinee": "Sous pilule classique, patch ou anneau, l'ovulation est presque toujours bloquée.",
+      "pilule_progestative": "Sous pilule sans œstrogène, l'ovulation est presque toujours bloquée avec le désogestrel, moins souvent avec les autres.",
+      "sterilet_hormonal": "Avec un stérilet hormonal, beaucoup de femmes ovulent encore, mais le calendrier ne permet pas de dire quand.",
+      "implant": "Avec un implant ou une injection, nous n'avons pas d'étude assez solide pour estimer les phases.",
+      "oui": "Sous contraception hormonale, le calendrier ne permet pas d'estimer les phases."
+    }
   },
   "period_end": {
     "enter": "Noter la fin des règles",
@@ -84,5 +92,10 @@
     "future": "La date ne peut pas être dans le futur.",
     "too_close": "Cette date est trop proche d'un autre début de règles (moins de 18 jours). Vérifie la date.",
     "too_old": "Cette date est trop ancienne : vérifie l'année."
+  },
+  "forecast": {
+    "ovulation": "Ovulation possible",
+    "period": "Prochaines règles",
+    "hint": "Plages estimées, pas des certitudes. À ne jamais utiliser comme contraception."
   }
 }

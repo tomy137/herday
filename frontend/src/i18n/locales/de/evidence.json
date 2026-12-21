@@ -1,0 +1,130 @@
+{
+  "title": "Unsere Entscheidungen und die Studien dahinter",
+  "intro": "HerDays trifft auf jedem Bildschirm Entscheidungen: was berechnet, was gesagt, was weggelassen wird. Hier sind die wichtigsten, mit den Studien, die sie stützen, und mit dem, was diese nicht beweisen.",
+  "what": "In der App",
+  "why": "Was Studien sagen",
+  "limit": "Was wir nicht wissen",
+  "studies": "Quellen",
+  "levels": {
+    "solid": "Gut belegt",
+    "probable": "Wahrscheinlich",
+    "choice": "Unsere Entscheidung"
+  },
+  "levels_hint": {
+    "solid": "Mehrere seriöse Studien weisen in dieselbe Richtung.",
+    "probable": "Studien weisen in diese Richtung, mit Grenzen oder Unterschieden.",
+    "choice": "Eine Gestaltungsentscheidung. Studien stützen sie, beweisen sie aber nicht."
+  },
+  "read": {
+    "full": "vollständig gelesen",
+    "partial": "teilweise gelesen",
+    "abstract": "nur Zusammenfassung"
+  },
+  "funding": {
+    "clearblue": "vom Hersteller von Clearblue finanziert",
+    "oura": "Autoren bei Oura angestellt",
+    "natural_cycles": "Autoren mit Verbindung zu Natural Cycles",
+    "apple": "Apple ist an der Studie beteiligt",
+    "organon": "Koautor mit Verbindung zu einem Pillenhersteller",
+    "industry": "viele Studien von der Industrie finanziert"
+  },
+  "groups": {
+    "compute": "Was die App berechnet",
+    "say": "Was die App sagt und was nicht",
+    "share": "Zu zweit"
+  },
+  "method_title": "Wie wir gearbeitet haben",
+  "method": "Wir haben 107 Artikel zusammengetragen: 47 vollständig, 17 teilweise und 43 als Zusammenfassung gelesen. Wir haben Übersichtsarbeiten und große Studien bevorzugt und Verbindungen zu Unternehmen vermerkt. Wir sind keine Ärzte, und noch hat keine medizinische Fachperson diese Texte geprüft. Das ist keine wissenschaftliche Übersichtsarbeit, und wir können uns irren.",
+  "choices": {
+    "ranges": {
+      "title": "Spannen, nie ein einzelner Tag",
+      "what": "Eisprung und nächste Periode werden als Zeitraum von mehreren Tagen angezeigt.",
+      "why": "Bei einem 28-Tage-Zyklus stimmt der beste geschätzte Tag für den Eisprung nur etwa in einem von fünf Fällen. Um in 9 von 10 Fällen richtigzuliegen, braucht es ein Fenster von 8 Tagen. Selbst bei regelmäßigen Zyklen ist die fruchtbare Zeit schwer vorherzusagen.",
+      "limit": "Die 8 Tage stammen aus Urintests bei Freiwilligen. Der Eisprung kann auch außerhalb liegen oder ausbleiben."
+    },
+    "own_cycles": {
+      "title": "Ihre Zyklen, nicht der Durchschnitt",
+      "what": "Die Vorhersagen stützen sich auf ihre letzten 6 eingetragenen Zyklen, und die Spanne wird breiter, wenn ihre Zyklen schwanken.",
+      "why": "Etwa 1 von 8 Zyklen dauert 28 Tage. Bei 4 von 10 Frauen schwankt die Länge um mehr als 7 Tage. Bei derselben Frau beträgt die übliche Abweichung zwischen 35 und 39 Jahren etwa 4 Tage, vor 20 und nach 45 mehr.",
+      "limit": "Die Zahl 6 ist unsere Entscheidung: genug, um zu glätten, wenig genug, um einer Veränderung zu folgen. Die Berechnung der Breite ebenso. Das Alter berücksichtigt die App nicht."
+    },
+    "moments": {
+      "title": "Vier Momente, wie ein Tag",
+      "what": "Nacht, Morgen, Tag und Abend fassen sechs feinere Phasen zusammen.",
+      "why": "Die Abfolge der Hormone ist gut bekannt. Aber keine Studie bestätigt diese Einteilung oder ein Empfinden, das alle Frauen in jedem Moment teilen.",
+      "limit": "Es ist ein Bild zur Orientierung. Die taggenauen Grenzen zwischen den Momenten sind eine Konvention."
+    },
+    "landmark": {
+      "title": "Der Richtwert: 14 Tage vor der Periode",
+      "what": "Die Zyklusmitte liegt 14 Tage vor dem Ende des Zyklus. Die Spanne für den Eisprung reicht weiter zum Ende hin.",
+      "why": "Zwischen Eisprung und Periode finden Studien im Schnitt 12 bis 14 Tage, je nach Messmethode. Das schwankt von Frau zu Frau und auch bei derselben Frau.",
+      "limit": "Ein Richtwert von 12 oder 13 Tagen wäre vielleicht etwas genauer. Der Gewinn wäre klein neben der Unsicherheit: Deshalb zeigt die App eine Spanne."
+    },
+    "period_length": {
+      "title": "Die Dauer der Periode ändert nichts am Rest",
+      "what": "Das Ende der Periode einzutragen korrigiert diesen Zyklus, ohne die nächste Periode oder den Eisprung zu verschieben.",
+      "why": "Die Zykluslänge hängt vor allem davon ab, was vor dem Eisprung geschieht. Der Zusammenhang mit der Dauer der Periode ist winzig. Diese ist recht stabil: Nur bei etwa 1 von 9 Frauen schwankt sie um mehr als 3 Tage.",
+      "limit": "Wir haben keine Studie gefunden, die diese Frage direkt prüft."
+    },
+    "contraception": {
+      "title": "Nach der Verhütungsmethode fragen",
+      "what": "Bei einer hormonellen Methode zeigt die App weder Phasen noch Eisprung.",
+      "why": "Mit der Kombinationspille oder Desogestrel haben sehr wenige Frauen einen Eisprung, je nach Pille 1 bis 5 %. Mit anderen östrogenfreien Pillen sind es mehr als 4 von 10, mit einer Hormonspirale die Mehrheit. Der kleine Anstieg des Verlangens in der Zyklusmitte zeigt sich unter hormoneller Verhütung nicht.",
+      "limit": "Zu Implantat und Spritze haben wir keine Studie herangezogen: Im Zweifel behauptet die App nichts."
+    },
+    "not_birth_control": {
+      "title": "Niemals Verhütung",
+      "what": "Die App erinnert überall daran, wo ein Zeitraum für den Eisprung angezeigt wird.",
+      "why": "Mit einer Methode fester Tage sind nach einem Jahr üblicher Anwendung 11 bis 14 von 100 Frauen schwanger. Fruchtbare Tage liegen auch bei regelmäßigen Zyklen außerhalb der erwarteten Daten.",
+      "limit": "Methoden, die Temperatur und Zervixschleim messen, schneiden besser ab, aber HerDays misst nichts."
+    },
+    "mood": {
+      "title": "Stimmung: eine Möglichkeit, keine Regel",
+      "what": "Die App sagt „manche Frauen“ und verweist dich immer an sie.",
+      "why": "Von 47 Studien finden etwa 4 von 10 keinen Zusammenhang zwischen Stimmung und Zyklus. Wenn es ihn gibt, sinkt die Stimmung vor allem vor der Periode und oft währenddessen. Eine schwere Form, PMDS, betrifft etwa 2 bis 3 von 100 Frauen.",
+      "limit": "Diese Studien messen Durchschnitte. Nichts ersetzt, was sie über ihr Befinden sagt."
+    },
+    "thinking": {
+      "title": "Nichts über Intelligenz oder Leistung",
+      "what": "Keine Ratschläge wie „produktive Woche“ oder „schlechter Moment für Entscheidungen“.",
+      "why": "Eine Übersicht mit fast 4.000 Frauen findet im Laufe des Zyklus keine belastbare Veränderung von Gedächtnis, Aufmerksamkeit oder Kreativität. Beim Sport ist der Unterschied im Schnitt vernachlässigbar.",
+      "limit": "Schmerzen und Müdigkeit dagegen können Arbeit oder Studium erschweren. Darüber sollte man sprechen."
+    },
+    "pain": {
+      "title": "Schmerzen ernst nehmen",
+      "what": "Den Schmerz glauben, Wärme und ihr gewohntes Schmerzmittel anbieten und sagen, wann ärztlicher Rat nötig ist.",
+      "why": "Etwa 7 von 10 jungen Frauen haben eine schmerzhafte Periode. Entzündungshemmer helfen ungefähr jeder zweiten Frau, ein Placebo weniger als jeder fünften. Wärme und regelmäßige Bewegung helfen wahrscheinlich. Bis zur Diagnose einer Endometriose vergehen im Schnitt 5 bis 12 Jahre.",
+      "limit": "Entzündungshemmer sind nicht für alle geeignet: in der Apotheke oder ärztlich beraten lassen."
+    },
+    "desire": {
+      "title": "Verlangen: was sie möchte, nicht das Datum",
+      "what": "Die App spricht von einem kleinen durchschnittlichen Anstieg und erinnert daran, dass mögliches Verlangen nie eine Zustimmung ist.",
+      "why": "Das Verlangen steigt in der Zyklusmitte leicht, mit großen Unterschieden zwischen Frauen. Nichts deutet darauf hin, dass Partner diese Zeit bemerken.",
+      "limit": "Ein Durchschnitt sagt nichts darüber, was sie heute möchte."
+    },
+    "removed": {
+      "title": "Was wir entfernt haben",
+      "what": "Das symmetrischere Gesicht, die höhere Stimme, die schwächere Immunabwehr, die Idee, Vorwürfe vor der Periode seien biologisch bedingt.",
+      "why": "Diese Ideen sind weit verbreitet, stammen aber aus sehr kleinen Studien, einer nie geprüften Hypothese oder widersprüchlichen Ergebnissen.",
+      "limit": "Ein fehlender Beweis ist kein Beweis, dass es keine Wirkung gibt. Aber darauf baut man keine Ratschläge."
+    },
+    "partner": {
+      "title": "Ein Platz für den Partner oder die Partnerin",
+      "what": "Konkrete Gesten, ein Notizbuch und ein Verbot von „das sind deine Hormone“.",
+      "why": "In einer kleinen Studie unterschätzen Männer die körperlichen Symptome ihrer Partnerin. In Interviews hilft oder verletzt es, das prämenstruelle Syndrom zu benennen, je nachdem, wie es gesagt wird. Eine gemeinsam besuchte Paartherapie scheint nach Aussage der Teilnehmerinnen die Beziehung zu verbessern.",
+      "limit": "Keine Studie beweist, dass eine App wie HerDays Paaren hilft oder Symptome verringert. Wir hoffen es, können es aber nicht behaupten."
+    },
+    "consent": {
+      "title": "Sie behält die Kontrolle",
+      "what": "Ihre Zustimmung wird eingeholt, sie wählt, was sie teilt, und kann den Zugang jederzeit entziehen.",
+      "why": "In einer kleinen Umfrage möchten 73 %, dass die Nutzerin entscheidet, was geteilt wird. Und Telefone werden manchmal genutzt, um eine Partnerin zu überwachen oder zu kontrollieren.",
+      "limit": "Eine Zustimmung per E-Mail hält niemanden auf, der betrügen will. Keine Studie hat diesen Schutz in einer Zyklus-App geprüft."
+    },
+    "checkin": {
+      "title": "„Und du, geht es dir gut?“",
+      "what": "Einige Fragen nach dem Vorbild des Violentomètre, eines französischen Sensibilisierungswerkzeugs, nur für dich sichtbar, die zu menschlicher Hilfe führen.",
+      "why": "Das Violentomètre dient der Sensibilisierung und ist kein validierter Test. Und Fragen zu stellen reicht nicht, um Gewalt zu verringern: Es zählt die menschliche Hilfe.",
+      "limit": "Die Alarmschwelle (eine ernste oder drei beunruhigende Situationen) ist unsere Entscheidung. Keine Studie hat sie validiert."
+    }
+  }
+}

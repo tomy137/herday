@@ -34,19 +34,19 @@
   "menstruation": {
     "name": "Phase menstruelle",
     "short": "Menstruation",
-    "range": "Jours 1 à 5",
+    "range": "Environ 3 à 7 jours",
     "posture": [
       "SOLIDE",
       "FIABLE",
       "DISCRET",
       "LOGISTIQUE"
     ],
-    "bio": "Chute brutale de progestérone et d'œstradiol. Saignement, desquamation utérine. Énergie au plus bas. Douleurs possibles (crampes, lombaires, migraines). Le corps appelle au repli, à la chaleur, au ralentissement. Côté humeur, c'est très variable d'une personne à l'autre. Côté réflexion, les études ne montrent pas de différence solide d'une phase à l'autre : ni plus ni moins lucide qu'un autre jour.",
+    "bio": "Œstrogènes et progestérone sont au plus bas : la muqueuse de l'utérus s'élimine, c'est le saignement. Les douleurs sont très fréquentes (crampes, bas du dos, parfois migraine) et la fatigue va souvent avec. L'humeur est très variable d'une personne à l'autre : chez une partie des femmes, un moral bas commencé avant les règles se prolonge les premiers jours. Côté réflexion, les études ne montrent pas de différence solide d'une phase à l'autre : ni plus ni moins lucide qu'un autre jour.",
     "advised": [
       "Décharger la logistique sans en faire un événement. Cuisine, courses, enfants, démarches, ménage de base. Tu fais, tu ne demandes pas si tu peux aider.",
-      "Anticiper le confort. Bouillotte prête, plaid, tisane chaude, antalgique habituel à portée si elle en prend. Pas besoin de demander à chaque fois.",
-      "Respecter le repli sans le prendre pour toi. Si elle veut être seule dans une autre pièce, c'est physiologique, pas un rejet du couple.",
-      "Croire la douleur. Pas de minimisation. Si elle dit qu'elle a mal, elle a mal.",
+      "Penser à la douleur. La chaleur (bouillotte) et son antalgique habituel, si elle en prend, font partie de ce qui aide le mieux. Garde-les à portée, pas besoin de demander à chaque fois.",
+      "Respecter son envie de calme, si elle en a une, sans la prendre pour toi. Vouloir être seule dans une autre pièce n'est pas un rejet du couple.",
+      "Croire la douleur. Si elle dit qu'elle a mal, elle a mal. Une douleur qui l'empêche de vivre normalement n'est pas « normale » : c'est une bonne raison d'en parler à un ou une médecin, ou à une sage-femme.",
       "Présence de qualité plutôt que de quantité. Une tisane apportée en silence vaut mieux qu'une longue conversation.",
       "Tenir la maison sans en parler. Pas d'attente de remerciement, pas de bilan post-règles « j'ai géré pendant que tu ».",
       "Programmer doux. Pas d'événements à haute intensité sociale dans la semaine si tu peux les déplacer. Pas d'invités surprise.",
@@ -57,7 +57,6 @@
       "« C'est tes règles ? » comme explication automatique du moindre comportement.",
       "« Tu seras mieux demain. » Minimisation déguisée en réconfort.",
       "Compenser ton inquiétude en parlant beaucoup. Tu peux faire l'inverse : être présent et silencieux.",
-      "Te rendre toi-même fatigué ou malade pile à ce moment. Phénomène fréquent : sans le faire exprès, beaucoup d'hommes ralentissent quand leur compagne ralentit. À surveiller dans ta propre observation.",
       "Tenter de la « remonter » avec une activité dynamisante. Sortie surprise, restaurant tardif, soirée animée : pas le moment.",
       "Initier une relation intime en partant du principe qu'elle « n'est pas trop dans le délire mais bon ». La pression douce reste une pression. Si elle initie, accepte ; sinon, n'insiste pas.",
       "Parler de son cycle comme d'un dysfonctionnement. « Tu en as encore pour combien de jours ? » place les règles dans la case « problème à terminer ».",
@@ -74,20 +73,20 @@
       "CURIEUX",
       "LÉGER"
     ],
-    "bio": "Les règles s'achèvent, l'œstradiol commence à remonter doucement. L'énergie revient mais reste basse les premiers jours — c'est un gradient, pas un interrupteur. Récupération en cours. L'humeur s'éclaircit, les projets recommencent à apparaître dans sa tête, mais le corps n'est pas encore au pic. Période souvent sous-estimée parce qu'elle est moins spectaculaire que les phases suivantes.",
+    "bio": "Les règles s'achèvent et l'œstradiol remonte. Beaucoup de femmes se sentent mieux une fois les douleurs et les saignements passés ; d'autres ne remarquent aucune différence. Il n'y a pas de date de reprise : regarde comment elle va, pas le nombre de jours.",
     "advised": [
-      "Être disponible sans être pressant. Elle revient. Elle peut avoir envie de partager, de planifier, de rêver à voix haute. Écoute sans solutionner immédiatement.",
+      "Être disponible sans être pressant. Si elle a envie de partager, de planifier, de rêver à voix haute : écoute sans solutionner immédiatement.",
       "Montrer de la curiosité pour ses idées. « Tu en es où sur X ? », « Tu y as encore pensé ? » — l'inviter à dérouler sans la pousser à conclure.",
       "Reprendre les décisions parquées. Si vous avez parqué un sujet pendant les règles, c'est un bon moment pour le reprendre. Pas tout d'un coup.",
       "Reprendre une part normale des tâches. Tu n'es plus en mode « je gère tout » ; tu redeviens un partenaire à parts égales.",
-      "Initier de petites choses légères. Un café ensemble, une promenade, un film — pas une expédition. La récupération est progressive.",
+      "Proposer de petites choses légères. Un café ensemble, une promenade, un film. Et si elle a envie de plus, suis-la.",
       "Prendre soin de toi aussi. Tu as peut-être tenu une semaine. Tu as le droit de souffler maintenant qu'elle revient.",
-      "Garder un œil sur la fatigue résiduelle. Si les règles ont été intenses, la récupération peut prendre 3 à 4 jours après la fin des saignements."
+      "Garder un œil sur la fatigue. Des règles abondantes ou douloureuses peuvent laisser des traces : demande-lui si elle a récupéré. Une fatigue qui revient à chaque cycle vaut une consultation."
     ],
     "discouraged": [
-      "Supposer qu'elle est « à 100 % » dès la fin des règles. Le pic d'énergie est encore à venir.",
+      "Supposer qu'elle est « à 100 % » dès la fin des règles, ou au contraire qu'elle est encore fatiguée. Demande.",
       "Lui balancer tout ce que tu as parqué. « Bon maintenant il faut qu'on parle de A, B, C, D… »",
-      "Comparer son énergie actuelle à celle de l'ovulation passée. « T'étais plus drôle la semaine dernière. »",
+      "Comparer son énergie à celle d'une autre semaine. « T'étais plus drôle la dernière fois. »",
       "Lui faire sentir qu'elle te doit quelque chose pour ce que tu as géré pendant les règles. Le ressenti « j'ai été un saint » est l'ennemi du couple.",
       "Être trop protecteur maintenant. Elle reprend la main, laisse-la.",
       "Programmer une grosse soirée le 3ᵉ jour post-règles parce que « ça devrait aller maintenant ». Préfère lui demander."
@@ -96,90 +95,89 @@
   "pre_ovulatory": {
     "name": "Phase pré-ovulatoire",
     "short": "Pré-ovulatoire",
-    "range": "2 à 3 jours avant l'ovulation",
+    "range": "Les jours qui précèdent l'ovulation estimée",
     "posture": [
       "COÉQUIPIER",
       "DISPONIBLE",
       "CURIEUX DE SES IDÉES",
       "DANS L'ACTION"
     ],
-    "bio": "Œstradiol en montée franche, parfois rapide. C'est la prise d'élan. Confiance en soi élevée, sensibilité à la peur diminuée, prise de risque facilitée, productivité maximale. Plusieurs choses en parallèle, énergie qui peut sembler intarissable. Peau, tonus, sommeil souvent au mieux. Le « cocktail » est très valorisé socialement mais peut être fatigant pour l'entourage qui peine à suivre.",
+    "bio": "L'œstradiol monte franchement. Beaucoup de femmes se sentent plus en forme et de meilleure humeur à cette période ; d'autres ne voient pas de différence. Les études ne montrent pas de changement solide de la concentration, de la créativité ou de la performance sportive selon la phase.",
     "advised": [
       "Jouer en équipe. Demande-lui sur quoi elle veut frapper, propose de prendre ce que tu peux pour qu'elle se concentre sur ce qui compte vraiment pour elle.",
-      "Décharger les tâches à faible valeur. Pendant qu'elle construit, tu fais tourner la machine — c'est un investissement à fort retour.",
+      "Prendre ta part des tâches ingrates. Ça libère du temps pour ce qui compte pour elle, et ça vaut toute l'année.",
       "S'intéresser sincèrement à ses projets. « Tu cherches à construire quoi ? », « Qu'est-ce qui te manque ? »",
-      "Suivre le rythme ou s'effacer avec grâce. Si elle est en mode tornade et que tu as besoin de pause, dis-le simplement : « j'adore ce que tu fais, j'ai besoin de 10 minutes ».",
-      "Planifier ensemble, si elle en a envie. Vacances, gros achats, projets de couple : l'énergie est souvent au rendez-vous.",
-      "Un sujet difficile à aborder ? Demande-lui d'abord si c'est le bon moment. L'énergie aide souvent, mais c'est une tendance, pas une règle.",
-      "Sport en commun. Le corps répond bien, l'humeur aussi.",
+      "Suivre le rythme ou dire simplement que tu souffles. Si elle a de l'énergie à revendre et que tu as besoin d'une pause : « j'adore ce que tu fais, j'ai besoin de 10 minutes ».",
+      "Planifier ensemble, si elle en a envie. Vacances, gros achats, projets de couple : c'est son envie qui fait le bon moment, pas la date.",
+      "Un sujet difficile à aborder ? Demande-lui d'abord si c'est le bon moment. Aucune phase n'est prouvée meilleure qu'une autre pour ça.",
+      "Sport en commun, si elle en a envie.",
       "Encourager sans surenchérir. Tu n'as pas besoin d'être plus enthousiaste qu'elle ; tu peux juste être stable et présent."
     ],
     "discouraged": [
-      "Ralentir le mouvement. Si elle est rapide, ne lui demande pas de « calmer le jeu » — elle n'est pas anxieuse, elle est énergisée.",
-      "Vouloir des câlins quand elle veut agir. Les besoins divergent ; respecte la direction.",
-      "Prendre personnellement les phrases tranchantes. « Non, pas maintenant », « Plus tard » : ce n'est pas un rejet, c'est de la concentration. Les aptitudes sociales ne sont pas à leur maximum dans cette phase.",
-      "Lui programmer son agenda. « Tu devrais te reposer un peu » est mal reçu quand elle se sent capable de soulever des montagnes.",
+      "Freiner son élan. Si elle avance vite, ne lui demande pas de « calmer le jeu ».",
+      "Insister quand vos envies ne sont pas les mêmes. Tu veux un câlin, elle veut avancer : ça arrive, et ce n'est pas contre toi.",
+      "Prendre pour toi un « pas maintenant » ou un « plus tard ». Ce n'est pas forcément un rejet : demande quand ce sera le bon moment.",
+      "Décider à sa place. « Tu devrais te reposer un peu » est rarement bien reçu quand on n'a rien demandé.",
       "Compétitionner discrètement. Si tu te sens petit face à son énergie, ce n'est pas son problème, c'est ton sujet à toi.",
-      "Multiplier les sollicitations émotionnelles non urgentes. Garde tes propres petits sujets pour plus tard ; pose les gros sujets posément si tu veux les aborder.",
-      "Présumer qu'elle terminera tout ce qu'elle a commencé. Une partie va se dissiper en phase suivante. C'est normal."
+      "Attendre d'elle un entrain que tu as lu dans une app. Si elle est fatiguée cette semaine, elle est fatiguée."
     ]
   },
   "ovulation": {
-    "name": "Phase ovulatoire",
-    "short": "Ovulation",
-    "range": "Fenêtre fertile estimée, 5 jours centrés sur J(L-14)",
+    "name": "Autour de l'ovulation",
+    "short": "Ovulation estimée",
+    "range": "Repère d'environ 5 jours, à quelques jours près",
     "posture": [
       "PRÉSENT",
       "COMPLICE",
-      "COQUIN",
-      "RIEUR"
+      "ATTENTIF",
+      "JOUEUR"
     ],
-    "bio": "Pic d'œstrogènes, pic de LH (qui déclenche l'ovulation), petit pic de testostérone (libido, combativité, mémoire). Fenêtre fertile maximale (à savoir si la contraception passe par d'autres méthodes). Le visage est mesurablement plus symétrique, la voix souvent un peu plus haute. L'énergie reste haute mais ne s'accélère plus : phase de plateau ouvert, sociale, plaisante. Empathie, recherche du lien, plaisir des sens. C'est la phase la plus valorisée socialement, parfois trop : ne pas en faire la « norme » du couple.",
+    "bio": "Pic d'œstrogènes, puis pic de LH, qui déclenche l'ovulation. Personne ne peut dire quel jour avec un calendrier : l'app montre donc une plage. La fertilité couvre les 5 jours qui précèdent l'ovulation et le jour même ; comme la date est incertaine, ne t'y fie jamais comme contraception. Le désir augmente un peu en moyenne à cette période, avec de grandes différences d'une femme à l'autre. Chez elle, c'est peut-être différent : c'est son envie qui compte.",
     "advised": [
       "Présence pleine, pas présence distraite. Regard, attention, écoute. Pas de second écran pendant un dîner avec elle.",
-      "Initier ou accueillir l'intimité. La libido est physiologiquement à son maximum. Bonne fenêtre pour réinvestir la dimension sexuelle si elle s'est étiolée.",
+      "Accueillir l'intimité si elle en a envie, et proposer sans insister. Aucune date ne remplace son envie du jour.",
       "Programmer du temps de couple de qualité. Dîner dehors, balade, conversation longue. Pas une journée sur sept d'agenda partagé saturé.",
-      "Être complice et joueur. Humour, taquinerie douce, plaisir partagé. C'est la phase où le couple a le plus de marge pour rire.",
+      "Être complice et joueur. Humour, taquinerie douce, plaisir partagé.",
       "Compliments observationnels, pas flatteurs. « Tu as quelque chose aujourd'hui » plutôt que « tu es magnifique » — le premier observe, le second évalue.",
       "Un sujet sensible pour le couple ? Choisis un moment calme, à deux, et vérifie qu'elle en a envie. C'est son état du jour qui compte, pas le calendrier.",
-      "Si la contraception compte : en parler explicitement et tôt dans la fenêtre. Pas dans le feu de l'action.",
-      "Accueillir son ouverture aux autres sans jalousie. Elle n'est pas en train de séduire le monde, elle est ouverte au monde. Différent."
+      "Si la contraception compte : en parler clairement, à deux, avant. Pas dans le feu de l'action, et sans se fier aux dates de l'app.",
+      "Se réjouir de ses envies à elle, y compris celles qui ne te concernent pas : amis, sorties, projets."
     ],
     "discouraged": [
-      "Considérer l'ouverture comme acquise. Le « coût reproductif » joue : la sélectivité est plus fine en ovulation, pas moins. L'ouverture n'est pas un blanc-seing.",
-      "Transformer la fenêtre en pression sexuelle. « C'est maintenant ou jamais cette semaine » dit en plaisantant reste une pression.",
-      "Saturer la semaine de travail et d'engagements. Tu rates le créneau le plus précieux du cycle de couple.",
-      "Être absent ou occupé. L'absence à ce moment-là pique plus fort qu'à d'autres phases.",
-      "Lui faire porter la charge sociale du couple. Si tu sais qu'elle est dans une phase sociale, ne lui délègue pas tous les rendez-vous parce que « toi t'es pas trop dispo ».",
-      "Présumer que c'est l'état normal et que les autres phases sont des « moins ». Toutes les phases sont précieuses, l'ovulation est juste la plus spectaculaire. La hiérarchiser implicitement, c'est lui dire qu'elle est moins valable les autres semaines."
+      "Prendre une envie possible pour un accord. Une envie possible n'est jamais un accord.",
+      "Transformer une date en pression sexuelle. « C'est maintenant ou jamais cette semaine », même en plaisantant, reste une pression.",
+      "Lui parler de sa fertilité comme d'une information sur elle qu'elle ignorerait. C'est son corps, et ce n'est qu'une estimation.",
+      "Attendre d'elle plus d'entrain que d'habitude. Beaucoup de femmes ne sentent aucune différence.",
+      "Lui faire porter la charge sociale du couple. Organiser les sorties et les rendez-vous, ça se partage, quelle que soit la semaine.",
+      "Présumer que c'est l'état normal et que les autres semaines sont des « moins ». Hiérarchiser les phases, c'est lui dire qu'elle vaut moins le reste du mois."
     ]
   },
   "post_ovulatory": {
     "name": "Phase post-ovulatoire",
     "short": "Post-ovulatoire",
-    "range": "Plateau lutéal, après l'ovulation",
+    "range": "Après l'ovulation estimée",
     "posture": [
       "STABLE",
       "CONCRET",
       "CONSTRUCTIF",
       "PRATIQUE"
     ],
-    "bio": "Progestérone en montée, œstrogènes en second pic plus modeste. L'énergie est encore haute mais s'intériorise progressivement. La concentration s'améliore, l'attention au détail aussi. C'est souvent la fenêtre la plus productive sur les sujets de fond — moins spectaculaire que la pré-ovulatoire, mais plus profonde. L'humeur est généralement stable. Léger ralentissement social au profit d'un retour vers soi.",
+    "bio": "La progestérone monte et les œstrogènes connaissent un second pic, plus modeste. Aucun changement marquant du moral ou de la concentration ne ressort des études à cette période. L'appétit augmente un peu en moyenne.",
     "advised": [
-      "Matcher son rythme calme et constant. Pas de course, pas d'arrêt. Une cadence de croisière qui tient.",
-      "L'aider à finir ce qui est commencé. C'est le moment d'exécuter les décisions prises plus tôt. Tu peux porter une partie de l'élan d'exécution.",
+      "Garder un rythme régulier. Pas de course, pas d'arrêt : une cadence qui tient.",
+      "L'aider à finir ce qui est commencé, si elle le souhaite. Demande-lui ce qui la soulagerait le plus cette semaine.",
       "Routines stables. Dîners de semaine, balades, rituels qui tiennent. Pas de bouleversement.",
-      "Solutions concrètes plutôt qu'idées en l'air. Si elle évoque un problème, propose une action plutôt qu'une grande réflexion philosophique.",
+      "Si elle évoque un problème, demande-lui ce qu'elle attend : une écoute, ou un coup de main concret.",
       "Tendresse pratique. Un petit geste régulier vaut mieux qu'un grand geste épisodique.",
-      "Respecter le besoin croissant de concentration. Si elle a la tête dans un dossier, ne pas la sortir pour rien."
+      "Prendre de l'avance. Repas, courses, agenda : si les jours d'avant les règles sont durs pour elle, ce qui est fait maintenant l'allégera."
     ],
     "discouraged": [
       "L'entraîner dans tes propres lubies. Si tu as un coup de tête, tu le gères tout seul.",
-      "Attendre la même ouverture sociale que pendant l'ovulation. Ce sera surprenant, puis frustrant.",
-      "Surprendre par un changement de plan majeur. Elle est en mode exécution ; les imprévus coûtent plus qu'ailleurs.",
+      "Attendre la même humeur que la semaine d'avant. Rien ne dit qu'elle changera, rien ne dit qu'elle restera.",
+      "Changer un plan important au dernier moment sans lui en parler. Ça vaut pour toute l'année.",
       "Lui déverser tes problèmes non résolus. Tu peux en parler, mais pas la transformer en service après-vente de tes états d'âme.",
-      "Devenir passif-agressif quand elle est concentrée sur ses propres objectifs. Ce n'est pas du désintérêt pour le couple ; c'est une phase de travail.",
-      "Lui demander de planifier la vie sociale du mois. Elle est en repli progressif, ce n'est pas son créneau."
+      "Bouder quand elle est occupée par ses propres objectifs. Ce n'est pas du désintérêt pour le couple.",
+      "Lui laisser planifier seule la vie sociale du mois."
     ]
   },
   "pre_menstrual": {
@@ -192,30 +190,30 @@
       "À L'ÉCOUTE",
       "NON-RÉACTIF"
     ],
-    "bio": "Progestérone qui chute, œstrogènes en seconde baisse, défenses immunitaires en bas. C'est la phase la plus exigeante émotionnellement pour beaucoup de femmes — pas parce qu'elle est « pénible », mais parce que la perception s'aiguise et que le filtre indulgent qui adoucissait les choses se lève. Regard plus exigeant, parfois plus sombre, sur les personnes et les projets ; détection fine de ce qui ne va pas ; créativité élevée ; sensibilité physique et émotionnelle marquée. Pulsions de tri, de ménage, de réaménagement. La « stratégie prémenstruelle » : tendance biologique à amplifier les défauts du conjoint après plusieurs cycles non fertiles. À savoir, pour ne pas le prendre à la lettre.",
+    "bio": "Œstrogènes et progestérone chutent avant les règles. Pour une partie des femmes, ces jours sont plus difficiles : humeur plus basse, irritabilité, fatigue, sommeil moins bon, tensions dans le corps. D'autres ne remarquent rien. Quand la baisse existe, elle continue souvent pendant les règles. Un reproche fait maintenant peut être tout aussi fondé qu'un autre. Et si, chaque mois, ces jours l'empêchent de vivre normalement, des traitements existent : ça mérite d'en parler à un ou une médecin.",
     "advised": [
       "Être patient. Vraiment patient. Le réflexe défensif est l'ennemi. Une remarque dure n'appelle pas une réponse immédiate.",
       "Accuser réception sans argumenter. « Je note. Je veux y revenir à tête reposée, on se garde ça pour la semaine prochaine. » C'est une phrase à mémoriser.",
-      "Décharger encore plus. Le système nerveux est sollicité, l'immunité basse, la fatigue arrive. Plus tu allèges la logistique, plus elle économise pour ce qui compte.",
-      "Anticiper la fragilité physique. Ne pas inviter quelqu'un de malade à dîner, ne pas la pousser à un événement où elle devra performer.",
-      "Accueillir les reproches sans s'en saisir. Les noter mentalement, en reparler dans dix jours. S'il y a un fond vrai (souvent il y en a), il restera. Si c'était l'amplification, ça passera.",
-      "Si tu as merdé pendant le cycle, c'est maintenant que ça remonte. Excuse-toi tôt. Pas en mode service après-vente — sincèrement.",
+      "Alléger la logistique, surtout si elle est fatiguée ou si elle a mal. Repas, courses, enfants : ce que tu prends en charge, elle n'a plus à y penser.",
+      "Demander avant d'ajouter. Une invitation, une soirée, un gros événement : vérifie qu'elle en a envie, et laisse-lui la place de dire non.",
+      "Prendre ses reproches au sérieux. Écoute, note, et reviens-y : ce n'est pas parce que c'est dit cette semaine que ça ne compte pas.",
+      "Si tu as merdé, excuse-toi tôt. Pas en mode service après-vente : sincèrement.",
       "Respecter le besoin de solitude ou de création. Si elle se replie dans un projet créatif, dans un grand tri, dans un sport solitaire : soutiens sans commenter.",
       "Affection inconditionnelle et discrète. Pas de grands démonstratifs, mais de la présence stable. Un message vocal court, un thé apporté, un mot doux laissé.",
-      "L'aider à repérer ce qui ne marche pas vraiment dans sa vie sans proposer de solution. Le filtre pré-menstruel est un détecteur de problèmes ; il faut écouter ce qu'il dit, sans agir sur le coup.",
+      "Si elle parle de ce qui ne va pas dans sa vie, écoute vraiment, sans proposer de solution tout de suite.",
       "Prendre au sérieux ce qu'elle dit, sans décider à sa place. Si le sujet est lourd et que rien ne presse, propose d'y revenir aussi à tête reposée : « Je t'entends. On en reparle dans quelques jours ? »"
     ],
     "discouraged": [
       "« C'est tes hormones. » Probablement la pire phrase de tout le cycle. Disqualifiante, infantilisante.",
       "« T'es dans ton SPM. » Variante de la précédente, même effet. À bannir.",
-      "Argumenter point par point contre les critiques. Tu vas amplifier ce qui était déjà amplifié.",
+      "Argumenter point par point. Une dispute gagnée n'a jamais apaisé personne.",
       "Essayer de la « remonter » avec de la logique ou de la bonne humeur. Les deux glissent et reviennent en boomerang.",
       "Exiger une décision lourde alors qu'elle est épuisée ou à fleur de peau. Démission, déménagement, gros achat : si rien ne presse, laissez-vous quelques jours.",
-      "Prendre les piques pour ta valeur personnelle. Le filtre est biologique et souvent partiellement réel ; mais l'amplification ne te définit pas.",
-      "Retirer ton affection parce qu'elle est « pas facile ». C'est précisément le moment où le retrait fait le plus de dégâts.",
-      "Initier l'intimité sans signal clair d'elle. La sensibilité tactile est variable, la libido généralement plus basse.",
-      "Lancer une grosse dispute sur un vieux sujet. Si vous avez un sujet de fond à traiter, attends la phase folliculaire ou l'ovulation.",
-      "Ramener tout au cycle. Si elle te reproche quelque chose de spécifique, ce reproche peut être vrai. Le cycle amplifie ; il n'invente pas toujours."
+      "Prendre une pique pour un verdict sur toi. Tu peux dire qu'elle t'a blessé, au calme, et écouter ce qu'il y avait derrière.",
+      "Retirer ton affection parce que l'ambiance est tendue. C'est souvent là qu'elle compte.",
+      "Initier l'intimité sans signal clair d'elle. Le désir est souvent un peu plus bas en moyenne ces jours-là, mais c'est elle qui sait.",
+      "Lancer une grosse dispute sur un vieux sujet. Attends un moment calme, et demande-lui si c'est le bon.",
+      "Ramener tout au cycle. Si elle te reproche quelque chose de précis, parle de cette chose, pas de ses hormones."
     ]
   },
   "dial": {

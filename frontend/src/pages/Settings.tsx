@@ -3,13 +3,14 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
-import type { Contraception, Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
+import type { Pronouns, UserUpdate, ExpertiseLevel } from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../components/ui/Toast';
 import Header from '../components/layout/Header';
 import SettingsGroup from '../components/settings/SettingsGroup';
 import SettingsRow from '../components/settings/SettingsRow';
 import CalendarFeedSettings from '../components/settings/CalendarFeedSettings';
+import ContraceptionChoice from '../components/settings/ContraceptionChoice';
 import LevelExample from '../components/settings/LevelExample';
 import SpaceSettings from '../components/space/SpaceSettings';
 import InlineConfirm from '../components/ui/InlineConfirm';
@@ -22,7 +23,6 @@ const LANGUAGES = ['fr', 'en', 'de'] as const;
 const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const THEMES: ThemePref[] = ['nuit', 'clair', 'auto'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
-const CONTRACEPTION: Contraception[] = ['non', 'oui', 'inconnu'];
 
 /** Compact segmented control, one choice among a few. */
 function Choice<T extends string>({ label, options, value, onChange, labelOf }: {
@@ -69,6 +69,7 @@ export default function Settings() {
 
   const [nickname, setNickname] = useState(user?.partner_nickname ?? '');
   const [showData, setShowData] = useState(false);
+  const [showContraception, setShowContraception] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -156,13 +157,22 @@ export default function Settings() {
         {/* Her cycle */}
         <SettingsGroup title={isHer ? tSpace('settings_her.her_data') : t('groups.her_data')}>
           <SettingsRow label={t('her_data.history')} hint={t('her_data.history_hint')} onClick={() => navigate('/cycles')} />
-          <Choice
+          <SettingsRow
             label={t('her_data.contraception')}
-            options={CONTRACEPTION}
-            value={user?.contraception ?? null}
-            onChange={(c) => updateProfile({ contraception: c })}
-            labelOf={(c) => t(`her_data.contraception_options.${c}`)}
+            hint={t(`her_data.contraception_options.${user?.contraception ?? 'none'}`)}
+            onClick={() => setShowContraception((v) => !v)}
+            expanded={showContraception}
           />
+          {showContraception && (
+            <div className="px-[18px] pb-4 pt-3">
+              <ContraceptionChoice
+                label={t('her_data.contraception')}
+                value={user?.contraception ?? null}
+                isHer={isHer}
+                onChange={(c) => updateProfile({ contraception: c })}
+              />
+            </div>
+          )}
         </SettingsGroup>
 
         {/* Her private check-in (never shown on the partner's side) */}
@@ -202,6 +212,7 @@ export default function Settings() {
         {/* Understand & trust */}
         <SettingsGroup title={t('groups.about')}>
           <SettingsRow label={t('about.philosophy')} hint={t('about.philosophy_hint')} onClick={() => navigate('/info')} />
+          <SettingsRow label={t('about.evidence')} hint={t('about.evidence_hint')} onClick={() => navigate('/choix')} />
           <SettingsRow label={t('about.data')} hint={t('about.data_hint')} onClick={() => setShowData((v) => !v)} expanded={showData} />
           {showData && (
             <p className="px-[18px] pb-4 text-[13.5px] leading-relaxed text-ink-soft">{t('about.data_body')}</p>

@@ -1,0 +1,130 @@
+{
+  "title": "Nos choix, études à l'appui",
+  "intro": "HerDays prend des décisions à chaque écran : quoi calculer, quoi dire, quoi taire. Voici les principales, avec les études qui les soutiennent, et ce qu'elles ne prouvent pas.",
+  "what": "Dans l'app",
+  "why": "Ce que disent les études",
+  "limit": "Ce qu'on ne sait pas",
+  "studies": "Sources",
+  "levels": {
+    "solid": "Bien établi",
+    "probable": "Probable",
+    "choice": "Notre choix"
+  },
+  "levels_hint": {
+    "solid": "Plusieurs études sérieuses vont dans le même sens.",
+    "probable": "Des études vont dans ce sens, avec des limites ou des écarts entre elles.",
+    "choice": "Une décision de conception. Les études l'éclairent, elles ne la prouvent pas."
+  },
+  "read": {
+    "full": "lue en entier",
+    "partial": "lue en partie",
+    "abstract": "résumé seulement"
+  },
+  "funding": {
+    "clearblue": "financée par le fabricant de Clearblue",
+    "oura": "auteurs salariés d'Oura",
+    "natural_cycles": "auteurs liés à Natural Cycles",
+    "apple": "Apple participe à l'étude",
+    "organon": "coauteur lié à un fabricant de pilules",
+    "industry": "beaucoup d'essais financés par l'industrie"
+  },
+  "groups": {
+    "compute": "Ce que l'app calcule",
+    "say": "Ce que l'app dit, et ne dit pas",
+    "share": "À deux"
+  },
+  "method_title": "Comment nous avons travaillé",
+  "method": "Nous avons réuni 107 articles : 47 lus en entier, 17 en partie, 43 par leur résumé. Nous avons privilégié les synthèses et les grandes études, et noté les liens avec des entreprises. Nous ne sommes pas médecins, et aucun professionnel de santé n'a encore relu ces textes. Ce n'est pas une revue scientifique, et nous pouvons nous tromper.",
+  "choices": {
+    "ranges": {
+      "title": "Des plages, jamais un jour",
+      "what": "L'ovulation et les prochaines règles s'affichent comme une période de plusieurs jours.",
+      "why": "Pour un cycle de 28 jours, le meilleur jour annoncé pour l'ovulation n'est juste qu'environ une fois sur cinq. Il faut une fenêtre de 8 jours pour avoir raison 9 fois sur 10. Même chez des femmes aux cycles réguliers, la période fertile est difficile à prévoir.",
+      "limit": "La plage de 8 jours vient de tests urinaires chez des volontaires. L'ovulation peut aussi tomber en dehors, ou ne pas avoir lieu."
+    },
+    "own_cycles": {
+      "title": "Ses cycles à elle, pas la moyenne",
+      "what": "Les prévisions s'appuient sur ses 6 derniers cycles notés, et la plage s'élargit si ses cycles varient.",
+      "why": "Environ 1 cycle sur 8 dure 28 jours. Chez 4 femmes sur 10, la durée varie de plus de 7 jours d'un cycle à l'autre. Chez une même femme, l'écart habituel est d'environ 4 jours entre 35 et 39 ans, et plus grand avant 20 ans et après 45 ans.",
+      "limit": "Le chiffre de 6 cycles est notre choix : assez pour lisser, assez peu pour suivre un changement. Le calcul de la largeur aussi. L'app ne tient pas compte de l'âge."
+    },
+    "moments": {
+      "title": "Quatre moments, comme une journée",
+      "what": "Nuit, Aube, Jour et Crépuscule regroupent six phases plus fines.",
+      "why": "La succession des hormones est bien connue. En revanche, aucune étude ne valide ce découpage, ni un ressenti commun à toutes les femmes pour chaque moment.",
+      "limit": "C'est une image pour se repérer. Les limites entre les moments, au jour près, sont une convention."
+    },
+    "landmark": {
+      "title": "Le repère : 14 jours avant les règles",
+      "what": "Le milieu de cycle est placé 14 jours avant la fin du cycle. La plage d'ovulation, elle, s'étend davantage vers la fin.",
+      "why": "Entre l'ovulation et les règles, les études trouvent 12 à 14 jours en moyenne, selon la façon de mesurer. Cette durée varie d'une femme à l'autre, et aussi chez une même femme.",
+      "limit": "Un repère à 12 ou 13 jours serait peut-être un peu plus juste. Le gain serait petit à côté de l'incertitude : c'est pourquoi l'app montre une plage."
+    },
+    "period_length": {
+      "title": "La durée des règles ne change pas la suite",
+      "what": "Noter la fin des règles corrige ce cycle, sans déplacer les prochaines règles ni l'ovulation.",
+      "why": "La durée d'un cycle dépend surtout de ce qui se passe avant l'ovulation. Le lien avec la durée des règles est minuscule. D'un cycle à l'autre, celle-ci est assez stable : elle ne varie de plus de 3 jours que chez environ 1 femme sur 9.",
+      "limit": "Nous n'avons trouvé aucune étude qui teste directement cette question."
+    },
+    "contraception": {
+      "title": "Demander quelle contraception",
+      "what": "Avec une méthode hormonale, l'app n'affiche plus ni phases ni ovulation.",
+      "why": "Sous pilule combinée ou au désogestrel, très peu de femmes ovulent, 1 à 5 % selon la pilule. Avec d'autres pilules sans œstrogène, c'est plus de 4 sur 10, et avec un stérilet hormonal, la majorité. La petite hausse de désir du milieu de cycle ne s'observe pas sous contraception hormonale.",
+      "limit": "Nous n'avons pas retenu d'étude sur l'implant ni l'injection : dans le doute, l'app n'affirme rien."
+    },
+    "not_birth_control": {
+      "title": "Jamais une contraception",
+      "what": "L'app le rappelle partout où une période d'ovulation s'affiche.",
+      "why": "Avec une méthode fondée sur des jours fixes, 11 à 14 femmes sur 100 sont enceintes au bout d'un an d'usage courant. Des jours fertiles tombent en dehors des dates attendues, même avec des cycles réguliers.",
+      "limit": "Les méthodes qui mesurent la température et la glaire font mieux, mais HerDays ne mesure rien."
+    },
+    "mood": {
+      "title": "L'humeur : une possibilité, pas une règle",
+      "what": "L'app dit « certaines femmes », et te renvoie toujours à elle.",
+      "why": "Sur 47 études, environ 4 sur 10 ne trouvent aucun lien entre humeur et cycle. Quand il existe, le moral baisse surtout avant les règles et souvent pendant. Une forme sévère, le TDPM, touche environ 2 à 3 femmes sur 100.",
+      "limit": "Ces études mesurent des moyennes. Rien ne remplace ce qu'elle dit ressentir."
+    },
+    "thinking": {
+      "title": "Rien sur l'intelligence ou l'efficacité",
+      "what": "Aucun conseil du type « semaine productive » ou « mauvais moment pour décider ».",
+      "why": "Une synthèse portant sur près de 4 000 femmes ne trouve aucun changement solide de la mémoire, de l'attention ou de la créativité au fil du cycle. Pour le sport, la différence est négligeable en moyenne.",
+      "limit": "La douleur et la fatigue, elles, peuvent gêner le travail ou les études. C'est d'elles qu'il faut parler."
+    },
+    "pain": {
+      "title": "La douleur, prise au sérieux",
+      "what": "Croire la douleur, proposer de la chaleur et son antalgique habituel, et dire quand consulter.",
+      "why": "Environ 7 jeunes femmes sur 10 ont des règles douloureuses. Les anti-inflammatoires soulagent à peu près une femme sur deux, contre moins d'une sur cinq avec un placebo. La chaleur et une activité physique régulière aident probablement. L'endométriose met en moyenne 5 à 12 ans à être diagnostiquée.",
+      "limit": "Les anti-inflammatoires ne conviennent pas à tout le monde : demander conseil en pharmacie ou à un ou une médecin."
+    },
+    "desire": {
+      "title": "Le désir : son envie, pas la date",
+      "what": "L'app parle d'une petite hausse moyenne, et rappelle qu'une envie possible n'est jamais un accord.",
+      "why": "Le désir augmente un peu en milieu de cycle, avec de fortes différences entre femmes. Rien ne montre que les partenaires repèrent cette période.",
+      "limit": "Une moyenne ne dit rien de ce qu'elle veut aujourd'hui."
+    },
+    "removed": {
+      "title": "Ce que nous avons retiré",
+      "what": "Le visage plus symétrique, la voix plus haute, l'immunité en baisse, l'idée que les reproches d'avant les règles seraient biologiques.",
+      "why": "Ces idées circulent beaucoup, mais elles viennent de très petites études, d'une hypothèse jamais testée, ou de résultats contradictoires.",
+      "limit": "L'absence de preuve ne prouve pas l'absence d'effet. Mais on ne bâtit pas des conseils dessus."
+    },
+    "partner": {
+      "title": "Une place pour le ou la partenaire",
+      "what": "Des gestes concrets, un carnet, et l'interdiction de « c'est tes hormones ».",
+      "why": "Dans une petite étude, les hommes sous-estiment les symptômes physiques de leur compagne. Dans des entretiens, nommer le syndrome prémenstruel aide ou blesse, selon la façon de le dire. Une thérapie suivie en couple semble améliorer la relation, d'après les participantes.",
+      "limit": "Aucune étude ne prouve qu'une app comme HerDays aide les couples ou réduit les symptômes. Nous l'espérons, sans pouvoir l'affirmer."
+    },
+    "consent": {
+      "title": "C'est elle qui garde la main",
+      "what": "Son accord est demandé, elle choisit ce qu'elle partage, et elle peut couper l'accès à tout moment.",
+      "why": "Dans une petite enquête, 73 % des personnes veulent que l'utilisatrice décide de ce qui est partagé. Et le téléphone sert parfois à surveiller ou contrôler une partenaire.",
+      "limit": "Un accord par e-mail n'arrête pas une personne décidée à tricher. Aucune étude n'a testé cette protection dans une app de cycle."
+    },
+    "checkin": {
+      "title": "« Et toi, ça va ? »",
+      "what": "Quelques questions inspirées du violentomètre, visibles de toi seule, qui mènent vers une aide humaine.",
+      "why": "Le violentomètre est un outil de sensibilisation, pas un test validé. Et poser des questions ne suffit pas à faire baisser les violences : c'est l'aide humaine qui compte.",
+      "limit": "Le seuil d'alerte (une situation grave ou trois inquiétantes) est notre choix. Aucune étude ne l'a validé."
+    }
+  }
+}

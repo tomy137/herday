@@ -4,7 +4,7 @@
     "eyebrow": "Willkommen",
     "title": "Mal ehrlich.",
     "body": "Was weißt du eigentlich über den Zyklus deiner Partnerin? Eine Woche im Monat tut es weh … und das war’s. So ging es uns auch.",
-    "body2": "Dabei ist alles gut erforscht: schwierige Wochen, Wochen voller Energie und eine Zeit vor der Periode, die oft härter ist als die Periode selbst. Das prägt ihr Leben – und damit eures.",
+    "body2": "Dabei gibt es viel zu verstehen: sehr häufige Schmerzen, schwierigere Tage für manche, nichts Besonderes für andere. Jede Frau hat ihren eigenen Zyklus. Es geht darum, ihren kennenzulernen.",
     "tagline": "Ihre Zyklen, deine mentale Last.",
     "body3": "Zyklus-Apps gibt es schon, aber sie macht alles und du schaust zu. Hier übernimmst du deinen Teil: Du beobachtest, notierst, wenn es dir sinnvoll erscheint, und die App erinnert dich, was beim letzten Mal geholfen hat. Von ihr brauchen wir nur ihre Zustimmung.",
     "aside": "Frauen, denen wir davon erzählen, finden die Idee großartig. Männer sagen „naja“. Ein Grund mehr.",
@@ -24,7 +24,7 @@
     "eyebrow": "Der Zyklus, einfach",
     "title": "Ihr Zyklus, wie ein Tag.",
     "body": "Vier Momente, die jeden Monat wiederkommen. Tippe sie an, um sie zu entdecken.",
-    "more_info": "Auf Grundlage der medizinischen Literatur. Jede Phase im Detail findest du in der App.",
+    "more_info": "Richtwerte, keine Regeln: Viele Frauen spüren diese Unterschiede nicht. Die Studien hinter unseren Entscheidungen findest du in den Einstellungen.",
     "cta": "Weiter"
   },
   "step_obs": {
@@ -47,15 +47,9 @@
     "cta_next": "Weiter",
     "unknown": "Ich weiß es noch nicht",
     "unknown_hint": "Kein Problem: Du entdeckst die App ohne Vorhersage. Sobald ihre Periode kommt, kannst du sie mit einem Knopf auf dem Startbildschirm eintragen, und das Tracking beginnt.",
-    "contraception_label": "Verhütet sie hormonell?",
-    "contraception": {
-      "non": "Nein",
-      "oui": "Ja",
-      "inconnu": "Weiß nicht"
-    },
-    "contraception_hint": "Pille, Implantat, Ring… unterdrücken oft den Eisprung: Die Phasen gelten nicht auf die gleiche Weise. Die App erinnert dich daran.",
+    "contraception_label": "Ihre Verhütung (optional)",
     "confidence_title": "Vertrauenswert.",
-    "confidence_body": "Er zeigt, wie verlässlich die Vorhersage ist. Anfangs niedrig, steigt er, sobald du zwei Periodenbeginne bestätigst."
+    "confidence_body": "Er zeigt, wie sicher das Datum der nächsten Periode ist. Anfangs niedrig, steigt er mit den eingetragenen Periodenbeginnen und sinkt bei unregelmäßigen Zyklen."
   },
   "step_partner": {
     "eyebrow": "Du und sie",
@@ -84,30 +78,30 @@
   "moments": {
     "nuit": {
       "phases": "Prämenstruell, dann Periode · etwa Tag 23 → 5",
-      "body": "Die Energie sinkt, dann kommt die Periode: Müdigkeit, mögliche Schmerzen, Bedürfnis nach Ruhe.",
+      "body": "Die Tage vor der Periode, dann die Periode. Schmerzen sind sehr häufig, Müdigkeit möglich, die Stimmung bei manchen Frauen gedrückter.",
       "posture": "Geduldig, stabil, verlässlich sein."
     },
     "aube": {
       "phases": "Postmenstruell · etwa Tag 6 → 9",
-      "body": "Die Erholung. Die Energie kehrt langsam zurück, die Stimmung steigt.",
+      "body": "Die Periode ist vorbei. Viele Frauen fühlen sich besser, jede in ihrem Tempo.",
       "posture": "Ermutigend, leicht sein."
     },
     "jour": {
       "phases": "Präovulatorisch, dann Eisprung · etwa Tag 10 → 16",
-      "body": "Höhepunkt von Energie und Selbstvertrauen. Der richtige Moment für Pläne und gemeinsame Unternehmungen.",
+      "body": "Der Eisprung naht, an einem Tag, den man nur schätzen kann. Manche Frauen fühlen sich fitter, andere merken keinen Unterschied.",
       "posture": "Teamplayer, präsent, verspielt sein."
     },
     "crepuscule": {
       "phases": "Postovulatorisch · etwa Tag 17 → 22",
-      "body": "Stabile Energie, Lust auf Konkretes und Sammlung.",
-      "posture": "Stabil, praktisch sein."
+      "body": "Nach dem Eisprung. In Studien zeigt sich nichts Auffälliges: eine gute Zeit, um vorzuarbeiten.",
+      "posture": "Stabil sein, vorausdenken."
     }
   },
   "step_tools": {
     "eyebrow": "Letzter Schritt",
     "title": "Behalte es im Blick, ganz diskret.",
     "agenda_title": "In deinem Kalender",
-    "agenda_body": "Abonniere deinen Kalender (Google, Apple, Outlook) in den Einstellungen: zwei neutrale Marker, „☀️ Phase A“ (rund um den Eisprung) und „🌙 Phase B“ (vor und während der Periode). Praktisch, um ein Wochenende zum richtigen Zeitpunkt zu planen oder zu wissen, wann sie mehr Unterstützung braucht.",
+    "agenda_body": "Abonniere deinen Kalender (Google, Apple, Outlook) in den Einstellungen: zwei neutrale Marker, „☀️ Phase A“ (rund um den Eisprung) und „🌙 Phase B“ (vor und während der Periode). Richtwerte zum Vorausplanen, plus/minus einige Tage.",
     "widget_title": "Das Widget",
     "widget_body": "Das Zifferblatt auf deinem Startbildschirm: lange drücken, „+“, dann HerDays.",
     "later": "Das alles kannst du auch später in den Einstellungen machen."

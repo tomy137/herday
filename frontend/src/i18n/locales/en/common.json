@@ -43,11 +43,11 @@
     "correct_start": "Correct the period start"
   },
   "confidence": {
-    "unknown": "No data yet — report a first event",
-    "estimating": "Very rough estimate — based on little info",
-    "partial": "Rough estimate — based on 1 cycle only",
-    "learning": "Good estimate — based on 2 cycles",
-    "confident": "Reliable estimate — based on 3+ cycles",
+    "unknown": "No data yet: log a first period start",
+    "estimating": "Next period: very rough estimate, little info",
+    "partial": "Next period: rough estimate, only 1 cycle",
+    "learning": "Next period: first estimate, 2 cycles",
+    "confident": "Next period: refined estimate, 3 cycles or more",
     "short": "Confidence"
   },
   "loading": "Loading...",
@@ -64,7 +64,15 @@
     "title": "Today",
     "day": "Day {{day}} of {{length}}",
     "understand": "Understand this moment",
-    "contraception": "On hormonal contraception, ovulation is often blocked: these phases are landmarks, not a forecast."
+    "hormonal_title": "No phases to show",
+    "hormonal_body": "The app keeps the period, the forecast and the notebook, without guessing the rest. The best thing is still to ask how things are.",
+    "hormonal": {
+      "pilule_combinee": "On the combined pill, patch or ring, ovulation is almost always blocked.",
+      "pilule_progestative": "On an estrogen-free pill, ovulation is almost always blocked with desogestrel, less often with the others.",
+      "sterilet_hormonal": "With a hormonal IUD, many women still ovulate, but a calendar can't tell when.",
+      "implant": "With an implant or injection, we have no study solid enough to estimate phases.",
+      "oui": "On hormonal contraception, a calendar can't be used to estimate phases."
+    }
   },
   "period_end": {
     "enter": "Log the end of the period",
@@ -84,5 +92,10 @@
     "future": "The date can't be in the future.",
     "too_close": "This date is too close to another period start (less than 18 days). Please check it.",
     "too_old": "This date is too far back: check the year."
+  },
+  "forecast": {
+    "ovulation": "Ovulation possible",
+    "period": "Next period",
+    "hint": "Estimated ranges, not certainties. Never use them as contraception."
   }
 }

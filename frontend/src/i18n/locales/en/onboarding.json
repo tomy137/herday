@@ -4,7 +4,7 @@
     "eyebrow": "Welcome",
     "title": "Let’s be honest.",
     "body": "Your partner’s cycle — what do you actually know? One week a month, it hurts… and that’s about it. We were there too.",
-    "body2": "Yet it’s thoroughly documented: tough weeks, weeks where she’s full of energy, and a pre-period stretch that’s often harder than the period itself. It shapes her life, so yours too.",
+    "body2": "Yet there is plenty to understand: very common pain, harder days for some, nothing special for others. Every woman has her own cycle. The point is to get to know hers.",
     "tagline": "Her cycles, your mental load.",
     "body3": "Tracking apps already exist, but she does all the work and you just watch. Here, you do your share: you observe, jot things down when it feels useful, and the app reminds you what worked last time. All we ask of her is her consent.",
     "aside": "Women we tell about it love the idea. Guys say “meh”. All the more reason.",
@@ -24,7 +24,7 @@
     "eyebrow": "The cycle, simply",
     "title": "Her cycle, like a day.",
     "body": "Four moments that come back every month. Tap them to discover them.",
-    "more_info": "Based on the medical literature. Each phase in detail is in the app.",
+    "more_info": "Landmarks, not rules: many women don't feel these differences. The studies behind our choices are in Settings.",
     "cta": "Continue"
   },
   "step_obs": {
@@ -47,15 +47,9 @@
     "cta_next": "Continue",
     "unknown": "I don’t know yet",
     "unknown_hint": "No problem: you explore the app without a forecast. As soon as her period comes, a button on the home screen lets you log it, and tracking starts.",
-    "contraception_label": "Is she on hormonal contraception?",
-    "contraception": {
-      "non": "No",
-      "oui": "Yes",
-      "inconnu": "I don’t know"
-    },
-    "contraception_hint": "The pill, implant, ring… often block ovulation: the phases don’t apply the same way. The app will remind you.",
+    "contraception_label": "Her contraception (optional)",
     "confidence_title": "Confidence score.",
-    "confidence_body": "It tells how reliable the forecast is. Low at first, it rises once you confirm two period starts."
+    "confidence_body": "It tells how sure the date of the next period is. Low at first, it rises as period starts are logged, and drops if cycles are irregular."
   },
   "step_partner": {
     "eyebrow": "You and her",
@@ -84,30 +78,30 @@
   "moments": {
     "nuit": {
       "phases": "Pre-menstrual then period · about day 23 → 5",
-      "body": "Energy drops, then the period comes: tiredness, possible pain, a need for calm.",
+      "body": "The days before the period, then the period. Pain is very common, tiredness possible, mood lower for some women.",
       "posture": "Be patient, solid, reliable."
     },
     "aube": {
       "phases": "Post-menstrual · about day 6 → 9",
-      "body": "Recovery. Energy slowly comes back, mood lifts.",
+      "body": "The period is over. Many women feel better, each at her own pace.",
       "posture": "Be encouraging, light."
     },
     "jour": {
       "phases": "Pre-ovulatory then ovulation · about day 10 → 16",
-      "body": "Peak energy and confidence. The right time for plans and outings together.",
+      "body": "Ovulation is coming, on a date that can only be estimated. Some women feel fitter, others see no difference.",
       "posture": "Be a teammate, present, playful."
     },
     "crepuscule": {
       "phases": "Post-ovulatory · about day 17 → 22",
-      "body": "Steady energy, a wish for concrete things and refocusing.",
-      "posture": "Be steady, practical."
+      "body": "After ovulation. Nothing marked stands out in studies: a good time to get ahead.",
+      "posture": "Be steady, think ahead."
     }
   },
   "step_tools": {
     "eyebrow": "Last step",
     "title": "Keep an eye on it, discreetly.",
     "agenda_title": "In your calendar",
-    "agenda_body": "Subscribe your calendar (Google, Apple, Outlook) from the settings: two neutral markers, “☀️ Period A” (around ovulation) and “🌙 Period B” (before and during menstruation). Handy to plan a weekend at the right time, or to know when she’ll need more support.",
+    "agenda_body": "Subscribe your calendar (Google, Apple, Outlook) from the settings: two neutral markers, “☀️ Period A” (around ovulation) and “🌙 Period B” (before and during menstruation). Landmarks to plan ahead, give or take a few days.",
     "widget_title": "The widget",
     "widget_body": "The dial on your home screen: long press, “+”, then HerDays.",
     "later": "You can do all this later, in the settings."

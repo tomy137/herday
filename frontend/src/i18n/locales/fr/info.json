@@ -4,7 +4,7 @@
     "title": "Glossaire",
     "cycle": {
       "term": "Cycle menstruel",
-      "def": "Période du premier jour des règles au jour précédant les règles suivantes. Dure en moyenne 28 jours (21 à 35 selon les femmes)."
+      "def": "Du premier jour des règles à la veille des suivantes. Le plus souvent entre 21 et 35 jours, 29 ou 30 en moyenne. Un cycle de 28 jours pile, c'est environ 1 cycle sur 8."
     },
     "menstruation": {
       "term": "Menstruation",
@@ -12,43 +12,43 @@
     },
     "post_menstrual": {
       "term": "Phase post-menstruelle",
-      "def": "Juste après les règles. Énergie encore basse mais stable, récupération en cours. Le corps n'est pas encore au pic."
+      "def": "Juste après les règles. L'œstradiol remonte ; beaucoup de femmes se sentent mieux une fois les douleurs passées."
     },
     "pre_ovulatory": {
       "term": "Phase pré-ovulatoire",
-      "def": "Les œstrogènes grimpent franchement, l'énergie remonte, l'humeur s'éclaire. Le corps prépare l'ovulation."
+      "def": "L'œstradiol monte franchement et l'ovulation se prépare. Certaines femmes se sentent plus en forme, d'autres non."
     },
     "ovulation": {
       "term": "Ovulation",
-      "def": "Libération d'un ovule. Se produit autour du jour 14 d'un cycle de 28 jours. Fenêtre de fertilité maximale."
+      "def": "Libération d'un ovule, en général 12 à 14 jours avant les règles suivantes. Le jour exact ne peut pas se lire dans un calendrier."
     },
     "post_ovulatory": {
       "term": "Phase post-ovulatoire",
-      "def": "Après l'ovulation, la progestérone monte. Énergie stable haute, productivité concrète et recentrage."
+      "def": "Après l'ovulation, la progestérone monte. Aucun changement marquant du moral ne ressort des études."
     },
     "pre_menstrual": {
       "term": "Phase pré-menstruelle",
-      "def": "Derniers jours avant les règles. La progestérone chute, le SPM peut apparaître (irritabilité, fatigue, sensibilité)."
+      "def": "Derniers jours avant les règles : les hormones chutent. Une partie des femmes a un SPM, d'autres ne remarquent rien."
     },
     "pms": {
       "term": "SPM",
-      "def": "Syndrome prémenstruel. Irritabilité, fatigue, sensibilité dans les jours précédant les règles."
+      "def": "Syndrome prémenstruel : irritabilité, tristesse, fatigue ou tensions dans le corps, avant les règles et souvent pendant leurs premiers jours. Une forme sévère (TDPM) touche environ 2 à 3 femmes sur 100 et se soigne."
     },
     "ogino": {
-      "term": "Méthode Ogino",
-      "def": "Méthode de calcul basée sur le calendrier. Principe : la phase lutéale dure toujours environ 14 jours."
+      "term": "Méthode du calendrier (Ogino)",
+      "def": "Compter les jours pour estimer l'ovulation. C'est un repère, pas une mesure : la durée entre l'ovulation et les règles change d'une femme à l'autre, et d'un cycle à l'autre."
     },
     "estradiol": {
       "term": "Œstradiol",
-      "def": "Principal œstrogène. Monte pendant la phase folliculaire jusqu'à un pic juste avant l'ovulation : énergie, confiance, libido, peau et humeur en hausse. Redescend après l'ovulation."
+      "def": "Principal œstrogène. Monte jusqu'à un pic juste avant l'ovulation, redescend, puis connaît un second pic plus petit."
     },
     "progesterone": {
       "term": "Progestérone",
-      "def": "Domine la phase lutéale (après l'ovulation). Effet apaisant et stabilisant, prépare l'utérus. Sa chute en fin de cycle déclenche les règles et participe au SPM."
+      "def": "Monte après l'ovulation et prépare l'utérus. Sa chute en fin de cycle déclenche les règles."
     },
     "lh": {
       "term": "LH — hormone lutéinisante",
-      "def": "Son pic brutal déclenche l'ovulation (libération de l'ovule), autour du jour 14 d'un cycle de 28 jours."
+      "def": "Son pic déclenche l'ovulation. Les tests urinaires d'ovulation mesurent cette hormone."
     },
     "fsh": {
       "term": "FSH — hormone folliculo-stimulante",
@@ -57,9 +57,9 @@
   },
   "phases": {
     "title": "Calcul des phases",
-    "ogino": "Le moteur utilise la méthode Ogino comme fondation :",
-    "formula": "Jour d'ovulation = Longueur du cycle − 14",
-    "example": "Exemple : cycle de 28 jours → ovulation au jour 14. Cycle de 32 jours → ovulation au jour 18.",
+    "ogino": "L'app compte à rebours depuis les prochaines règles estimées. Le repère central :",
+    "formula": "Repère d'ovulation = Durée du cycle − 14",
+    "example": "Pour un cycle de 28 jours, le repère tombe au jour 14, mais l'ovulation reste possible du jour 12 au jour 19. C'est cette plage que l'app affiche, et elle s'élargit si les cycles sont irréguliers. Les jours ci-dessous valent pour un cycle de 28 jours et des règles de 5 jours.",
     "breakdown": {
       "menstruation": {
         "name": "🌙 Menstruation",
@@ -74,7 +74,7 @@
         "days": "Jour 10 à 11"
       },
       "ovulation": {
-        "name": "☀️ Ovulation",
+        "name": "☀️ Ovulation estimée",
         "days": "Jour 12 à 16"
       },
       "post_ovulatory": {
@@ -92,9 +92,9 @@
     "intro": "Ce sont les mots des médecins, des livres et des autres apps. HerDays découpe le cycle plus finement, mais tout se range dedans :",
     "in_app": "Dans HerDays :",
     "menstrual": "Les règles : la muqueuse de l’utérus s’élimine. Œstrogènes et progestérone sont au plus bas.",
-    "follicular": "Un follicule mûrit dans l’ovaire et les œstrogènes montent : l’énergie et l’humeur remontent.",
-    "ovulatory": "Le pic de LH libère l’ovule. C’est la fenêtre fertile, avec l’énergie et la confiance au plus haut.",
-    "luteal": "Le corps jaune produit de la progestérone : un plateau stable, puis la chute des hormones en fin de phase, là où se loge le SPM.",
+    "follicular": "Un follicule mûrit dans l’ovaire et les œstrogènes montent. C'est la partie du cycle dont la durée varie le plus.",
+    "ovulatory": "Le pic de LH libère l’ovule. La fertilité couvre les 5 jours d'avant et le jour même.",
+    "luteal": "Le corps jaune produit de la progestérone, puis les hormones chutent en fin de phase. C'est là que le SPM peut apparaître.",
     "note": "Médicalement, la phase folliculaire commence dès le premier jour des règles et chevauche donc la phase menstruelle. HerDays les sépare, comme la plupart des livres grand public, pour coller à ce qu’elle vit."
   },
   "confidence": {
@@ -113,21 +113,22 @@
         "condition": "1 cycle confirmé"
       },
       "learning": {
-        "label": "Apprentissage",
+        "label": "En rodage",
         "condition": "2 cycles confirmés"
       },
       "confident": {
-        "label": "Fiable",
+        "label": "Affiné",
         "condition": "3+ cycles confirmés"
       }
     },
-    "hint": "Plus tu signales de débuts de règles, plus les prédictions sont précises. L'app fonctionne mieux après 2-3 cycles confirmés."
+    "hint": "La confiance porte sur la date des prochaines règles, pas sur l'ovulation. Elle monte avec le nombre de débuts de règles notés et baisse si les cycles sont irréguliers. Elle n'atteint jamais le maximum : un calendrier peut toujours se tromper de quelques jours."
   },
   "limits": {
     "title": "Limites",
     "not_medical": "L'app ne remplace pas un suivi médical et ne doit pas être utilisée comme méthode de contraception.",
-    "mood_weak": "Les observations d'humeur sont des indicateurs faibles. Elles affinent la confiance mais n'ancrent pas les dates.",
-    "irregular": "Les cycles irréguliers réduisent la confiance des prédictions.",
-    "improves": "La précision augmente avec le temps. Les premières prédictions sont approximatives."
-  }
+    "mood_weak": "L'humeur ne sert jamais à calculer les dates : elle indique trop mal où en est le cycle.",
+    "irregular": "Plus les cycles sont irréguliers, plus les plages s'élargissent et plus la confiance baisse.",
+    "improves": "Les prévisions des prochaines règles s'affinent avec les cycles notés. Celles de l'ovulation restent larges : c'est la limite du calendrier."
+  },
+  "evidence_link": "Nos choix, études à l'appui"
 }

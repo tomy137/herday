@@ -1,0 +1,130 @@
+{
+  "title": "Our choices, and the studies behind them",
+  "intro": "HerDays makes decisions on every screen: what to calculate, what to say, what to leave out. Here are the main ones, with the studies that support them, and what those studies don't prove.",
+  "what": "In the app",
+  "why": "What studies say",
+  "limit": "What we don't know",
+  "studies": "Sources",
+  "levels": {
+    "solid": "Well established",
+    "probable": "Likely",
+    "choice": "Our choice"
+  },
+  "levels_hint": {
+    "solid": "Several serious studies point the same way.",
+    "probable": "Studies point this way, with limits or differences between them.",
+    "choice": "A design decision. Studies inform it, they don't prove it."
+  },
+  "read": {
+    "full": "read in full",
+    "partial": "read in part",
+    "abstract": "abstract only"
+  },
+  "funding": {
+    "clearblue": "funded by the maker of Clearblue",
+    "oura": "authors employed by Oura",
+    "natural_cycles": "authors linked to Natural Cycles",
+    "apple": "Apple takes part in the study",
+    "organon": "co-author linked to a pill manufacturer",
+    "industry": "many trials funded by industry"
+  },
+  "groups": {
+    "compute": "What the app calculates",
+    "say": "What the app says, and doesn't say",
+    "share": "As a couple"
+  },
+  "method_title": "How we worked",
+  "method": "We gathered 107 articles: 47 read in full, 17 in part, 43 through their abstract. We favored reviews and large studies, and noted links with companies. We are not doctors, and no health professional has reviewed these texts yet. This is not a scientific review, and we may be wrong.",
+  "choices": {
+    "ranges": {
+      "title": "Ranges, never a single day",
+      "what": "Ovulation and the next period are shown as a span of several days.",
+      "why": "For a 28-day cycle, the best guess for ovulation day is right only about one time in five. It takes an 8-day window to be right 9 times out of 10. Even with regular cycles, the fertile period is hard to predict.",
+      "limit": "The 8-day range comes from urine tests in volunteers. Ovulation can also fall outside it, or not happen."
+    },
+    "own_cycles": {
+      "title": "Her cycles, not the average",
+      "what": "Predictions rely on her last 6 logged cycles, and the range widens if her cycles vary.",
+      "why": "About 1 cycle in 8 lasts 28 days. For 4 women in 10, length varies by more than 7 days between cycles. For a same woman, the usual gap is about 4 days at ages 35 to 39, and larger before 20 and after 45.",
+      "limit": "The number 6 is our choice: enough to smooth things out, few enough to follow a change. So is the way the width is calculated. The app doesn't take age into account."
+    },
+    "moments": {
+      "title": "Four moments, like a day",
+      "what": "Night, Dawn, Day and Dusk group six finer phases.",
+      "why": "The sequence of hormones is well known. But no study validates this division, nor a feeling shared by all women at each moment.",
+      "limit": "It's an image to find your way. The borders between moments, to the day, are a convention."
+    },
+    "landmark": {
+      "title": "The landmark: 14 days before the period",
+      "what": "Mid-cycle is placed 14 days before the end of the cycle. The ovulation range itself extends further towards the end.",
+      "why": "Between ovulation and the period, studies find 12 to 14 days on average, depending on how it is measured. This varies between women, and also for a same woman.",
+      "limit": "A landmark at 12 or 13 days might be slightly more accurate. The gain would be small next to the uncertainty, which is why the app shows a range."
+    },
+    "period_length": {
+      "title": "Period length doesn't change what follows",
+      "what": "Logging the end of the period corrects that cycle, without moving the next period or ovulation.",
+      "why": "Cycle length depends mostly on what happens before ovulation. The link with period length is tiny. Period length itself is fairly stable: it varies by more than 3 days in only about 1 woman in 9.",
+      "limit": "We found no study that tests this question directly."
+    },
+    "contraception": {
+      "title": "Asking which contraception",
+      "what": "With a hormonal method, the app no longer shows phases or ovulation.",
+      "why": "On the combined pill or desogestrel, very few women ovulate, 1 to 5% depending on the pill. With other estrogen-free pills it's more than 4 in 10, and with a hormonal IUD, the majority. The small mid-cycle rise in desire isn't seen on hormonal contraception.",
+      "limit": "We kept no study on implants or injections: when in doubt, the app claims nothing."
+    },
+    "not_birth_control": {
+      "title": "Never contraception",
+      "what": "The app says so wherever an ovulation period is shown.",
+      "why": "With a method based on fixed days, 11 to 14 women in 100 are pregnant after a year of typical use. Fertile days fall outside the expected dates, even with regular cycles.",
+      "limit": "Methods that measure temperature and cervical mucus do better, but HerDays measures nothing."
+    },
+    "mood": {
+      "title": "Mood: a possibility, not a rule",
+      "what": "The app says “some women”, and always sends you back to her.",
+      "why": "Out of 47 studies, about 4 in 10 find no link between mood and the cycle. When there is one, mood drops mostly before the period and often during it. A severe form, PMDD, affects about 2 to 3 women in 100.",
+      "limit": "These studies measure averages. Nothing replaces what she says she feels."
+    },
+    "thinking": {
+      "title": "Nothing about intelligence or efficiency",
+      "what": "No advice like “productive week” or “bad time to decide”.",
+      "why": "A review covering nearly 4,000 women finds no solid change in memory, attention or creativity over the cycle. For sport, the difference is negligible on average.",
+      "limit": "Pain and tiredness, however, can get in the way of work or studies. Those are what to talk about."
+    },
+    "pain": {
+      "title": "Pain, taken seriously",
+      "what": "Believe the pain, offer heat and her usual painkiller, and say when to see a doctor.",
+      "why": "About 7 young women in 10 have painful periods. Anti-inflammatories relieve roughly one woman in two, against fewer than one in five with a placebo. Heat and regular exercise probably help. Endometriosis takes 5 to 12 years on average to be diagnosed.",
+      "limit": "Anti-inflammatories don't suit everyone: ask a pharmacist or a doctor."
+    },
+    "desire": {
+      "title": "Desire: what she wants, not the date",
+      "what": "The app mentions a small average rise, and recalls that possible desire is never consent.",
+      "why": "Desire rises slightly mid-cycle, with strong differences between women. Nothing shows that partners notice this period.",
+      "limit": "An average says nothing about what she wants today."
+    },
+    "removed": {
+      "title": "What we removed",
+      "what": "The more symmetrical face, the higher voice, weaker immunity, the idea that criticism before the period is biological.",
+      "why": "These ideas are widespread, but they come from very small studies, a hypothesis that was never tested, or contradictory results.",
+      "limit": "No proof of an effect isn't proof of no effect. But you don't build advice on it."
+    },
+    "partner": {
+      "title": "A place for the partner",
+      "what": "Practical gestures, a notebook, and a ban on “it's your hormones”.",
+      "why": "In a small study, men underestimate their partner's physical symptoms. In interviews, naming premenstrual syndrome helps or hurts, depending on how it's said. Therapy attended as a couple seems to improve the relationship, according to the women who took part.",
+      "limit": "No study proves that an app like HerDays helps couples or reduces symptoms. We hope so, but can't claim it."
+    },
+    "consent": {
+      "title": "She stays in control",
+      "what": "Her consent is asked for, she chooses what she shares, and she can cut off access at any time.",
+      "why": "In a small survey, 73% of people want the user to decide what is shared. And phones are sometimes used to monitor or control a partner.",
+      "limit": "Consent by e-mail doesn't stop someone determined to cheat. No study has tested this protection in a cycle app."
+    },
+    "checkin": {
+      "title": "“And you, are you OK?”",
+      "what": "A few questions inspired by the violentomètre, a French awareness tool, visible to you alone, leading to human help.",
+      "why": "The violentomètre is an awareness tool, not a validated test. And asking questions isn't enough to reduce violence: human help is what counts.",
+      "limit": "The alert threshold (one serious situation or three worrying ones) is our choice. No study has validated it."
+    }
+  }
+}

@@ -10,6 +10,7 @@ import type { Phase } from '../lib/cycle-engine';
 import { formatDate, today } from '../lib/date-utils';
 import { ZONE_INK_HEX, ZONE_ORDER } from '../constants/phases';
 import type { Zone } from '../constants/phases';
+import ContraceptionChoice from '../components/settings/ContraceptionChoice';
 import OnbStep from '../components/onboarding/OnbStep';
 import InviteForm from '../components/space/InviteForm';
 import CycleDial from '../components/home/CycleDial';
@@ -32,7 +33,6 @@ type StepKey = (typeof OBSERVER_STEPS)[number] | (typeof HER_STEPS)[number] | 'a
 const GRACE_DAYS = 7;
 const LEVELS: ExpertiseLevel[] = ['decouverte', 'bases', 'expert'];
 const PRONOUNS: Pronouns[] = ['elle', 'il', 'iel'];
-const CONTRACEPTION: Contraception[] = ['non', 'oui', 'inconnu'];
 /** The phase shown on the dial for each moment of the « cycle as a day » step. */
 const ZONE_PHASE: Record<Zone, Phase> = {
   nuit: 'menstruation',
@@ -98,7 +98,7 @@ export default function Onboarding() {
   const [date, setDate] = useState('');
   const [unknownDate, setUnknownDate] = useState(false);
   const [length, setLength] = useState('');
-  const [contraception, setContraception] = useState<Contraception>('non');
+  const [contraception, setContraception] = useState<Contraception | null>(null);
   const [submitting, setSubmitting] = useState(false);
   // Who invited, and since when they use the app (joined path only).
   const [inviter, setInviter] = useState<SpaceMember | null>(null);
@@ -158,7 +158,7 @@ export default function Onboarding() {
   };
 
   const persistFirstEntry = async () => {
-    await api.users.update({ contraception }).catch(() => {});
+    if (contraception) await api.users.update({ contraception }).catch(() => {});
     if (date && !unknownDate) {
       await api.events.create({ event_type: 'period_started', event_date: date, confidence: isHer ? 1.0 : 0.8 });
     }
@@ -464,14 +464,12 @@ export default function Onboarding() {
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="text-[13px] font-medium text-ink-soft">{isHer ? tSpace('her.contraception_label') : t('step4.contraception_label')}</div>
-            <Segmented
-              options={CONTRACEPTION}
+            <ContraceptionChoice
+              label={isHer ? tSpace('her.contraception_label') : t('step4.contraception_label')}
               value={contraception}
+              isHer={isHer}
               onChange={setContraception}
-              label={t('step4.contraception_label')}
-              labelOf={(c) => t(`step4.contraception.${c}`)}
             />
-            {contraception === 'oui' && <p className="text-[12.5px] leading-snug text-ink-soft">{t('step4.contraception_hint')}</p>}
           </div>
           <div className="rounded-[16px] border border-warm-300 px-4 py-3 text-[13px] leading-snug text-ink-soft">
             <strong className="text-ink">{t('step4.confidence_title')}</strong> {t('step4.confidence_body')}
